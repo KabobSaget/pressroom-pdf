@@ -1,0 +1,105 @@
+<p align="center">
+  <img src="icons/icon-192.png" width="96" height="96" alt="Pressroom PDF app icon">
+</p>
+
+<h1 align="center">Pressroom PDF</h1>
+
+<p align="center">
+  <strong>A free PDF converter and editor that runs entirely in your browser.</strong><br>
+  Turn images, cropped images, documents and other PDFs into one clean PDF, and your files never leave your device.
+</p>
+
+<p align="center">
+  <a href="https://kabobsaget.github.io/pressroom-pdf/"><strong>Open Pressroom PDF</strong></a> ·
+  <a href="https://sites.google.com/view/pressroom-pdf">Google Sites page</a>
+</p>
+
+![Pressroom PDF on a desktop computer, with Word, PowerPoint and PDF pages laid out and the Page setup panel open](docs/screenshots/01-desktop-pages.png)
+
+## Why Pressroom PDF
+
+Most everyday PDF jobs, like combining a few scans, turning a Word file into a PDF or adding page numbers, don't need an expensive subscription. They also shouldn't mean uploading private documents to a stranger's server. Pressroom PDF does these jobs for free on your own computer, tablet or phone.
+
+- **Private by design.** Your files are read and converted on your device. Nothing is uploaded, and there's no account or sign-up.
+- **Free, with no watermarks or limits.** There's no trial and no paid tier, and the tool never stamps its own branding on your pages.
+- **Works everywhere.** It runs in any modern browser on Windows, macOS, Linux, ChromeOS, Android, iPhone and iPad, and you can install it like a regular app.
+- **Works offline.** Once installed, the app opens and converts files without an internet connection. Fonts and language packs are saved for offline use the first time you use them.
+
+## What it can do
+
+| | |
+|---|---|
+| **Convert to PDF** | JPG, PNG, WebP, GIF, BMP, SVG and AVIF images; Word (.docx and .doc); Excel (.xlsx, .xls, .ods, .csv); PowerPoint (.pptx); HTML, Markdown, plain text and JSON; and existing PDFs |
+| **Arrange pages** | Merge files, drag pages to reorder, rotate, crop, delete, add blank pages, and undo any step |
+| **Real text, not pictures** | Word, HTML and text files become PDFs with selectable, searchable text, with headers, footers, footnotes, tables, charts and text boxes |
+| **Any language** | Chinese, Japanese, Korean, Arabic, Hebrew, Cyrillic, Greek and emoji all display correctly |
+| **Stamps** | Page numbers, header and footer text, and a watermark, which stay upright on rotated pages |
+| **Searchable scans (OCR)** | Recognizes text in scans and photos in 18 languages, so you can search, select and copy it |
+| **Edit existing text** | Click text on a PDF page or a scan to change its wording, font, size, color or style, or to delete it |
+| **Password protection** | AES-256 encryption with an open password, plus optional limits on printing, copying and editing |
+| **Save your way** | One combined PDF, one PDF per page in a .zip, or each page as a PNG or JPG image |
+
+## Screenshots
+
+### Stamps, page numbers and password protection
+Add a header, a footer, a watermark and "Page 1 of 9" numbering, then lock the file with a password. This is the dark theme, which follows your device's setting.
+
+![The Stamps and numbering panel with a header, footer and DRAFT watermark filled in, and the Password protection panel turned on](docs/screenshots/02-stamps-password.png)
+
+### Edit the text of an existing PDF
+Click any line to retype it or change its font, size, style or color. By default the original text is removed completely, not just covered up.
+
+![The Edit text window with the title of a PDF memo being changed to "Q3 Supplier Review – Final"](docs/screenshots/03-edit-text.png)
+
+### Tablet and phone
+
+<p>
+  <img src="docs/screenshots/04-tablet.png" width="58%" alt="Pressroom PDF on a tablet in portrait, showing eight pages from four files">
+  &nbsp;
+  <img src="docs/screenshots/05-phone.png" width="30%" alt="Pressroom PDF on a phone in dark mode, with large touch-friendly buttons">
+</p>
+
+The layout adapts from a wide desktop screen down to a small phone. Every button is a comfortable size to tap, and settings move below the pages on narrow screens.
+
+## Install it as an app
+
+Pressroom PDF is a Progressive Web App, so it installs straight from the website. No app store is needed.
+
+| Device | How to install |
+|---|---|
+| **Android** (Chrome) | Open the site, then tap **Install app** at the top of the page, or tap **⋮** and choose **Install app** |
+| **iPhone and iPad** (Safari) | Open the site, tap the **Share** button, then choose **Add to Home Screen** |
+| **Windows, macOS, Linux, ChromeOS** (Chrome or Edge) | Click **Install app** at the top of the page, or click the install icon at the right end of the address bar |
+
+Once installed, it opens in its own window with its own icon. On desktop, PDFs, images and Word files can be opened with it straight from your file manager.
+
+## How to use it
+
+1. **Add files.** Click **Add files**, drag files onto the page, or paste a screenshot with Ctrl+V.
+2. **Arrange the pages.** Drag to reorder, and use the buttons on each page to rotate, crop, edit text or delete it.
+3. **Pick your settings.** In the side panel, set the page size, margins, stamps, OCR and an optional password.
+4. **Save.** Click **Save as PDF**, or save one PDF per page or page images.
+
+## Good to know
+
+- Word files are laid out to closely match Word's own page and line breaks. Fonts other than Calibri, Cambria, Arial, Times New Roman and Courier New are replaced with similar ones.
+- Old PowerPoint (.ppt) files, SmartArt, EMF/WMF pictures, multi-column Word layouts, Thai and Hindi text, and handwriting recognition aren't supported yet.
+- Edited text doesn't re-flow the rest of the paragraph.
+- The first time you run OCR in a language, the recognition engine and that language pack download once and are then kept on your device.
+
+## Project files
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole app: one self-contained page |
+| `fonts/` | Fonts used to build PDFs with real, selectable text (including the Chinese/Japanese/Korean and Arabic sets) |
+| `ocr/` | Language packs for text recognition |
+| `icons/`, `favicon.ico` | App icons for browsers, Android, iOS and desktop, plus the link-preview image |
+| `manifest.webmanifest`, `sw.js` | What makes the site installable and work offline |
+| `docs/screenshots/` | The pictures in this README |
+
+The app is a static site, so it can be hosted anywhere that serves files over HTTPS, such as GitHub Pages, Netlify or Cloudflare Pages. Password protection and offline mode need HTTPS.
+
+## Built with
+
+[pdf-lib](https://pdf-lib.js.org/) for writing PDFs, [PDF.js](https://mozilla.github.io/pdf.js/) for reading them, [Tesseract.js](https://tesseract.projectnaptha.com/) for text recognition, [JSZip](https://stuk.github.io/jszip/) and [SheetJS](https://sheetjs.com/) for Office files, and open-source fonts including Carlito, Caladea, Liberation and DejaVu.

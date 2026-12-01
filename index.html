@@ -2,8 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pressroom PDF</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pressroom PDF – free PDF converter and editor</title>
+<meta name="description" content="Free PDF converter and editor. Turn images, cropped images, Word, Excel, PowerPoint and other files into one clean PDF. Merge, crop, stamp, split, OCR, edit text and password-protect. Runs in your browser, so your files are never uploaded.">
+<meta name="theme-color" content="#121317">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pressroom">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="Pressroom PDF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pressroom PDF – free PDF converter and editor">
+<meta property="og:description" content="Turn images, documents and PDFs into one clean PDF. Free, and your files never leave your device.">
+<meta property="og:url" content="https://kabobsaget.github.io/pressroom-pdf/">
+<meta property="og:image" content="https://kabobsaget.github.io/pressroom-pdf/icons/social-card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -17,6 +36,7 @@
 :root[data-theme=dark]{color-scheme:dark;--bg:#121317;--ink:#eceef2;--mute:#a3a8b4;--line:#2d3039;--panel:#1b1d23;--desk:#0b0c10;--field:#111318}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 header.band{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-bottom:20px}
@@ -77,7 +97,7 @@ summary::after{content:"+";margin-left:auto;font-weight:400;font-size:22px;color
 .lk{margin:0 0 12px}.lk.on{color:var(--ink);font-weight:600}.lk.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
 .save .btn{justify-content:center;width:100%}
 .hint{font-size:13px;color:var(--mute);margin:-6px 0 12px}
-.edbox{width:min(1040px,100%)}.edscroll{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px;background:#888}
+.edbox{width:min(1040px,100%)}.edscroll{overflow:auto;max-height:max(240px,calc(100vh - 340px));max-height:max(240px,calc(100dvh - 340px));border:1px solid var(--line);border-radius:10px;background:#888}
 .edstage{position:relative;margin:auto;cursor:text}.edstage canvas{display:block}
 .tb{position:absolute;white-space:pre;color:#000;border-radius:2px;outline:1px dashed transparent;cursor:pointer;min-height:8px;overflow:visible}
 .tb:not(.chg){color:transparent!important}.tb:hover,.tb:focus-visible{outline:1.5px dashed var(--sel);background:#4f74ff14}
@@ -95,6 +115,8 @@ summary::after{content:"+";margin-left:auto;font-weight:400;font-size:22px;color
 #pvCv{display:block;margin:auto;max-width:100%;max-height:72vh;height:auto;background:#fff;box-shadow:0 8px 30px #0005}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line)}.desk{min-height:440px}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sheet{height:140px}.sheet canvas{max-width:116px;max-height:116px}.acts{grid-template-columns:repeat(4,1fr)}.tools .count{width:100%;margin:0}.empty{min-height:340px}}
+body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
+@media(max-width:600px){header p{font-size:15px}.tools{gap:6px}.tools .btn{padding:0 12px;min-width:44px;justify-content:center}.tools .ib{padding:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -104,7 +126,6 @@ summary::after{content:"+";margin-left:auto;font-weight:400;font-size:22px;color
   <h1>Pressroom <i>PDF</i></h1>
   <p>Turn images, cropped images, documents and other PDFs into one clean PDF. Merge, reorder, rotate, crop, stamp, split and password-protect. Free, and it all runs in your browser, so your files are never uploaded.</p>
  </div>
- <button class="btn pri" id="saveTop"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Save PDF</button>
 </header>
 <main>
  <section class="desk" id="desk" aria-label="Pages">
@@ -134,7 +155,7 @@ summary::after{content:"+";margin-left:auto;font-weight:400;font-size:22px;color
   </details>
   <details><summary>Image quality</summary>
    <div class="fld">Format<div class="seg"><label><input type="radio" name="fmt" value="jpeg" data-k="fmt">JPEG, smaller</label><label><input type="radio" name="fmt" value="png" data-k="fmt">PNG, lossless</label></div></div>
-   <label class="fld">JPEG quality: <output id="qOut"></output><input type="range" min="0.4" max="1" step="0.05" data-k="quality" data-n></label>
+   <label class="fld"><span>JPEG quality: <output id="qOut"></output></span><input type="range" min="0.4" max="1" step="0.05" data-k="quality" data-n></label>
    <label class="fld">Largest image side<select data-k="maxEdge" data-n><option value="0">Original resolution</option><option value="3000">3000 px</option><option value="2000">2000 px (good for print)</option><option value="1200">1200 px (small file)</option></select></label>
   </details>
   <details><summary>Stamps and numbering</summary>
@@ -144,7 +165,7 @@ summary::after{content:"+";margin-left:auto;font-weight:400;font-size:22px;color
    <label class="fld">Header text<input data-k="header" placeholder="e.g. Quarterly invoice pack"></label>
    <label class="fld">Footer text<input data-k="footer" placeholder="e.g. Confidential"></label>
    <label class="fld">Watermark<input data-k="wm" placeholder="e.g. DRAFT"></label>
-   <label class="fld">Watermark strength: <output id="wOut"></output><input type="range" min="0.05" max="0.6" step="0.05" data-k="wmOp" data-n></label>
+   <label class="fld"><span>Watermark strength: <output id="wOut"></output></span><input type="range" min="0.05" max="0.6" step="0.05" data-k="wmOp" data-n></label>
   </details>
   <details id="ocrBox"><summary>Searchable text (OCR)</summary>
    <p class="hint" style="margin-top:0">Reads the words in scans, photos and screenshots so the saved PDF can be searched and copied. The page looks the same; an invisible text layer is added over the words.</p>
@@ -1151,10 +1172,10 @@ async function save(name,data,locked){let dl=null;try{dl=window.claude&&window.c
    status(`Saved ${name}${locked?' (password protected)':''}.`+(window.top!==window.self?' If nothing downloaded, open Pressroom PDF full screen and save again.':''),'ok')}catch(e){status('Your browser blocked the download. Open Pressroom PDF full screen and try again.','err')}return}
  try{const r=await dl.save({filename:name,data});status((r.status==='delivered'?`Sent ${name}`:`Saved ${name}`)+(locked?' (password protected).':'.'),'ok')}
  catch(e){const c=e&&e.code;status(c==='declined'?'Save cancelled.':c==='rate_limited'?'A save prompt is already open. Try again in a moment.':c==='host_unavailable'?'This app cannot save files. Open the page in a browser or on a computer.':c==='too_large'?'That file is too large to save here. Try a lower image resolution.':'Could not save the file'+(c?` (${c})`:'')+'.','err')}}
-async function run(fn){const list=scopeList();if(!list.length)return status(S.scope==='sel'?'No pages are selected. Click pages to select them, or switch to All pages.':'Add some files first.','err');if(busy)return status('Please wait for the current task to finish.','err');busy=true;const bs=document.querySelectorAll('#saveTop,#savePdf,#saveSplit,#saveImgs');bs.forEach(b=>b.disabled=true);
+async function run(fn){const list=scopeList();if(!list.length)return status(S.scope==='sel'?'No pages are selected. Click pages to select them, or switch to All pages.':'Add some files first.','err');if(busy)return status('Please wait for the current task to finish.','err');busy=true;const bs=document.querySelectorAll('#savePdf,#saveSplit,#saveImgs');bs.forEach(b=>b.disabled=true);
  try{await fn(list)}catch(e){console.error(e);status(e&&e.message==='lib'?'A converter library could not load. Check your connection and try again.':'Something went wrong while building the file: '+(e&&e.message||e),'err')}finally{busy=false;bs.forEach(b=>b.disabled=false)}}
 const savePdf=()=>run(async l=>{const b=await buildPdf(l);status('Ready. Confirm the save…');await save(base()+'.pdf',new Blob([b],{type:'application/pdf'}),wantsProtect())});
-$('#saveTop').onclick=savePdf;$('#savePdf').onclick=savePdf;
+$('#savePdf').onclick=savePdf;
 $('#saveSplit').onclick=()=>run(async l=>{await loadScript(LIB.zip);const all=await PDFDocument.load(await buildPdf(l,{protect:false}));const lock=wantsProtect();const z=new window.JSZip();const n=all.getPageCount();
  for(let i=0;i<n;i++){status(`Splitting page ${i+1} of ${n}…`);const d=await PDFDocument.create();const [cp]=await d.copyPages(all,[i]);d.addPage(cp);if(lock)await protect(d);z.file(`${base()}-page-${String(i+1).padStart(String(n).length,'0')}.pdf`,await d.save({useObjectStreams:!lock}))}
  await save(base()+'-pages.zip',await z.generateAsync({type:'blob'}),lock)});
@@ -1286,7 +1307,14 @@ async function flattenPdfPage(out,E,p){const pg0=await srcs.get(p.sid).js.getPag
  await textLayer(E,pg,words,w=>({x:w.x*W,y:H-(w.y+w.h)*H,w:w.w*W,h:w.h*H}));await drawEditTexts(E,pg,p.edits,{x:0,y:0,w:W,h:H});return pg}
 
 /* embedded in another site (for example Google Sites): offer a full-screen link, since some browsers block downloads inside embeds */
-try{if(window.top!==window.self&&!window.claude){const b=document.createElement('a');b.href=location.href;b.target='_blank';b.rel='noopener';b.className='btn pri';b.textContent='Open full screen';b.style.marginLeft='8px';$('#saveTop').after(b)}}catch{}
+try{if(window.top!==window.self&&!window.claude){const b=document.createElement('a');b.href=location.href;b.target='_blank';b.rel='noopener';b.className='btn pri';b.textContent='Open full screen';$('header.band').append(b)}}catch{}
+/* installable app (Android, iOS, tablets, desktop): offline support, install button, open files from the system */
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch{}
+try{if(!window.claude){let ev=null;const ib=document.createElement('button');ib.className='btn';ib.id='bInstall';ib.hidden=true;ib.textContent='Install app';$('header.band').append(ib);
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;ib.hidden=false});
+ ib.onclick=async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch{}ev=null;ib.hidden=true};
+ addEventListener('appinstalled',()=>{ib.hidden=true;status('Pressroom PDF is installed. Open it from your home screen, app list or desktop.','ok')})}}catch{}
+try{if('launchQueue' in window)launchQueue.setConsumer(async p=>{if(!p.files||!p.files.length)return;const fs=await Promise.all(p.files.map(h=>h.getFile()));importFiles(fs)})}catch{}
 /* ---------- sample pages ---------- */
 (async()=>{try{const c=mk(1600,1067),x=c.getContext('2d');let g=x.createLinearGradient(0,0,0,700);g.addColorStop(0,'#ff9a6b');g.addColorStop(1,'#ffd9a8');x.fillStyle=g;x.fillRect(0,0,1600,1067);
  x.fillStyle='#fff3d6';x.beginPath();x.arc(1080,470,120,0,7);x.fill();
