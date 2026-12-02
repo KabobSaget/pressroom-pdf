@@ -31,23 +31,26 @@
    PICTURE: the working page grid itself, glowing paper on a dark desk.
    COLOUR and TYPE: graphite desk, paper white, vermilion stamp accent, cobalt selection; Hanken Grotesk.
    LAYOUT: title band, then desk (pages) beside a settings column; stacks under 900px. */
-:root{color-scheme:light dark;--bg:#f7f7f5;--ink:#15171c;--mute:#555a65;--line:#d9dade;--panel:#fff;--desk:#262a33;--acc:#d93a17;--sel:#4f74ff;--field:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121317;--ink:#eceef2;--mute:#a3a8b4;--line:#2d3039;--panel:#1b1d23;--desk:#0b0c10;--field:#111318}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#121317;--ink:#eceef2;--mute:#a3a8b4;--line:#2d3039;--panel:#1b1d23;--desk:#0b0c10;--field:#111318}
+:root{color-scheme:light dark;--hb1:#fdfdfb;--hb2:#f0f0ec;--hdot:#15171c1a;--hglow:#d93a171f;--hsheets:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%20fill%3D%22none%22%20stroke%3D%22%2315171c%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22rotate%28-14%20200%20200%29%22%3E%3Crect%20x%3D%2296%22%20y%3D%2270%22%20width%3D%22190%22%20height%3D%22250%22%20rx%3D%2212%22%20fill%3D%22%23ffffff99%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%28-4%20200%20200%29%22%3E%3Crect%20x%3D%22110%22%20y%3D%2260%22%20width%3D%22190%22%20height%3D%22250%22%20rx%3D%2212%22%20fill%3D%22%23ffffff99%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%287%20200%20200%29%22%3E%3Cpath%20d%3D%22M136%2052h118l50%2050v206a12%2012%200%200%201-12%2012H136a12%2012%200%200%201-12-12V64a12%2012%200%200%201%2012-12z%22%20fill%3D%22%23ffffff99%22%2F%3E%3Cpath%20d%3D%22M254%2052v38a12%2012%200%200%200%2012%2012h38%22%2F%3E%3Cpath%20d%3D%22M152%20132h96M152%20160h120M152%20188h108M152%20216h70%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--bg:#f7f7f5;--ink:#15171c;--mute:#555a65;--line:#d9dade;--panel:#fff;--desk:#262a33;--acc:#d93a17;--sel:#4f74ff;--field:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb1:#1c1f26;--hb2:#121317;--hdot:#ffffff17;--hglow:#d93a1730;--hsheets:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.13%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22rotate%28-14%20200%20200%29%22%3E%3Crect%20x%3D%2296%22%20y%3D%2270%22%20width%3D%22190%22%20height%3D%22250%22%20rx%3D%2212%22%20fill%3D%22%23ffffff08%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%28-4%20200%20200%29%22%3E%3Crect%20x%3D%22110%22%20y%3D%2260%22%20width%3D%22190%22%20height%3D%22250%22%20rx%3D%2212%22%20fill%3D%22%23ffffff08%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%287%20200%20200%29%22%3E%3Cpath%20d%3D%22M136%2052h118l50%2050v206a12%2012%200%200%201-12%2012H136a12%2012%200%200%201-12-12V64a12%2012%200%200%201%2012-12z%22%20fill%3D%22%23ffffff08%22%2F%3E%3Cpath%20d%3D%22M254%2052v38a12%2012%200%200%200%2012%2012h38%22%2F%3E%3Cpath%20d%3D%22M152%20132h96M152%20160h120M152%20188h108M152%20216h70%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--bg:#121317;--ink:#eceef2;--mute:#a3a8b4;--line:#2d3039;--panel:#1b1d23;--desk:#0b0c10;--field:#111318}}
+:root[data-theme=dark]{color-scheme:dark;--hb1:#1c1f26;--hb2:#121317;--hdot:#ffffff17;--hglow:#d93a1730;--hsheets:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.13%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22rotate%28-14%20200%20200%29%22%3E%3Crect%20x%3D%2296%22%20y%3D%2270%22%20width%3D%22190%22%20height%3D%22250%22%20rx%3D%2212%22%20fill%3D%22%23ffffff08%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%28-4%20200%20200%29%22%3E%3Crect%20x%3D%22110%22%20y%3D%2260%22%20width%3D%22190%22%20height%3D%22250%22%20rx%3D%2212%22%20fill%3D%22%23ffffff08%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%287%20200%20200%29%22%3E%3Cpath%20d%3D%22M136%2052h118l50%2050v206a12%2012%200%200%201-12%2012H136a12%2012%200%200%201-12-12V64a12%2012%200%200%201%2012-12z%22%20fill%3D%22%23ffffff08%22%2F%3E%3Cpath%20d%3D%22M254%2052v38a12%2012%200%200%200%2012%2012h38%22%2F%3E%3Cpath%20d%3D%22M152%20132h96M152%20160h120M152%20188h108M152%20216h70%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--bg:#121317;--ink:#eceef2;--mute:#a3a8b4;--line:#2d3039;--panel:#1b1d23;--desk:#0b0c10;--field:#111318}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-header.band{--bw:340px;display:grid;grid-template-columns:minmax(var(--bw),1fr) minmax(0,60ch) minmax(var(--bw),1fr);align-items:center;gap:16px 32px;padding-bottom:clamp(20px,3vw,40px)}
-.brand{display:flex;align-items:center;gap:14px;justify-self:start}.brand h1{white-space:nowrap}
-.brand h1{font-size:clamp(32px,3vw,42px)}
-.logo{width:clamp(44px,3.8vw,54px);height:clamp(44px,3.8vw,54px);flex:none;border-radius:22%;box-shadow:0 0 0 1px #ffffff26,0 4px 12px #0000002e}
-.hacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;justify-self:end}
+header.band{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-bottom:clamp(20px,2.4vw,32px)}
+header.band{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 50% 150% at 100% 0%,var(--hglow),transparent 70%),linear-gradient(180deg,var(--hb1),var(--hb2))}
+header.band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--hdot) 1.1px,transparent 1.6px) 0 0/20px 20px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 80%);mask-image:linear-gradient(90deg,transparent 30%,#000 80%)}
+header.band::after{content:"";position:absolute;z-index:-1;pointer-events:none;right:max(2vw,8px);top:6px;bottom:6px;aspect-ratio:1;background:var(--hsheets) center/contain no-repeat}
+header.band:has(.hacts>:not([hidden]))::after{right:calc(max(4vw,16px) + 190px)}
+@media(max-width:700px){header.band::after{display:none}header.band::before{-webkit-mask-image:linear-gradient(200deg,#000,transparent 60%);mask-image:linear-gradient(200deg,#000,transparent 60%)}}
+.hacts{display:flex;flex-wrap:wrap;gap:8px}
+.hacts{position:relative}
 .hacts:empty{display:none}
 h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 h1 i{font-style:normal;color:var(--acc)}
-header .lede{margin:0;color:var(--mute);text-align:center;text-wrap:balance}
+header p{margin:8px 0 0;max-width:62ch;color:var(--mute)}
 button,select,input{font:inherit;color:inherit}
 .btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -121,15 +124,16 @@ summary::after{content:"+";margin-left:auto;font-weight:400;font-size:22px;color
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line)}.desk{min-height:440px}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sheet{height:140px}.sheet canvas{max-width:116px;max-height:116px}.acts{grid-template-columns:repeat(4,1fr)}.tools .count{width:100%;margin:0}.empty{min-height:340px}}
 body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
-@media(max-width:1199px){header.band{grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px}.brand,.hacts{justify-self:center}header .lede{max-width:64ch}.hacts{justify-content:center}}
-@media(max-width:600px){header .lede{font-size:15px}.tools{gap:6px}.tools .btn{padding:0 12px;min-width:44px;justify-content:center}.tools .ib{padding:0}}
+@media(max-width:600px){header p{font-size:15px}.tools{gap:6px}.tools .btn{padding:0 12px;min-width:44px;justify-content:center}.tools .ib{padding:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="band">
- <div class="brand"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c313c"/><stop offset="1" stop-color="#16181d"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lgBg)"/><rect x="150" y="118" width="210" height="270" rx="14" fill="#c9ccd4" transform="rotate(-9 255 253)"/><path d="M168 96h138l58 58v240a14 14 0 0 1-14 14H168a14 14 0 0 1-14-14V110a14 14 0 0 1 14-14z" fill="#fbfbf9"/><path d="M306 96v44a14 14 0 0 0 14 14h44z" fill="#d7d9de"/><g fill="#b9bcc5"><rect x="190" y="176" width="110" height="14" rx="7"/><rect x="190" y="208" width="140" height="14" rx="7"/><rect x="190" y="240" width="124" height="14" rx="7"/><rect x="190" y="272" width="80" height="14" rx="7"/></g><circle cx="330" cy="352" r="64" fill="#d93a17"/><circle cx="330" cy="352" r="50" fill="none" stroke="#fbfbf9" stroke-width="7" stroke-dasharray="14 9"/><path d="M330 322v50m0 0 20-20m-20 20-20-20M306 384h48" fill="none" stroke="#fbfbf9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Pressroom <i>PDF</i></h1></div>
- <p class="lede">Turn images, cropped images, documents and other PDFs into one clean PDF. Merge, reorder, rotate, crop, stamp, split and password-protect. Free, and it all runs in your browser, so your files are never uploaded.</p>
+ <div>
+  <h1>Pressroom <i>PDF</i></h1>
+  <p>Turn images, cropped images, documents and other PDFs into one clean PDF. Merge, reorder, rotate, crop, stamp, split and password-protect. Free, and it all runs in your browser, so your files are never uploaded.</p>
+ </div>
  <div class="hacts" id="hacts"></div>
 </header>
 <main>
@@ -1312,8 +1316,6 @@ async function flattenPdfPage(out,E,p){const pg0=await srcs.get(p.sid).js.getPag
  await textLayer(E,pg,words,w=>({x:w.x*W,y:H-(w.y+w.h)*H,w:w.w*W,h:w.h*H}));await drawEditTexts(E,pg,p.edits,{x:0,y:0,w:W,h:H});return pg}
 
 /* embedded in another site (for example Google Sites): offer a full-screen link, since some browsers block downloads inside embeds */
-/* keep the header's side columns equal so the description sits in the true center */
-try{const hb=$('header.band'),br=$('.brand');const fit=()=>hb.style.setProperty('--bw',Math.ceil(br.getBoundingClientRect().width)+'px');fit();new ResizeObserver(fit).observe(br);document.fonts&&document.fonts.ready.then(fit)}catch{}
 try{if(window.top!==window.self&&!window.claude){const b=document.createElement('a');b.href=location.href;b.target='_blank';b.rel='noopener';b.className='btn pri';b.textContent='Open full screen';$('#hacts').append(b)}}catch{}
 /* installable app (Android, iOS, tablets, desktop): offline support, install button, open files from the system */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch{}
