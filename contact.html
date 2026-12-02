@@ -139,7 +139,7 @@ h2{margin:0;font-size:20px;line-height:1.25}
 <script>
 const $=id=>document.getElementById(id);
 const CONTACT_EMAIL='f97ef2145b119d25f73fb79c9b760eca'; // FormSubmit alias that forwards to the owner's inbox (keeps the real address private)
-const GISCUS={repo:'KabobSaget/pressroom-pdf',repoId:'R_kgDOWDRJpA',category:'',categoryId:''};
+const GISCUS={repo:'KabobSaget/pressroom-pdf',repoId:'R_kgDOWDRJpA',category:'Announcements',categoryId:'DIC_kwDOWDRJpM4DMcJu'};
 const f=$('cform'),note=$('cNote'),send=$('cSend');
 $('cMsg').addEventListener('input',e=>{$('cCount').textContent=e.target.value.length+' / 4000'});
 const RULES={cName:v=>v?'':'Please enter your name.',cEmail:v=>!v?'Please enter your email.':/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Please enter a valid email address.',cMsg:v=>v.length<5?'Please write a short message.':''};
