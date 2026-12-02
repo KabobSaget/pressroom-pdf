@@ -11,7 +11,8 @@
 
 <p align="center">
   <a href="https://kabobsaget.github.io/pressroom-pdf/"><strong>Open Pressroom PDF</strong></a> ·
-  <a href="https://sites.google.com/view/pressroom-pdf">Google Sites page</a>
+  <a href="https://sites.google.com/view/pressroom-pdf">Google Sites page</a> ·
+  <a href="https://kabobsaget.github.io/pressroom-pdf/contact.html">Contact</a>
 </p>
 
 ![Pressroom PDF on a desktop computer, with Word, PowerPoint and PDF pages laid out and the Page setup panel open](docs/screenshots/01-desktop-pages.png)
@@ -37,6 +38,8 @@ Most everyday PDF jobs, like combining a few scans, turning a Word file into a P
 | **Searchable scans (OCR)** | Recognizes text in scans and photos in 18 languages, so you can search, select and copy it |
 | **Edit existing text** | Click text on a PDF page or a scan to change its wording, font, size, color or style, or to delete it |
 | **Password protection** | AES-256 encryption with an open password, plus optional limits on printing, copying and editing |
+| **Quick start** | One click on a common job (combine files, photos to PDF, make a scan searchable, edit text, password-protect, split) opens the right file picker and sets up the tool for you |
+| **Live preview** | Page numbers, headers, footers and watermarks appear on the page thumbnails as you type |
 | **Save your way** | One combined PDF, one PDF per page in a .zip, or each page as a PNG or JPG image |
 
 ## Screenshots
@@ -75,10 +78,14 @@ Once installed, it opens in its own window with its own icon. On desktop, PDFs, 
 
 ## How to use it
 
-1. **Add files.** Click **Add files**, drag files onto the page, or paste a screenshot with Ctrl+V.
+1. **Add files.** Click **Add files**, drag files onto the page, or paste a screenshot with Ctrl+V. Or pick a job under **Quick start** and the app sets itself up.
 2. **Arrange the pages.** Drag to reorder, and use the buttons on each page to rotate, crop, edit text or delete it.
 3. **Pick your settings.** In the side panel, set the page size, margins, stamps, OCR and an optional password.
 4. **Save.** Click **Save as PDF**, or save one PDF per page or page images.
+
+## Questions and feedback
+
+Use the [contact page](https://kabobsaget.github.io/pressroom-pdf/contact.html) to send a private message or leave a public comment. If a file didn't convert the way you expected, describe the file type and what went wrong. There's no need to send the document itself.
 
 ## Good to know
 
@@ -92,6 +99,7 @@ Once installed, it opens in its own window with its own icon. On desktop, PDFs, 
 | Path | What it is |
 |---|---|
 | `index.html` | The whole app: one self-contained page |
+| `contact.html` | Contact page: private message form and public comments |
 | `fonts/` | Fonts used to build PDFs with real, selectable text (including the Chinese/Japanese/Korean and Arabic sets) |
 | `ocr/` | Language packs for text recognition |
 | `icons/`, `favicon.ico` | App icons for browsers, Android, iOS and desktop, plus the link-preview image |

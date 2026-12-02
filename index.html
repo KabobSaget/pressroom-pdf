@@ -126,6 +126,40 @@ summary::after{content:"+";margin-left:auto;font-weight:400;font-size:22px;color
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sheet{height:140px}.sheet canvas{max-width:116px;max-height:116px}.acts{grid-template-columns:repeat(4,1fr)}.tools .count{width:100%;margin:0}.empty{min-height:340px}}
 body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 @media(max-width:600px){header p{font-size:15px}.tools{gap:6px}.tools .btn{padding:0 12px;min-width:44px;justify-content:center}.tools .ib{padding:0}}
+/* header nav */
+.hnav{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 70%,transparent);backdrop-filter:blur(6px)}
+.hnav a{min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.hnav a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.hnav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.hacts{align-items:center}
+/* quick start */
+.tasks{margin-top:26px;padding-top:20px;border-top:1px solid #ffffff1a}
+.thead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:12px}
+.thead h2{margin:0;font-size:18px;color:#f2f3f6}.thead span{font-size:14px;color:#b9bdc8}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.task{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:12px 14px;min-height:64px;border-radius:12px;border:1px solid #ffffff1c;background:#ffffff0a;color:#eef0f4;cursor:pointer;font:inherit;transition:background .15s,border-color .15s,transform .15s}
+.task svg{width:22px;height:22px;flex:none;margin-top:1px;fill:none;stroke:#ff8a6b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.task b{display:block;font-size:15px;line-height:1.3}.task small{display:block;font-size:13px;line-height:1.35;color:#b9bdc8;margin-top:2px}
+.task:hover{background:#ffffff14;border-color:#ff8a6b66;transform:translateY(-1px)}
+.task:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+/* page cards: hover lift, drop overlay */
+.card:hover{border-color:#ffffff33;box-shadow:0 10px 24px #0006}
+#dropHint{position:fixed;display:none;place-items:center;background:#0b0c10d9;border:3px dashed var(--acc);border-radius:16px;color:#fff;font-size:clamp(18px,2.2vw,26px);font-weight:800;z-index:40;pointer-events:none;text-align:center;padding:16px}
+.desk.drag #dropHint{display:grid}
+.desk.drag{box-shadow:none}
+/* live stamp preview on thumbnails */
+.stov{position:absolute;pointer-events:none;overflow:hidden;font-family:system-ui,sans-serif;color:#44464d;line-height:1}
+.stov i{position:absolute;font-style:normal;font-size:var(--fs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.stov .h{top:5%;left:6%}.stov .f{bottom:4%;left:6%}.stov .n{bottom:4%;left:50%;transform:translateX(-50%)}.stov .n.br{left:auto;right:6%;transform:none}.stov .n.tr{bottom:auto;top:5%;left:auto;right:6%;transform:none}
+.stov[data-num=bc] .f{max-width:36%}.stov[data-num=br] .f,.stov[data-num=tr] .h{max-width:56%}
+.stov .w{top:50%;left:50%;transform:translate(-50%,-50%) rotate(-45deg);font-weight:800;color:#d93a17;max-width:none;overflow:visible;font-size:var(--ws)}
+/* attention pulse when a quick-start job opens a panel */
+@keyframes pulse{0%{box-shadow:inset 4px 0 0 var(--acc),0 0 0 0 #d93a1755}100%{box-shadow:inset 4px 0 0 var(--acc),0 0 0 14px #d93a1700}}
+.flash{animation:pulse 1.1s ease-out 2}
+/* footer */
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px) calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.foot b{color:var(--ink)}.foot nav{display:flex;gap:18px}.foot a{color:var(--ink);text-underline-offset:3px}
+@media(max-width:600px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.task{flex-direction:column;gap:6px;padding:10px 12px}.task small{font-size:12.5px}.hnav a{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -135,7 +169,7 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
   <h1>Pressroom <i>PDF</i></h1>
   <p>Turn images, cropped images, documents and other PDFs into one clean PDF. Merge, reorder, rotate, crop, stamp, split and password-protect. Free, and it all runs in your browser, so your files are never uploaded.</p>
  </div>
- <div class="hacts" id="hacts"></div>
+ <div class="hacts" id="hacts"><nav class="hnav" aria-label="Site"><a href="./" aria-current="page">App</a><a href="contact.html" id="navContact">Contact</a></nav></div>
 </header>
 <main>
  <section class="desk" id="desk" aria-label="Pages">
@@ -152,11 +186,16 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
   </div>
   <div class="grid" id="grid"></div>
   <p class="note" id="sampleNote" hidden>Two sample pages are loaded so you can try things out. Adding your own files replaces them.</p>
+  <section class="tasks" aria-labelledby="tasksH">
+   <div class="thead"><h2 id="tasksH">Quick start</h2><span>Pick a job and Pressroom sets it up for you.</span></div>
+   <div class="tgrid"><button class="task" data-task="combine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="11" height="14" rx="2"/><rect x="10" y="3" width="11" height="14" rx="2"/></svg><span><b>Combine files</b><small>Merge PDFs, photos and documents into one PDF</small></span></button><button class="task" data-task="photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 19 6-6 4 4 3-3 4 4"/></svg><span><b>Photos to PDF</b><small>Turn pictures and screenshots into pages</small></span></button><button class="task" data-task="office"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h7M9 17h5"/></svg><span><b>Office files to PDF</b><small>Word, Excel and PowerPoint, with real text</small></span></button><button class="task" data-task="ocr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 10h8M8 14h5"/></svg><span><b>Make a scan searchable</b><small>Recognize text so it can be found and copied</small></span></button><button class="task" data-task="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span><b>Edit text in a PDF</b><small>Change wording, font or color on a page</small></span></button><button class="task" data-task="stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6z"/><path d="M9 17h6"/><path d="M10 7l2-2 2 2M12 5v7"/></svg><span><b>Number and watermark</b><small>Add page numbers, headers and a stamp</small></span></button><button class="task" data-task="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg><span><b>Password-protect</b><small>Lock a PDF and limit printing or copying</small></span></button><button class="task" data-task="split"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h7v18H4zM13 3h7v18h-7z"/><path d="M11 12h2"/></svg><span><b>Split a PDF</b><small>Save every page as its own file</small></span></button></div>
+  </section>
   <p class="note">Converts JPG, PNG, WebP, GIF, BMP, SVG and AVIF images, PDF, Word (.docx and .doc), Excel (.xlsx, .xls, .ods), PowerPoint (.pptx), HTML, Markdown, plain text, CSV and JSON, in any language including Chinese, Japanese, Korean, Arabic and Hebrew. Paste a screenshot with Ctrl+V. Drag pages to reorder.</p>
   <div id="status" role="status" aria-live="polite"></div>
+  <div id="dropHint" aria-hidden="true">Drop files to add them</div>
  </section>
  <aside aria-label="Settings">
-  <details open><summary>Page setup</summary>
+  <details open id="setupBox"><summary>Page setup</summary>
    <label class="fld">Page size<select data-k="size"><option value="letter">US Letter (8.5 × 11 in)</option><option value="legal">US Legal (8.5 × 14 in)</option><option value="a4">A4</option><option value="a3">A3</option><option value="a5">A5</option><option value="fit">Fit page to each image</option></select></label>
    <div class="fld">Orientation<div class="seg"><label><input type="radio" name="orient" value="auto" data-k="orient">Auto</label><label><input type="radio" name="orient" value="portrait" data-k="orient">Portrait</label><label><input type="radio" name="orient" value="landscape" data-k="orient">Landscape</label></div></div>
    <div class="row"><label class="fld">Margins<select data-k="margin" data-n><option value="0">None</option><option value="18">Narrow</option><option value="36">Normal</option><option value="72">Wide</option></select></label>
@@ -168,7 +207,7 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
    <label class="fld"><span>JPEG quality: <output id="qOut"></output></span><input type="range" min="0.4" max="1" step="0.05" data-k="quality" data-n></label>
    <label class="fld">Largest image side<select data-k="maxEdge" data-n><option value="0">Original resolution</option><option value="3000">3000 px</option><option value="2000">2000 px (good for print)</option><option value="1200">1200 px (small file)</option></select></label>
   </details>
-  <details><summary>Stamps and numbering</summary>
+  <details id="stampBox"><summary>Stamps and numbering</summary>
    <div class="row" style="grid-template-columns:1.25fr 1fr"><label class="fld">Page numbers<select data-k="num"><option value="off">Off</option><option value="bc">Bottom center</option><option value="br">Bottom right</option><option value="tr">Top right</option></select></label>
    <label class="fld">Style<select data-k="numFmt"><option value="n">1, 2, 3</option><option value="of">Page 1 of 9</option></select></label></div>
    <label class="fld">Start numbering at<input type="number" min="0" data-k="numStart" data-n></label>
@@ -209,6 +248,7 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
   </div>
  </aside>
 </main>
+<footer class="foot"><span><b>Pressroom PDF</b> · Free, private and built to run on your own device.</span><nav aria-label="Footer"><a href="contact.html" class="contactLink">Contact</a><a href="https://github.com/KabobSaget/pressroom-pdf" rel="noopener">Source on GitHub</a></nav></footer>
 
 <div class="modal" id="cropM" role="dialog" aria-modal="true" aria-labelledby="cropH">
  <div class="mbox">
@@ -1004,7 +1044,7 @@ async function addHtml(html,name){const d=new DOMParser().parseFromString(html,'
  pushFlow(finishPages(paginate([{G,blocks,hdr:{},ftr:{},start:'nextPage'}],none),none),name);
  if(remote+missed)warns.push(`${name}: ${remote+missed} picture${remote+missed>1?'s were':' was'} left out (only pictures stored inside the file can be included)`)}
 const IMG=/\.(jpe?g|png|gif|webp|bmp|svg|avif|ico|heic|heif)$/i,SHEET=/\.(xlsx|xlsm|xlsb|xls|ods|csv|tsv)$/i,TXT=/\.(txt|md|markdown|json|xml|log|ya?ml)$/i;
-async function importFiles(list){list=[...list];if(!list.length)return;if(busy)return status('Please wait for the current task to finish.','err');snap();if(pages.length&&pages.every(p=>p.sample)){pages=[];sel.clear()}busy=true;warns=[];const fails=[];
+async function importFiles(list,after){list=[...list];if(!list.length)return;if(busy)return status('Please wait for the current task to finish.','err');snap();if(pages.length&&pages.every(p=>p.sample)){pages=[];sel.clear()}const before=new Set(pages.map(p=>p.id));busy=true;warns=[];const fails=[];
  for(const [i,f] of list.entries()){status(`Reading ${f.name} (${i+1} of ${list.length})…`);const n=f.name.toLowerCase();
   try{if(f.type==='application/pdf'||n.endsWith('.pdf'))await addPdf(f);
    else if(f.type.startsWith('image/')||IMG.test(n))await addImg(f);
@@ -1021,7 +1061,8 @@ async function importFiles(list){list=[...list];if(!list.length)return;if(busy)r
  busy=false;render();
  if(fails.length)status('Some files were skipped. '+fails.join('. ')+'.'+(warns.length?' Also: '+warns.join('. ')+'.':''),'err');
  else if(warns.length)status(`Added ${list.length} file${list.length>1?'s':''}. Note: ${warns.join('. ')}.`,'note');
- else status(`Added ${list.length} file${list.length>1?'s':''}.`,'ok')}
+ else status(`Added ${list.length} file${list.length>1?'s':''}.`,'ok');
+ if(after){const added=pages.filter(p=>!before.has(p.id));if(added.length)try{after(added)}catch(e){console.error(e)}}}
 
 /* ---------- image baking ---------- */
 function bake(p,o={}){let s=p.src;if(p.edits&&p.edits.length){const e=mk(s.width,s.height),ex=e.getContext('2d');ex.drawImage(s,0,0);paintEdits(ex,s.width,s.height,p.edits,true);s=e}const c0=p.crop||{x:0,y:0,w:1,h:1};const sx=c0.x*s.width,sy=c0.y*s.height,sw=Math.max(1,c0.w*s.width),sh=Math.max(1,c0.h*s.height);let k=1;if(o.max&&Math.max(sw,sh)>o.max)k=o.max/Math.max(sw,sh);const dw=sw*k,dh=sh*k,r=norm(o.rot??p.rot),sw2=r%180!==0;
@@ -1063,25 +1104,29 @@ function rotate(ids,d){if(!ids.length)return status('Select pages first: click a
 function del(ids){if(!ids.length)return status('Select pages first: click a page to select it.');snap();pages=pages.filter(p=>!ids.includes(p.id));ids.forEach(i=>sel.delete(i));render();status(`Deleted ${ids.length} page${ids.length>1?'s':''}. Ctrl+Z to undo.`,'ok')}
 function move(from,to){if(to<0||to>=pages.length||from===to)return;snap();const [p]=pages.splice(from,1);pages.splice(to,0,p);render()}
 const fileIn=$('#fileIn');
-grid.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='add')return fileIn.click();const id=+b.closest('.card').dataset.id,i=idx(id),p=pages[i];if(!p)return;
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='add')return pick();const id=+b.closest('.card').dataset.id,i=idx(id),p=pages[i];if(!p)return;
  if(a==='toggle'){sel.has(id)?sel.delete(id):sel.add(id);render();grid.querySelector(`[data-id="${id}"] .sheet`)?.focus()}
  else if(a==='rotl')rotate([id],-90);else if(a==='rotr')rotate([id],90);else if(a==='del')del([id]);
  else if(a==='left'){move(i,i-1);grid.querySelector(`[data-id="${id}"] .left`)?.focus()}else if(a==='right'){move(i,i+1);grid.querySelector(`[data-id="${id}"] .right`)?.focus()}
  else if(a==='crop')openCrop(p);else if(a==='edit')openEdit(p);else if(a==='zoom')openPv(i)});
 grid.addEventListener('dblclick',e=>{const c=e.target.closest('.card');if(c)openPv(idx(+c.dataset.id))});
-fileIn.onchange=()=>{importFiles(fileIn.files);fileIn.value=''};
+let pendingTask=null;const ACCEPT=fileIn.accept;
+function pick(accept,after){fileIn.accept=accept||ACCEPT;pendingTask=after||null;fileIn.click()}
+fileIn.onchange=()=>{const t=pendingTask;pendingTask=null;importFiles(fileIn.files,t);fileIn.value='';fileIn.accept=ACCEPT};
+fileIn.addEventListener('cancel',()=>{pendingTask=null;fileIn.accept=ACCEPT});
 
 /* drag: reorder + file drop */
+function placeHint(){const h=$('#dropHint'),r=$('#desk').getBoundingClientRect(),t=Math.max(r.top,0)+10,b=Math.min(r.bottom,innerHeight)-10;Object.assign(h.style,{left:r.left+10+'px',width:r.width-20+'px',top:t+'px',height:Math.max(0,b-t)+'px'})}
 const desk=$('#desk');let dragId=null;
 grid.addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(!c)return;dragId=+c.dataset.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','page')});
 grid.addEventListener('dragend',()=>{dragId=null;grid.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
-desk.addEventListener('dragover',e=>{e.preventDefault();if(dragId==null){desk.classList.add('drag');return}const c=e.target.closest('.card');grid.querySelectorAll('.over').forEach(x=>x!==c&&x.classList.remove('over'));c&&c.classList.add('over')});
+desk.addEventListener('dragover',e=>{e.preventDefault();if(dragId==null){desk.classList.add('drag');placeHint();return}const c=e.target.closest('.card');grid.querySelectorAll('.over').forEach(x=>x!==c&&x.classList.remove('over'));c&&c.classList.add('over')});
 desk.addEventListener('dragleave',e=>{if(!desk.contains(e.relatedTarget))desk.classList.remove('drag')});
 desk.addEventListener('drop',e=>{e.preventDefault();desk.classList.remove('drag');if(dragId!=null){const c=e.target.closest('.card');if(c){const r=c.getBoundingClientRect();let to=idx(+c.dataset.id);const from=idx(dragId);if(e.clientX>r.left+r.width/2)to++;if(from<to)to--;move(from,to)}dragId=null;return}if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files)});
 document.addEventListener('paste',e=>{if(e.target.closest('input,textarea,select,[contenteditable="true"]')||eM.classList.contains('show'))return;const fs=[...(e.clipboardData?.files||[])];if(fs.length){e.preventDefault();importFiles(fs.map((f,i)=>f.name&&f.name!=='image.png'?f:new File([f],`pasted-${Date.now()}-${i}.png`,{type:f.type})));return}const t=e.clipboardData?.getData('text');if(t&&t.trim()){e.preventDefault();importFiles([new File([t],'pasted-text.txt',{type:'text/plain'})])}});
 
 /* toolbar */
-$('#bAdd').onclick=()=>fileIn.click();
+$('#bAdd').onclick=()=>pick();
 $('#bBlank').onclick=()=>{snap();const [W,H]=dims(false);pages.push({id:uid(),kind:'text',W,H,m:0,lines:[],rot:0,name:'Blank page'});render()};
 $('#bAll').onclick=()=>{sel=sel.size===pages.length?new Set():new Set(pages.map(p=>p.id));render()};
 $('#bRotL').onclick=()=>rotate([...sel],-90);$('#bRotR').onclick=()=>rotate([...sel],90);
@@ -1201,6 +1246,41 @@ showOut();
 function updLock(){const on=wantsProtect();$('#lockNote').textContent=on?($('#pwOpen').value?'On: the PDF will ask for a password when opened.':'On: the PDF opens freely but the permissions you set apply.'):'Off.';$('#lockNote').className='hint lk'+(on?' on':'')}
 for(const id of['pwOpen','pwOwner'])$('#'+id).addEventListener('input',updLock);$('#pwShow').addEventListener('change',e=>{for(const id of['pwOpen','pwOwner'])$('#'+id).type=e.target.checked?'text':'password'});updLock();
 
+/* ---------- quick start: common jobs set themselves up ---------- */
+function openPanel(id,focusSel){const d=$('#'+id);if(!d)return;d.open=true;
+ d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),2400);
+ if(focusSel)setTimeout(()=>$(focusSel)?.focus({preventScroll:true}),350)}
+function flashEl(el){if(!el)return;el.scrollIntoView({behavior:'smooth',block:'nearest'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2400)}
+const QS_IMG='image/*',QS_PDF='.pdf,application/pdf',QS_OFFICE='.docx,.doc,.xlsx,.xlsm,.xlsb,.xls,.ods,.csv,.tsv,.pptx';
+const real=()=>pages.some(p=>!p.sample);
+const TASKS={
+ combine:()=>pick(null,()=>status('Drag the pages into the order you want, then click Save as PDF.','ok')),
+ photos:()=>pick(QS_IMG,()=>{openPanel('setupBox');status('Choose the page size and margins in Page setup, then click Save as PDF.','ok')}),
+ office:()=>pick(QS_OFFICE,()=>status('Done. The text in these pages is real text you can select and search. Click Save as PDF when ready.','ok')),
+ ocr:()=>{const go=()=>openPanel('ocrBox','#ocrRun');real()?go():pick(QS_IMG+','+QS_PDF,go)},
+ edit:()=>{const go=list=>{const p=(list||pages).find(q=>q.kind==='pdf'||q.kind==='img');if(p)openEdit(p);else status('Add a PDF or a picture first, then click its pencil button to edit the text.')};
+  const pdfs=pages.filter(p=>!p.sample&&p.kind==='pdf');pdfs.length?go(pdfs):pick(QS_PDF,go)},
+ stamp:()=>{const go=()=>openPanel('stampBox','[data-k=num]');real()?go():pick(null,go)},
+ lock:()=>{const go=()=>openPanel('pwBox','#pwOpen');real()?go():pick(null,go)},
+ split:()=>{const go=()=>{flashEl($('#saveSplit'));status('Click "Split: one PDF per page" to save each page as its own PDF.','ok')};real()?go():pick(QS_PDF,go)}};
+document.querySelector('.tgrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b)return;if(busy)return status('Please wait for the current task to finish.','err');TASKS[b.dataset.task]?.()});
+
+/* ---------- live stamp preview: page numbers, header, footer and watermark drawn over the thumbnails ---------- */
+function stampPreview(){const on=S.num!=='off'||S.header.trim()||S.footer.trim()||S.wm.trim();const cards=grid.querySelectorAll('.card');const n=pages.length;
+ cards.forEach((c,i)=>{const sh=c.querySelector('.sheet'),cv=sh&&sh.querySelector('canvas');let ov=sh&&sh.querySelector('.stov');
+  if(!on||!cv){ov&&ov.remove();return}
+  if(!ov){ov=document.createElement('span');ov.className='stov';ov.setAttribute('aria-hidden','true');sh.append(ov)}
+  const r=cv.getBoundingClientRect(),q=sh.getBoundingClientRect();if(!r.width)return;
+  Object.assign(ov.style,{left:r.left-q.left+'px',top:r.top-q.top+'px',width:r.width+'px',height:r.height+'px'});
+  ov.dataset.num=S.num;const H=r.height;ov.style.setProperty('--fs',Math.max(5.5,H*0.034)+'px');
+  const num=S.num==='off'?'':S.numFmt==='n'?String(i+S.numStart):`Page ${i+S.numStart} of ${n+S.numStart-1}`;
+  const wm=S.wm.trim();ov.style.setProperty('--ws',Math.min(H*0.2,Math.hypot(r.width,H)*0.6/Math.max(1,wm.length*0.62))+'px');
+  ov.replaceChildren();const add=(cls,t,op)=>{if(!t)return;const e=document.createElement('i');e.className=cls;e.textContent=t;if(op!=null)e.style.opacity=Math.max(.15,op);ov.append(e)};
+  add('h',S.header.trim());add('f',S.footer.trim());add('n '+S.num,num);add('w',wm,S.wmOp*1.4)})}
+let spT=0;const spLater=()=>{clearTimeout(spT);spT=setTimeout(stampPreview,60)};
+$('aside').addEventListener('input',spLater);$('aside').addEventListener('change',spLater);addEventListener('resize',spLater);
+new MutationObserver(spLater).observe(grid,{childList:true,subtree:true});
+
 /* ---------- OCR: searchable text for scans and pictures (Tesseract.js, language data shipped with this page) ---------- */
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/',TCORE='https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/';
 const OCRS={worker:null,lang:null,prog:null};
@@ -1317,6 +1397,7 @@ async function flattenPdfPage(out,E,p){const pg0=await srcs.get(p.sid).js.getPag
  await textLayer(E,pg,words,w=>({x:w.x*W,y:H-(w.y+w.h)*H,w:w.w*W,h:w.h*H}));await drawEditTexts(E,pg,p.edits,{x:0,y:0,w:W,h:H});return pg}
 
 /* embedded in another site (for example Google Sites): offer a full-screen link, since some browsers block downloads inside embeds */
+try{if(window.claude)document.querySelectorAll('#navContact,.contactLink').forEach(l=>{l.href='https://kabobsaget.github.io/pressroom-pdf/contact.html';l.target='_blank';l.rel='noopener'})}catch{}
 try{if(window.top!==window.self&&!window.claude){const b=document.createElement('a');b.href=location.href;b.target='_blank';b.rel='noopener';b.className='btn pri';b.textContent='Open full screen';$('#hacts').append(b)}}catch{}
 /* installable app (Android, iOS, tablets, desktop): offline support, install button, open files from the system */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch{}
