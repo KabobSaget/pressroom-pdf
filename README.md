@@ -30,8 +30,9 @@ Most everyday PDF jobs, like combining a few scans, turning a Word file into a P
 
 | | |
 |---|---|
-| **Convert to PDF** | JPG, PNG, WebP, GIF, BMP, SVG and AVIF images; Word (.docx and .doc); Excel (.xlsx, .xls, .ods, .csv); PowerPoint (.pptx); HTML, Markdown, plain text and JSON; and existing PDFs |
+| **Convert to PDF** | JPG, PNG, WebP, GIF, BMP, SVG and AVIF images; Word (.docx and .doc); Excel (.xlsx, .xls, .ods, .csv); PowerPoint (.pptx); FigJam boards (.jam); HTML, Markdown, plain text and JSON; and existing PDFs |
 | **Arrange pages** | Merge files, drag pages to reorder, rotate, crop, delete, add blank pages, and undo any step |
+| **FigJam boards** | A .jam file becomes a page showing the whole board, plus a page for each section when there are several. Stickies, shapes, connectors, tables, code blocks and text are drawn from FigJam's own outlines, and all the text stays searchable |
 | **Real text, not pictures** | Word, HTML and text files become PDFs with selectable, searchable text, with headers, footers, footnotes, tables, charts and text boxes |
 | **Any language** | Chinese, Japanese, Korean, Arabic, Hebrew, Cyrillic, Greek and emoji all display correctly |
 | **Stamps** | Page numbers, header and footer text, and a watermark, which stay upright on rotated pages |
@@ -92,6 +93,7 @@ Use the [contact page](https://kabobsaget.github.io/pressroom-pdf/contact.html) 
 - Word files are laid out to closely match Word's own page and line breaks. Fonts other than Calibri, Cambria, Arial, Times New Roman and Courier New are replaced with similar ones.
 - Old PowerPoint (.ppt) files, SmartArt, EMF/WMF pictures, multi-column Word layouts, Thai and Hindi text, and handwriting recognition aren't supported yet.
 - Edited text doesn't re-flow the rest of the paragraph.
+- FigJam boards are converted as high-resolution pictures with a searchable text layer. Figma design (.fig) and Slides (.deck) files aren't supported yet. To get a .jam file, open the board in FigJam and choose Main menu → File → Save local copy.
 - The first time you run OCR in a language, the recognition engine and that language pack download once and are then kept on your device.
 
 ## Project files
@@ -110,4 +112,4 @@ The app is a static site, so it can be hosted anywhere that serves files over HT
 
 ## Built with
 
-[pdf-lib](https://pdf-lib.js.org/) for writing PDFs, [PDF.js](https://mozilla.github.io/pdf.js/) for reading them, [Tesseract.js](https://tesseract.projectnaptha.com/) for text recognition, [JSZip](https://stuk.github.io/jszip/) and [SheetJS](https://sheetjs.com/) for Office files, and open-source fonts including Carlito, Caladea, Liberation and DejaVu.
+[pdf-lib](https://pdf-lib.js.org/) for writing PDFs, [PDF.js](https://mozilla.github.io/pdf.js/) for reading them, [Tesseract.js](https://tesseract.projectnaptha.com/) for text recognition, [JSZip](https://stuk.github.io/jszip/) and [SheetJS](https://sheetjs.com/) for Office files, [fzstd](https://github.com/101arrowz/fzstd) for FigJam files, and open-source fonts including Carlito, Caladea, Liberation and DejaVu.

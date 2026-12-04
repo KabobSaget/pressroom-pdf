@@ -190,7 +190,7 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
    <div class="thead"><h2 id="tasksH">Quick start</h2><span>Pick a job and Pressroom sets it up for you.</span></div>
    <div class="tgrid"><button class="task" data-task="combine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="11" height="14" rx="2"/><rect x="10" y="3" width="11" height="14" rx="2"/></svg><span><b>Combine files</b><small>Merge PDFs, photos and documents into one PDF</small></span></button><button class="task" data-task="photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 19 6-6 4 4 3-3 4 4"/></svg><span><b>Photos to PDF</b><small>Turn pictures and screenshots into pages</small></span></button><button class="task" data-task="office"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h7M9 17h5"/></svg><span><b>Office files to PDF</b><small>Word, Excel and PowerPoint, with real text</small></span></button><button class="task" data-task="ocr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 10h8M8 14h5"/></svg><span><b>Make a scan searchable</b><small>Recognize text so it can be found and copied</small></span></button><button class="task" data-task="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span><b>Edit text in a PDF</b><small>Change wording, font or color on a page</small></span></button><button class="task" data-task="stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6z"/><path d="M9 17h6"/><path d="M10 7l2-2 2 2M12 5v7"/></svg><span><b>Number and watermark</b><small>Add page numbers, headers and a stamp</small></span></button><button class="task" data-task="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg><span><b>Password-protect</b><small>Lock a PDF and limit printing or copying</small></span></button><button class="task" data-task="split"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h7v18H4zM13 3h7v18h-7z"/><path d="M11 12h2"/></svg><span><b>Split a PDF</b><small>Save every page as its own file</small></span></button></div>
   </section>
-  <p class="note">Converts JPG, PNG, WebP, GIF, BMP, SVG and AVIF images, PDF, Word (.docx and .doc), Excel (.xlsx, .xls, .ods), PowerPoint (.pptx), HTML, Markdown, plain text, CSV and JSON, in any language including Chinese, Japanese, Korean, Arabic and Hebrew. Paste a screenshot with Ctrl+V. Drag pages to reorder.</p>
+  <p class="note">Converts JPG, PNG, WebP, GIF, BMP, SVG and AVIF images, PDF, Word (.docx and .doc), Excel (.xlsx, .xls, .ods), PowerPoint (.pptx), FigJam boards (.jam), HTML, Markdown, plain text, CSV and JSON, in any language including Chinese, Japanese, Korean, Arabic and Hebrew. Paste a screenshot with Ctrl+V. Drag pages to reorder.</p>
   <div id="status" role="status" aria-live="polite"></div>
   <div id="dropHint" aria-hidden="true">Drop files to add them</div>
  </section>
@@ -283,7 +283,7 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
   <label class="chk" id="edSecureRow"><input type="checkbox" id="edSecure" checked>Remove the original text completely (recommended). This rebuilds the page as a high-resolution image with a searchable text layer; links and form fields on this page are not kept. Untick to keep the page fully vector; the old text is then only covered and can still be copied out.</label>
  </div>
 </div>
-<input type="file" id="fileIn" multiple hidden accept="image/*,.pdf,.docx,.doc,.xlsx,.xlsm,.xlsb,.xls,.ods,.pptx,.ppt,.html,.htm,.md,.markdown,.txt,.csv,.tsv,.json,.xml,.log,.yml,.yaml">
+<input type="file" id="fileIn" multiple hidden accept="image/*,.pdf,.docx,.doc,.xlsx,.xlsm,.xlsb,.xls,.ods,.pptx,.ppt,.jam,.html,.htm,.md,.markdown,.txt,.csv,.tsv,.json,.xml,.log,.yml,.yaml">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -819,8 +819,197 @@ async function addDocx(f){await loadScript(LIB.zip);let z;try{z=await window.JSZ
  pushFlow(pages0,f.name);
  const sk=Object.entries(skipped);if(sk.length)warns.push(`${f.name}: left out ${sk.map(([k,v])=>`${v} ${(SKIP[k]||[k,k])[v>1?1:0]}`).join(', ')}`)}
 
+/* ---------- FigJam (.jam) reader ----------
+   A .jam file is a ZIP (store mode) holding canvas.fig, meta.json, thumbnail.png and images/<sha1>.
+   canvas.fig = 8-byte prelude ("fig-jam.") + uint32 version + length-prefixed chunks:
+   chunk 0 = deflate-raw Kiwi binary schema, chunk 1 = zstd or deflate-raw Kiwi message (nodeChanges, blobs).
+   The Kiwi decoder below interprets the schema directly (no generated code, so it works under strict page security). */
+const JAM=(()=>{
+ const TYPES=['bool','byte','int','uint','float','string','int64','uint64'],KINDS=['ENUM','STRUCT','MESSAGE'];
+ class BB{constructor(u){this.u=u;this.i=0}
+  byte(){if(this.i>=this.u.length)throw new Error('kiwi: read past end');return this.u[this.i++]}
+  uint(){let v=0,s=0,b;do{b=this.byte();v|=(b&127)<<s;s+=7}while(b&128&&s<35);return v>>>0}
+  int(){const v=this.uint();return v&1?~(v>>>1):v>>>1}
+  uint64(){let v=0,m=1,b;do{b=this.byte();v+=(b&127)*m;m*=128}while(b&128&&m<2**63);return v}
+  int64(){const v=this.uint64();return v%2?-(v+1)/2:v/2}
+  float(){const f=this.byte();if(f===0)return 0;let bits=f|this.byte()<<8|this.byte()<<16|this.byte()<<24;bits=(bits<<23|bits>>>9)>>>0;F32I[0]=bits;return F32[0]}
+  str(){let s='',a=[];for(;;){const c=this.byte();if(c===0)break;a.push(c)}return DEC.decode(new Uint8Array(a))}
+  bytes(){const n=this.uint(),r=this.u.subarray(this.i,this.i+n);this.i+=n;return r}}
+ const F32=new Float32Array(1),F32I=new Uint32Array(F32.buffer),DEC=new TextDecoder();
+ function schema(u){const bb=new BB(u),defs=[],n=bb.uint();
+  for(let d=0;d<n;d++){const name=bb.str(),kind=KINDS[bb.byte()],fc=bb.uint(),fields=[];
+   for(let f=0;f<fc;f++){const fname=bb.str(),type=bb.int(),isArray=!!(bb.byte()&1),value=bb.uint();fields.push({name:fname,type,isArray,value})}
+   defs.push({name,kind,fields})}
+  for(const d of defs){d.byValue=new Map(d.fields.map(f=>[f.value,f]))}
+  return defs}
+ function decoder(defs){
+  const one=(t,bb)=>{if(t<0)switch(~t){case 0:return !!bb.byte();case 1:return bb.byte();case 2:return bb.int();case 3:return bb.uint();case 4:return bb.float();case 5:return bb.str();case 6:return bb.int64();case 7:return bb.uint64()}
+   const d=defs[t];if(!d)throw new Error('kiwi: bad type '+t);
+   if(d.kind==='ENUM'){const v=bb.uint(),f=d.byValue.get(v);return f?f.name:v}
+   const o={};
+   if(d.kind==='STRUCT'){for(const f of d.fields)o[f.name]=val(f,bb);return o}
+   for(;;){const v=bb.uint();if(v===0)return o;const f=d.byValue.get(v);if(!f)throw new Error('kiwi: unknown field '+v+' in '+d.name);o[f.name]=val(f,bb)}};
+  const val=(f,bb)=>{if(!f.isArray)return one(f.type,bb);if(f.type===~1)return bb.bytes();const n=bb.uint(),a=new Array(n);for(let i=0;i<n;i++)a[i]=one(f.type,bb);return a};
+  return(name,u)=>{const t=defs.findIndex(d=>d.name===name);if(t<0)throw new Error('kiwi: no '+name);return one(t,new BB(u))}}
+ async function inflateRaw(u){const s=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())}
+ async function unpack(u){if(u[0]===0x28&&u[1]===0xb5&&u[2]===0x2f&&u[3]===0xfd){
+   if(!window.fzstd){try{await loadScript(LIB.zstd)}catch{}}if(!window.fzstd)throw new Error('lib');return window.fzstd.decompress(u)}
+  return inflateRaw(u)}
+ async function canvas(u){const pre=String.fromCharCode(...u.subarray(0,8));if(!pre.startsWith('fig-'))throw{m:'this does not look like a FigJam file'};
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength),chunks=[];let o=12;
+  while(o+4<=u.length){const n=dv.getUint32(o,true);o+=4;if(o+n>u.length)break;chunks.push(u.subarray(o,o+n));o+=n}
+  if(chunks.length<2)throw{m:'the FigJam file is incomplete or damaged'};
+  const defs=schema(await inflateRaw(chunks[0])),msg=decoder(defs)('Message',await unpack(chunks[1]));
+  return{prelude:pre,version:dv.getUint32(8,true),msg}}
+ /* bytes -> {kind,msg,images:Map(sha1hex->Uint8Array),meta,thumb} */
+ async function read(buf){const u=new Uint8Array(buf);let images=new Map(),meta=null,thumb=null,c;
+  if(u[0]===0x50&&u[1]===0x4b){await loadScript(LIB.zip);const z=await window.JSZip.loadAsync(u);
+   const cf=Object.keys(z.files).find(k=>/(^|\/)canvas\.fig$/.test(k));if(!cf)throw{m:'the FigJam file has no board inside it'};
+   c=await canvas(await z.file(cf).async('uint8array'));
+   for(const k of Object.keys(z.files)){const e=z.files[k];if(e.dir)continue;
+    if(/(^|\/)images\/[^/]+$/.test(k))images.set(k.split('/').pop(),await e.async('uint8array'));
+    else if(/(^|\/)meta\.json$/.test(k)){try{meta=JSON.parse(await e.async('string'))}catch{}}
+    else if(/(^|\/)thumbnail\.png$/.test(k))thumb=await e.async('uint8array')}}
+  else c=await canvas(u);
+  return{...c,images,meta,thumb}}
+ /* ---------- scene ---------- */
+ const gid=g=>g?g.sessionID+':'+g.localID:'';
+ function scene(doc){const nodes=(doc.msg.nodeChanges||[]).filter(n=>n.guid),byId=new Map(),kids=new Map();
+  for(const n of nodes)byId.set(gid(n.guid),n);
+  for(const n of nodes){const p=n.parentIndex&&gid(n.parentIndex.guid);if(!p)continue;if(!kids.has(p))kids.set(p,[]);kids.get(p).push(n)}
+  for(const a of kids.values())a.sort((x,y)=>{const px=x.parentIndex.position||'',py=y.parentIndex.position||'';return px<py?-1:px>py?1:0});
+  const blobs=(doc.msg.blobs||[]).map(b=>b&&b.bytes||b);
+  const doc0=nodes.find(n=>n.type==='DOCUMENT');
+  const pages=(kids.get(gid(doc0&&doc0.guid))||[]).filter(n=>n.type==='CANVAS'&&!n.internalOnly&&n.visible!==false);
+  return{byId,kids:id=>kids.get(id)||[],blobs,pages,images:doc.images}}
+ /* affine [a,b,c,d,e,f] like canvas setTransform */
+ const M=n=>{const t=n.transform;return t?[t.m00,t.m10,t.m01,t.m11,t.m02,t.m12]:[1,0,0,1,0,0]};
+ const mul=(A,B)=>[A[0]*B[0]+A[2]*B[1],A[1]*B[0]+A[3]*B[1],A[0]*B[2]+A[2]*B[3],A[1]*B[2]+A[3]*B[3],A[0]*B[4]+A[2]*B[5]+A[4],A[1]*B[4]+A[3]*B[5]+A[5]];
+ const app=(A,x,y)=>[A[0]*x+A[2]*y+A[4],A[1]*x+A[3]*y+A[5]];
+ function box(A,w,h){const p=[app(A,0,0),app(A,w,0),app(A,0,h),app(A,w,h)],xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);return{x:Math.min(...xs),y:Math.min(...ys),x2:Math.max(...xs),y2:Math.max(...ys)}}
+ function path(u){const P=new Path2D();if(!u||!u.length)return P;const v=new DataView(u.buffer,u.byteOffset,u.byteLength);let o=0;const f=()=>{const r=v.getFloat32(o,true);o+=4;return r};
+  try{while(o<u.length){const c=u[o++];if(c===0)P.closePath();else if(c===1){const x=f(),y=f();P.moveTo(x,y)}else if(c===2){const x=f(),y=f();P.lineTo(x,y)}
+   else if(c===3){const a=f(),b=f(),x=f(),y=f();P.quadraticCurveTo(a,b,x,y)}else if(c===4){const a=f(),b=f(),cc=f(),d=f(),x=f(),y=f();P.bezierCurveTo(a,b,cc,d,x,y)}else break}}catch{}
+  return P}
+ const rgba=(c,op=1)=>c?`rgba(${Math.round(c.r*255)},${Math.round(c.g*255)},${Math.round(c.b*255)},${(c.a==null?1:c.a)*op})`:'transparent';
+ const hex=h=>typeof h==='string'?h:[...(h||[])].map(b=>b.toString(16).padStart(2,'0')).join('');
+ /* ---------- render ---------- */
+ async function render(S,page,clip,opt={}){
+  const vis=n=>n.visible!==false;
+  // world boxes of everything on the page, for bounds and connector fallbacks
+  const W=new Map(),B=new Map();
+  (function walk(n,A){for(const k of S.kids(gid(n.guid))){if(!vis(k))continue;const K=mul(A,M(k));W.set(gid(k.guid),K);const sz=k.size||{x:0,y:0};B.set(gid(k.guid),box(K,sz.x,sz.y));walk(k,K)}})(page,[1,0,0,1,0,0]);
+  let bb=clip;if(!bb){const top=S.kids(gid(page.guid)).filter(vis).map(k=>B.get(gid(k.guid))).filter(Boolean);if(!top.length)return null;
+   bb={x:Math.min(...top.map(b=>b.x)),y:Math.min(...top.map(b=>b.y)),x2:Math.max(...top.map(b=>b.x2)),y2:Math.max(...top.map(b=>b.y2))};
+   const pad=Math.max(24,0.03*Math.max(bb.x2-bb.x,bb.y2-bb.y));bb={x:bb.x-pad,y:bb.y-pad-28,x2:bb.x2+pad,y2:bb.y2+pad}}
+  const bw=Math.max(1,bb.x2-bb.x),bh=Math.max(1,bb.y2-bb.y),maxSide=opt.maxSide||6000,maxArea=opt.maxArea||30e6;
+  const k=Math.max(0.05,Math.min(opt.scale||3,maxSide/Math.max(bw,bh),Math.sqrt(maxArea/(bw*bh))));
+  const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(bw*k));cv.height=Math.max(1,Math.round(bh*k));
+  const x=cv.getContext('2d');const paper=opt.bg||(page.backgroundEnabled!==false&&page.backgroundColor?rgba(page.backgroundColor,page.backgroundOpacity==null?1:page.backgroundOpacity):'#ffffff');x.fillStyle=paper;x.fillRect(0,0,cv.width,cv.height);
+  const V=[k,0,0,k,-bb.x*k,-bb.y*k],words=[],k0=k;const imgCache=new Map();
+  const getImg=async h=>{h=hex(h);if(imgCache.has(h))return imgCache.get(h);const u=S.images.get(h);let im=null;if(u){try{im=await createImageBitmap(new Blob([u]))}catch{}}imgCache.set(h,im);return im};
+  const fillPaints=async(n,P,paints,w,h,rule='nonzero')=>{for(const p of paints||[]){if(p.visible===false)continue;const op=p.opacity==null?1:p.opacity;
+    if(p.type==='SOLID'){x.fillStyle=rgba(p.color,op);x.fill(P,rule)}
+    else if(/GRADIENT/.test(p.type||'')&&p.stops&&p.stops.length){x.fillStyle=rgba(p.stops[0].color,op);x.fill(P,rule)}
+    else if(p.type==='IMAGE'&&p.image&&p.image.hash){const im=await getImg(p.image.hash);if(im){x.save();x.clip(P);const s=Math.max(w/im.width,h/im.height);x.globalAlpha*=op;x.drawImage(im,(w-im.width*s)/2,(h-im.height*s)/2,im.width*s,im.height*s);x.restore()}}}};
+  const shapePath=(n,w,h)=>{const P=new Path2D(),t=n.shapeWithTextType||n.type,r=n.cornerRadius||0;
+   if(t==='ELLIPSE')P.ellipse(w/2,h/2,w/2,h/2,0,0,Math.PI*2);
+   else if(t==='DIAMOND'){P.moveTo(w/2,0);P.lineTo(w,h/2);P.lineTo(w/2,h);P.lineTo(0,h/2);P.closePath()}
+   else if(t==='TRIANGLE_UP'){P.moveTo(w/2,0);P.lineTo(w,h);P.lineTo(0,h);P.closePath()}
+   else if(t==='TRIANGLE_DOWN'){P.moveTo(0,0);P.lineTo(w,0);P.lineTo(w/2,h);P.closePath()}
+   else if(P.roundRect)P.roundRect(0,0,w,h,Math.min(r||(t==='ROUNDED_RECTANGLE'?Math.min(w,h)*0.12:0),w/2,h/2));else P.rect(0,0,w,h);return P};
+  const font=(n,fz)=>{const f=n.fontName||{},st=(f.style||'').toLowerCase(),wt=/black|heavy/.test(st)?900:/extra ?bold/.test(st)?800:/semi ?bold/.test(st)?600:/bold/.test(st)?700:/medium/.test(st)?500:/light/.test(st)?300:400;
+   const mono=n.type==='CODE_BLOCK'||/mono|code|courier/i.test(f.family||'');return`${/italic/.test(st)?'italic ':''}${wt} ${fz}px ${mono?'"Source Code Pro",ui-monospace,Menlo,Consolas,monospace':`"${(f.family||'Inter').replace(/"/g,'')}",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif`}`};
+  const textColor=n=>n.type==='CODE_BLOCK'?'#f4f4f5':n.type==='TEXT'&&n.fillPaints&&n.fillPaints.find(p=>p.type==='SOLID'&&p.visible!==false)?rgba(n.fillPaints.find(p=>p.type==='SOLID'&&p.visible!==false).color):'#1e1e1e';
+  /* text: Figma's own glyph outlines when present (exact), else the browser's fonts on Figma's baselines */
+  const solid=ps=>(ps||[]).find(p=>p&&p.visible!==false&&p.type==='SOLID');
+  const pc=(p,f)=>p?rgba(p.color,p.opacity==null?1:p.opacity):f;
+  async function text(st,d,A,w,h,fallbackColor){const td=st.textData,raw=td&&td.characters;if(!raw||!raw.trim()||!d)return;const chars=Array.from(raw),cut=(a,b)=>chars.slice(a,b).join('');const fz=st.fontSize||16;
+   const base=pc(solid(st.fillPaints),fallbackColor||'#1e1e1e');const ids=td.characterStyleIDs||[],tbl=new Map((td.styleOverrideTable||[]).map(o=>[o.styleID,pc(solid(o.fillPaints),null)]));
+   const colorAt=ci=>(ids[ci]&&tbl.get(ids[ci]))||base;
+   const glyphs=d.glyphs||[];
+   if(glyphs.length&&glyphs.some(g=>g.commandsBlob!=null)){for(const g of glyphs){const gs=g.fontSize||fz,p=g.position||{x:0,y:0};x.fillStyle=colorAt(g.firstCharacter||0);
+     if(g.emojiCodePoints&&g.emojiCodePoints.length){x.save();x.font=`${gs}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.fillText(String.fromCodePoint(...g.emojiCodePoints),p.x,p.y);x.restore();continue}
+     const u=g.commandsBlob!=null&&S.blobs[g.commandsBlob];if(!u||!u.length){const ch=chars[g.firstCharacter]||' ';if(!/\s/.test(ch)){x.save();x.font=font(st,gs);x.fillText(ch,p.x,p.y);x.restore()}continue}
+     x.save();x.translate(p.x,p.y);if(g.rotation)x.rotate(g.rotation);x.scale(gs,-gs);x.fill(path(u));x.restore()}}
+   else{x.fillStyle=base;const bl=d.baselines||[];x.font=font(st,fz);x.textBaseline='alphabetic';let s0=0;
+    if(bl.length)for(const b of bl){const s=cut(b.firstCharacter!=null?b.firstCharacter:s0,b.endCharacter).replace(/\n$/,'');s0=b.endCharacter;x.fillText(s,b.position.x,b.position.y)}
+    else{const lines=wrap(raw,w>4?w-8:1e9),lh=fz*1.3;lines.forEach((s,i)=>x.fillText(s,4,fz+i*lh))}}
+   // searchable text: one entry per line, in output-image fractions
+   const q=mul(V,A),bl=d.baselines||[];let s0=0;x.font=font(st,fz);
+   const put=(t,x0,y0,x1,y1)=>{t=t.trim();if(!t)return;const P0=app(q,x0,y0),P1=app(q,x1,y1);words.push({t,x:Math.min(P0[0],P1[0])/cv.width,y:Math.min(P0[1],P1[1])/cv.height,w:Math.abs(P1[0]-P0[0])/cv.width,h:Math.abs(P1[1]-P0[1])/cv.height})};
+   if(bl.length)for(const b of bl){const t=cut(b.firstCharacter!=null?b.firstCharacter:s0,b.endCharacter);s0=b.endCharacter;const asc=b.lineAscent||fz*0.8;put(t,b.position.x,b.position.y-asc,b.position.x+(b.width||x.measureText(t).width),b.position.y-asc+(b.lineHeight||fz*1.2))}
+   else wrap(raw,w>4?w-8:1e9).forEach((t,i)=>put(t,4,i*fz*1.3,4+x.measureText(t).width,i*fz*1.3+fz*1.25))}
+  /* FigJam widgets (stickies, shapes, connectors, tables, code blocks) keep their drawn sub-layers in
+     derivedImmutableFrameData (geometry, glyphs) and their styles in nodeGenerationData (colors, fonts, words),
+     matched by guidPath. */
+  const secs=[];(function walk(n,A){for(const k of S.kids(gid(n.guid))){if(!vis(k))continue;const K=mul(A,M(k));if(k.type==='SECTION'){const f=(k.fillPaints||[]).find(p=>p.type==='SOLID'&&p.visible!==false);if(f)secs.push({b:B.get(gid(k.guid)),c:rgba(f.color,f.opacity==null?1:f.opacity)})}walk(k,K)}})(page,[1,0,0,1,0,0]);
+  const under=(Q,w,h)=>{const c=app(Q,w/2,h/2),px=(c[0]/k0)+bb.x,py=(c[1]/k0)+bb.y;for(let i=secs.length-1;i>=0;i--){const b=secs[i].b;if(px>=b.x&&px<=b.x2&&py>=b.y&&py<=b.y2)return secs[i].c}return paper};
+  const pkey=o=>((o.guidPath&&o.guidPath.guids)||[]).map(g=>g.sessionID+':'+g.localID);
+  async function widget(n,A){const D=n.derivedImmutableFrameData.overrides||[],G=new Map(),T=new Map();
+   for(const o of (n.nodeGenerationData&&n.nodeGenerationData.overrides)||[])G.set(pkey(o).join('/'),o);
+   for(const o of D)T.set(pkey(o).join('/'),o);
+   const ownT=n.type==='TABLE',cellT=ownT&&G.get('40000000:2')||{};
+   const tText=ownT&&solid((G.get('40000000:3')||{}).fillPaints);
+   const bg=page.backgroundEnabled!==false&&page.backgroundColor?rgba(page.backgroundColor):'#ffffff';
+   for(const pass of [0,1])for(const d of D){const k=pkey(d),key=k.join('/'),st=G.get(key);if(st&&st.visible===false)continue;if(!pass===!!d.derivedTextData)continue;
+    // position: compose the transforms of the sub-layer's ancestors; table cell text sits inside its cell
+    let L=[1,0,0,1,0,0];for(let m=1;m<k.length;m++){const a=T.get(k.slice(0,m).join('/'));if(a&&a.transform)L=mul(L,M(a))}
+    if(n.type==='CONNECTOR'&&key==='40000000:1'){const bgL=T.get('40000000:2');if(bgL&&bgL.transform&&G.has('40000000:2'))L=mul(L,M(bgL))}
+    if(ownT&&k.length===3&&!/:0$/.test(k[0])){const c=T.get(['40000000:0',...k.slice(1)].join('/'));if(c&&c.transform)L=mul(L,M(c))}
+    const B2=mul(mul(A,L),M(d));const w=(d.size&&d.size.x)||0,h=(d.size&&d.size.y)||0;
+    x.save();x.setTransform(...mul(V,B2));x.globalAlpha*=(st&&st.opacity!=null?st.opacity:1);
+    const geo=a=>(a||[]).map(g=>({u:S.blobs[g.commandsBlob],r:/ODD/.test(g.windingRule||'')?'evenodd':'nonzero'})).filter(g=>g.u&&g.u.length);
+    const fg=geo(d.fillGeometry),sg=geo(d.strokeGeometry);
+    if(fg.length&&(st||ownT)){let fp=st&&st.fillPaints;
+      if(n.type==='CONNECTOR'&&(!fp||!fp.length)){x.fillStyle=under(mul(V,B2),w,h);for(const g of fg)x.fill(path(g.u),g.r);fp=[]}
+      if(ownT&&(!fp||!fp.length))fp=cellT.fillPaints&&cellT.fillPaints.length?cellT.fillPaints:[{type:'SOLID',color:{r:1,g:1,b:1,a:1}}];
+      if(n.type==='STICKY'&&/^40000000:0$/.test(key)){x.save();x.shadowColor='rgba(0,0,0,.16)';x.shadowBlur=12*k0;x.shadowOffsetY=4*k0;x.fillStyle=pc(solid(fp),'#fff');x.fill(path(fg[0].u));x.restore()}
+      for(const g of fg)await fillPaints(st||n,path(g.u),fp,w,h,g.r)}
+    if(sg.length){const sp=(st&&st.strokePaints&&st.strokePaints.length)?st.strokePaints:ownT?(cellT.strokePaints&&cellT.strokePaints.length?cellT.strokePaints:[{type:'SOLID',color:{r:0,g:0,b:0,a:1},opacity:.2}]):null;if(sp)for(const g of sg)await fillPaints(st||n,path(g.u),sp,w,h,g.r)}
+    if(d.derivedTextData&&st&&st.textData)await text(st,d.derivedTextData,B2,w,h,ownT&&tText?pc(tText):null);
+    x.restore()}}
+  function wrap(t,mw){const out=[];x.save();for(const para of t.split('\n')){let line='';for(const wd of para.split(/(\s+)/)){const tryL=line+wd;if(line.trim()&&x.measureText(tryL).width>mw){out.push(line.trimEnd());line=wd.trimStart()}else line=tryL}out.push(line)}x.restore();return out}
+  async function draw(n,A,depth){if(!vis(n))return;const w=(n.size&&n.size.x)||0,h=(n.size&&n.size.y)||0;const op=n.opacity==null?1:n.opacity;
+   x.save();x.globalAlpha*=op;x.setTransform(...mul(V,A));
+   const geo=a=>(a||[]).map(g=>({u:S.blobs[g.commandsBlob],r:/ODD/.test(g.windingRule||'')?'evenodd':'nonzero'})).filter(g=>g.u),fg=geo(n.fillGeometry),sg=geo(n.strokeGeometry);
+   if(n.type==='SECTION'){if(fg.length)for(const g of fg)await fillPaints(n,path(g.u),n.fillPaints,w,h,g.r);else await fillPaints(n,shapePath({type:'SECTION',cornerRadius:n.cornerRadius||12},w,h),n.fillPaints&&n.fillPaints.length?n.fillPaints:[{type:'SOLID',color:{r:.96,g:.96,b:.96,a:1}}],w,h);for(const g of sg)await fillPaints(n,path(g.u),n.strokePaints,w,h,g.r);
+    if(n.name){const fz=Math.max(14,Math.min(20,w/40));x.font=`600 ${fz}px Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif`;const tw=x.measureText(n.name).width,pw=tw+fz*1.2,ph=fz*1.7;
+     const lp=(n.strokePaints||[]).find(p=>p.type==='SOLID'&&p.visible!==false)||(n.fillPaints||[]).find(p=>p.type==='SOLID');x.fillStyle=lp?rgba(lp.color):'#e6e6e6';
+     const L=new Path2D();L.roundRect?L.roundRect(0,-ph-6,pw,ph,ph/3):L.rect(0,-ph-6,pw,ph);x.fill(L);x.fillStyle='#1e1e1e';x.textBaseline='middle';x.fillText(n.name,fz*0.6,-ph/2-6);x.textBaseline='alphabetic';
+     const q=mul(V,A),P0=app(q,0,-ph-6),P1=app(q,pw,-6);words.push({t:n.name,x:P0[0]/cv.width,y:P0[1]/cv.height,w:(P1[0]-P0[0])/cv.width,h:(P1[1]-P0[1])/cv.height})}}
+   else if(n.derivedImmutableFrameData&&n.derivedImmutableFrameData.overrides&&n.derivedImmutableFrameData.overrides.length){x.restore();await widget(n,A);for(const c of S.kids(gid(n.guid)))await draw(c,mul(A,M(c)),depth+1);return}
+   else{
+    if(n.type==='STICKY'){x.save();x.shadowColor='rgba(0,0,0,.18)';x.shadowBlur=10*k;x.shadowOffsetY=3*k;x.fillStyle='rgba(0,0,0,.02)';x.fill(fg.length?path(fg[0].u):shapePath(n,w,h));x.restore()}
+    if(fg.length)for(const g of fg)await fillPaints(n,path(g.u),n.fillPaints,w,h,g.r);
+    else if(n.fillPaints&&n.fillPaints.length&&!/^(TEXT|CANVAS|CONNECTOR|GROUP)$/.test(n.type))await fillPaints(n,shapePath(n,w,h),n.fillPaints,w,h);
+    if(n.type==='CODE_BLOCK'&&!fg.length){x.fillStyle='#2c2c2c';x.fill(shapePath({cornerRadius:12},w,h))}
+    if(sg.length)for(const g of sg)await fillPaints(n,path(g.u),n.strokePaints,w,h,g.r);
+    else if(n.strokePaints&&n.strokePaints.length&&n.strokeWeight&&!/^(TEXT|CANVAS|CONNECTOR|STICKY)$/.test(n.type)){x.lineWidth=n.strokeWeight;const sp=n.strokePaints.find(p=>p.type==='SOLID'&&p.visible!==false);if(sp){x.strokeStyle=rgba(sp.color,sp.opacity==null?1:sp.opacity);x.stroke(shapePath(n,w,h))}}
+    if(n.type==='CONNECTOR'&&!sg.length)connector(n);
+    await text(n,n.derivedTextData||n.textData,A,w,h)}
+   x.restore();
+   for(const c of S.kids(gid(n.guid)))await draw(c,mul(A,M(c)),depth+1)}
+  function connector(n){const ends=[n.connectorStart,n.connectorEnd].map(e=>{if(!e)return null;const b=e.endpointNodeID&&B.get(gid(e.endpointNodeID));if(b)return{b,c:[(b.x+b.x2)/2,(b.y+b.y2)/2]};return e.position?{c:[e.position.x,e.position.y]}:null});
+   if(!ends[0]||!ends[1])return;const edge=(E,toward)=>{if(!E.b)return E.c;const[cx,cy]=E.c,dx=toward[0]-cx,dy=toward[1]-cy,hw=(E.b.x2-E.b.x)/2,hh=(E.b.y2-E.b.y)/2;const t=Math.min(Math.abs(dx)>1e-6?hw/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hh/Math.abs(dy):1e9);return[cx+dx*t,cy+dy*t]};
+   const a=edge(ends[0],ends[1].c),b=edge(ends[1],ends[0].c);x.setTransform(...V);const sp=(n.strokePaints||[]).find(p=>p.type==='SOLID');x.strokeStyle=sp?rgba(sp.color):'#1e1e1e';x.lineWidth=n.strokeWeight||2;x.lineCap='round';
+   x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();if(n.connectorEndCap&&n.connectorEndCap!=='NONE'){const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),L=10+x.lineWidth*2;x.beginPath();x.moveTo(b[0]-L*Math.cos(ang-.45),b[1]-L*Math.sin(ang-.45));x.lineTo(...b);x.lineTo(b[0]-L*Math.cos(ang+.45),b[1]-L*Math.sin(ang+.45));x.stroke()}}
+  for(const n of S.kids(gid(page.guid)))await draw(n,M(n),0);
+  const on=words.filter(w=>w.x>-0.002&&w.y>-0.002&&w.x+w.w<1.002&&w.y+w.h<1.002);
+  return{canvas:cv,words:on,bounds:bb}}
+ /* .jam -> page list: the whole board per FigJam page, then each section when there are several */
+ async function toImages(buf,opt={}){const doc=await read(buf),S=scene(doc),out=[];
+  if(/fig-jam/.test(doc.prelude)&&!opt.bg)opt={...opt,bg:'#ffffff'};
+  for(const pg of S.pages){const r=await render(S,pg,null,opt);if(!r)continue;out.push({...r,label:S.pages.length>1?pg.name:''});
+   const secs=S.kids(gid(pg.guid)).filter(n=>n.type==='SECTION'&&n.visible!==false);
+   if(secs.length>=2)for(const s of secs){const A=M(s),b0=box(A,s.size.x,s.size.y),pad=Math.max(20,0.03*Math.max(b0.x2-b0.x,b0.y2-b0.y));
+    const r2=await render(S,pg,{x:b0.x-pad,y:b0.y-pad-48,x2:b0.x2+pad,y2:b0.y2+pad},opt);if(r2)out.push({...r2,label:s.name||'Section'})}}
+  return{pages:out,doc,scene:S}}
+ return{read,schema,decoder,canvas,scene,render,toImages}})();
+try{window.PressroomJAM=JAM}catch{}
 
-const LIB={zip:'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',xlsx:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',cfb:'https://cdn.jsdelivr.net/npm/cfb@1.2.2/dist/cfb.min.js'};
+
+const LIB={zip:'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',xlsx:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',cfb:'https://cdn.jsdelivr.net/npm/cfb@1.2.2/dist/cfb.min.js',zstd:'https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js'};
 const {PDFDocument,StandardFonts,rgb,degrees}=window.PDFLib;
 if(!globalThis.pdfjsWorker&&window['pdfjs-dist/build/pdf.worker'])globalThis.pdfjsWorker=window['pdfjs-dist/build/pdf.worker'];
 pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -997,6 +1186,11 @@ async function addPptx(f){await loadScript(LIB.zip);const z=await window.JSZip.l
  warns.push(`${f.name}: slides are rebuilt from their text, pictures, tables and filled boxes, so theme colors and effects may differ from PowerPoint${skipped?`; ${skipped} object${skipped>1?'s':''} (such as SmartArt or embedded files) could not be converted`:''}`)}
 
 /* ---------- images, PDF, HTML, DOCX ---------- */
+async function addJam(f){if(!('DecompressionStream' in window))throw{m:'this browser is too old to open FigJam boards; update it or try Chrome, Edge, Firefox or Safari 16.4+'};
+ let r;try{r=await JAM.toImages(await f.arrayBuffer())}catch(e){if(e&&e.m)throw e;if(e&&e.message==='lib')throw e;console.error(e);throw{m:'the FigJam board could not be read. Open it in FigJam and save a fresh copy (Main menu > File > Save local copy), then try again'}}
+ if(!r.pages.length)throw{m:'the FigJam board is empty'};const base=f.name.replace(/\.jam$/i,'');
+ for(const q of r.pages){const p={id:uid(),kind:'img',src:q.canvas,rot:0,crop:null,name:q.label?`${base} · ${q.label}`:f.name};if(q.words.length)p.ocr={key:imgKey(p),words:q.words,lang:'jam'};pages.push(p)}
+ if(r.pages.length>1)warns.push(`${f.name} became ${r.pages.length} pages: the whole board, then each section`)}
 async function addImg(f){const url=URL.createObjectURL(f);try{const im=new Image();im.src=url;await im.decode();let w=im.naturalWidth||1200,h=im.naturalHeight||1200;if(/svg/.test(f.type)||/\.svg$/i.test(f.name)){const k=Math.max(1,2000/Math.max(w,h));w*=k;h*=k}const k=Math.min(1,8000/Math.max(w,h));const c=mk(w*k,h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);pages.push({id:uid(),kind:'img',src:c,rot:0,crop:null,name:f.name})}finally{URL.revokeObjectURL(url)}}
 async function addPdf(f){const bytes=new Uint8Array(await f.arrayBuffer());const js=await pdfjs.getDocument({data:bytes.slice()}).promise;const sid=uid();srcs.set(sid,{bytes,js,lib:null});for(let i=0;i<js.numPages;i++){const pg=await js.getPage(i+1);pages.push({id:uid(),kind:'pdf',sid,index:i,baseRot:pg.rotate||0,rot:0,crop:null,name:js.numPages>1?`${f.name} · p${i+1}`:f.name})}}
 async function addText(f){let t=await f.text(),n=f.name.toLowerCase(),mode=/\.(md|markdown)$/.test(n)?'md':/\.(txt|log)$/.test(n)?'plain':'mono';if(n.endsWith('.json')){try{t=JSON.stringify(JSON.parse(t),null,2)}catch{}}await pushText(t,mode,f.name)}
@@ -1046,7 +1240,9 @@ async function addHtml(html,name){const d=new DOMParser().parseFromString(html,'
 const IMG=/\.(jpe?g|png|gif|webp|bmp|svg|avif|ico|heic|heif)$/i,SHEET=/\.(xlsx|xlsm|xlsb|xls|ods|csv|tsv)$/i,TXT=/\.(txt|md|markdown|json|xml|log|ya?ml)$/i;
 async function importFiles(list,after){list=[...list];if(!list.length)return;if(busy)return status('Please wait for the current task to finish.','err');snap();if(pages.length&&pages.every(p=>p.sample)){pages=[];sel.clear()}const before=new Set(pages.map(p=>p.id));busy=true;warns=[];const fails=[];
  for(const [i,f] of list.entries()){status(`Reading ${f.name} (${i+1} of ${list.length})…`);const n=f.name.toLowerCase();
-  try{if(f.type==='application/pdf'||n.endsWith('.pdf'))await addPdf(f);
+  try{if(n.endsWith('.jam'))await addJam(f);
+   else if(/\.(fig|deck)$/.test(n))throw{m:'Figma design and Slides files are not supported yet; FigJam boards (.jam) are'};
+   else if(f.type==='application/pdf'||n.endsWith('.pdf'))await addPdf(f);
    else if(f.type.startsWith('image/')||IMG.test(n))await addImg(f);
    else if(n.endsWith('.docx'))await addDocx(f);
    else if(n.endsWith('.doc'))await addDoc(f);
