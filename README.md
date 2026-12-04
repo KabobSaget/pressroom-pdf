@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://kabobsaget.github.io/pressroom-pdf/"><strong>Open Pressroom PDF</strong></a> ·
+  <a href="https://pressroom.pixelpeaktools.com/"><strong>Open Pressroom PDF</strong></a> ·
   <a href="https://sites.google.com/view/pressroom-pdf">Google Sites page</a> ·
-  <a href="https://kabobsaget.github.io/pressroom-pdf/contact.html">Contact</a>
+  <a href="https://pressroom.pixelpeaktools.com/contact.html">Contact</a>
 </p>
 
 ![Pressroom PDF on a desktop computer, with Word, PowerPoint and PDF pages laid out and the Page setup panel open](docs/screenshots/01-desktop-pages.png)
@@ -86,7 +86,7 @@ Once installed, it opens in its own window with its own icon. On desktop, PDFs, 
 
 ## Questions and feedback
 
-Use the [contact page](https://kabobsaget.github.io/pressroom-pdf/contact.html) to send a private message or leave a public comment. If a file didn't convert the way you expected, describe the file type and what went wrong. There's no need to send the document itself.
+Use the [contact page](https://pressroom.pixelpeaktools.com/contact.html) to send a private message or leave a public comment. If a file didn't convert the way you expected, describe the file type and what went wrong. There's no need to send the document itself.
 
 ## Good to know
 
