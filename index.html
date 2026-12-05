@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pressroom PDF – free PDF converter and editor">
 <meta property="og:description" content="Turn images, documents and PDFs into one clean PDF. Free, and your files never leave your device.">
-<meta property="og:url" content="https://kabobsaget.github.io/pressroom-pdf/">
-<meta property="og:image" content="https://kabobsaget.github.io/pressroom-pdf/icons/social-card.png">
+<meta property="og:url" content="https://pressroom.pixelpeaktools.com/">
+<meta property="og:image" content="https://pressroom.pixelpeaktools.com/icons/social-card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -1593,7 +1593,7 @@ async function flattenPdfPage(out,E,p){const pg0=await srcs.get(p.sid).js.getPag
  await textLayer(E,pg,words,w=>({x:w.x*W,y:H-(w.y+w.h)*H,w:w.w*W,h:w.h*H}));await drawEditTexts(E,pg,p.edits,{x:0,y:0,w:W,h:H});return pg}
 
 /* embedded in another site (for example Google Sites): offer a full-screen link, since some browsers block downloads inside embeds */
-try{if(window.claude)document.querySelectorAll('#navContact,.contactLink').forEach(l=>{l.href='https://kabobsaget.github.io/pressroom-pdf/contact.html';l.target='_blank';l.rel='noopener'})}catch{}
+try{if(window.claude)document.querySelectorAll('#navContact,.contactLink').forEach(l=>{l.href='https://pressroom.pixelpeaktools.com/contact.html';l.target='_blank';l.rel='noopener'})}catch{}
 try{if(window.top!==window.self&&!window.claude){const b=document.createElement('a');b.href=location.href;b.target='_blank';b.rel='noopener';b.className='btn pri';b.textContent='Open full screen';$('#hacts').append(b)}}catch{}
 /* installable app (Android, iOS, tablets, desktop): offline support, install button, open files from the system */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch{}
