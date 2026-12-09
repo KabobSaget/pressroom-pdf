@@ -1,0 +1,262 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 15 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 11 0 R /Fit ] /Rect [ 79.2 495.4 324 510.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 12 0 R /Fit ] /Rect [ 79.2 473.4 324 488.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 13 0 R /Fit ] /Rect [ 79.2 451.4 324 466.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 14 0 R /Fit ] /Rect [ 79.2 429.4 324 444.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 16 0 R /Fit ] /Rect [ 79.2 407.4 324 422.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://kabobsaget.github.io/pressroom-pdf-viewer/)
+>> /Border [ 0 0 0 ] /Rect [ 115.2 368.4 403.2 384.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R ] /Contents 28 0 R /MediaBox [ 0 0 612 792 ] /Parent 27 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+11 0 obj
+<<
+/Contents 29 0 R /MediaBox [ 0 0 612 792 ] /Parent 27 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+12 0 obj
+<<
+/Contents 30 0 R /MediaBox [ 0 0 612 792 ] /Parent 27 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+13 0 obj
+<<
+/Contents 31 0 R /MediaBox [ 0 0 612 792 ] /Parent 27 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+14 0 obj
+<<
+/Contents 32 0 R /MediaBox [ 0 0 612 792 ] /Parent 27 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+15 0 obj
+<<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+16 0 obj
+<<
+/Contents 33 0 R /MediaBox [ 0 0 792 612 ] /Parent 27 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+17 0 obj
+<<
+/Lang (en-US) /Outlines 19 0 R /PageMode /UseNone /Pages 27 0 R /Type /Catalog
+>>
+endobj
+18 0 obj
+<<
+/Author (Pixel Peak Tools) /CreationDate (D:20261209144655-08'00') /Creator (Pressroom PDF Viewer sample generator) /Keywords (PDF viewer, read aloud, Chrome extension) /ModDate (D:20261209144655-08'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (How to use Pressroom PDF Viewer) /Title (Pressroom PDF Viewer guide) /Trapped /False
+>>
+endobj
+19 0 obj
+<<
+/Count 8 /First 20 0 R /Last 26 0 R /Type /Outlines
+>>
+endobj
+20 0 obj
+<<
+/Count 1 /Dest [ 10 0 R /Fit ] /First 21 0 R /Last 21 0 R /Next 22 0 R /Parent 19 0 R 
+  /Title (Welcome)
+>>
+endobj
+21 0 obj
+<<
+/Dest [ 10 0 R /XYZ 0 532.4 0 ] /Parent 20 0 R /Title (In this guide)
+>>
+endobj
+22 0 obj
+<<
+/Dest [ 11 0 R /Fit ] /Next 23 0 R /Parent 19 0 R /Prev 20 0 R /Title (Finding your way around)
+>>
+endobj
+23 0 obj
+<<
+/Dest [ 12 0 R /Fit ] /Next 24 0 R /Parent 19 0 R /Prev 22 0 R /Title (Zoom and page layout)
+>>
+endobj
+24 0 obj
+<<
+/Dest [ 13 0 R /Fit ] /Next 25 0 R /Parent 19 0 R /Prev 23 0 R /Title (Search)
+>>
+endobj
+25 0 obj
+<<
+/Dest [ 14 0 R /Fit ] /Next 26 0 R /Parent 19 0 R /Prev 24 0 R /Title (Read aloud)
+>>
+endobj
+26 0 obj
+<<
+/Dest [ 16 0 R /Fit ] /Parent 19 0 R /Prev 25 0 R /Title (Night reading, printing and more)
+>>
+endobj
+27 0 obj
+<<
+/Count 6 /Kids [ 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 16 0 R ] /Type /Pages
+>>
+endobj
+28 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 894
+>>
+stream
+Gat=(>u)Co&:Dg-Qq*$cF7t%R8-'$r7F5@F[;X?]F)eas&)3F-s1Yd1dQg)Mj<7Ekh:\?eh5,o=JVNX)#L4gC/h&29[/`olK'EFjWX1-&W%:1NbEJ0B6tJd0%&TRD7*+t_6jYWk5T0+\!fQ(FM8KQD:0Eu]OLWN/]^T(Y3b9]QO^_PWXP3A7OX6eg&eg#"a3fkYef(Z;gmha2Wt]>Xd#PCDmnisNFo3LHV$5!3nc43L!q[V&6j8LtGYa%?W%=ZRh])aAI!7=<#g[[\Q%^$Qa3cine[e!3jaQbK1bHD,F[*G:7q&tf,gAIDJK).<j*;rH"inIc&KZqiNA+IJKD/$6HNC8fI$D%d<\GFFRT9u)3TraW]5.9,k5<Y:@<@R<Qs8g."Ws<'\W\o>]$3(I8;EY7OG]-.q+<Kj$6),He@H_k-Odh84dnP-6?XEqLsXp@>-AYZZ')L;\CPOH<U72S6`52SRYQc<.?"PC8qYa'*gO'1nA[fpWSe2gn"a^?JI/fLgV8\<ZI^#2fQ0NP7"hi_eJ^s.;VHn7Hn[m$e+:kc1POANBopQ,%E(l+%@l"?f0DBK033=Pi5XugKiI#tO-juE4^]+\>(a:+f>1]6W5L?E_%4#Al=U&[(pT6M[,JctRVW5!`dplWZ53^-ASaHd=2(dWbJu.-r4QJmNUsCN=cpZG79UDlWO@(D(m=h5;1_H?)F"@53nAZ\DY0lr_nCI%Eh7-1)8Qiu11$^u<l[.FFDlh,P:^TEn6'^/0Ad$Ln)R1K55DnMSK?Z\Q:>)_Pi,`R9,CW'Wcj998EILcSq!r'Gf:]!TJW#T^N^"DSF,cQ3#nj"VEeiffE'@I\\Xl_Ap8X*kE`ToO]K'T3%%VML><.u)4JOd.\+<-s&$Yo2_glF\,~>endstream
+endobj
+29 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 586
+>>
+stream
+Gat%^c#28i&;9LuMRh7H&r*4]YARkBcpIj?^!dTG0fDUYUoO:Y$S&I@(]fNZ+Go(f^Y)aE:f+ClhJ-HSi,QZM31:ji7PZebn^Jh[b%Y.4E*d-:"/.S`FTL)A"r(WO':PV&*/p*V?"/#EOEA3%d[\o,"%hg1Q;pm9S9i1O;D"8YZZon,1/]8g#tLbqH?R_`B<B2FpC2R#3D#!T<1WrEjqZ.sNB1\e.E_MP!7=I/X("CGT'#:6'uFWidHk>&K,;p@b2N`"\h!%q#,JNX.+9Woj((Z88Xpon*DLa3HV6Op)'^#&S\4p=#eLKnXX!+G3b>\+C'G!J3k5t8I^##kJCie"^eqLJF:ra%q-1EDNhVjCh[Z[B6d.%`Mq:fJj&6,5B"6pt5RF2g?8=>N<blLF>.D79&DMmP#)UX6UR!6SR5YU3XL0BG'Dt"j6(5>8%W)auf#S+oro<A/b_QGW1Zoh9,.LR9CD]-qX"[nDQeOds,5pCa3WD4gdnu^s0r*St#PHrmf)C4+o4tROB"`m/:8iUIE>\rmQB^PS(-emdfNB"JBE,$'ErN`\_K:#Xh73XnZ0^7hMrZP!g\>R~>endstream
+endobj
+30 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 587
+>>
+stream
+Gat%]9okbt&;KZOMYEL@+r:@?j1="-eAJGB.^_2g9Yas'YdRDtrqado1eOO.WcBe$H00OHYsaH`19TFAgpd'gQ]N*="(WP^ZsW=59glZfRi3KoWa[>!dO(5R#s0C:.B9B[Bn9/oOI6COKYq(>o(YK2]<!G,7,F/B<JRSq:(q,8;4h@dgG=aU=bmtb/i'di2NO/oZck3H5OIu@duc29<VQ+dm16RJ2q9umMm@*#)Q84K?QBnrS`RK]U*=.%e7ioRbE/!?/si9L]6%U_LB5ZPHk0c1oN4H(Ue\T!X/sq6n%(("F`[-M%gmTmSLdrL>tl'$2@h%=,ODhY;>5Op`m4q,(((H&Nf4MK#Knq$8GEp%B/6O'2dXl\"#W*YaA\-)Dl5hXRipcnCLYu@X!8TSU1kR80A:LmfKd:Eg5V$U`Kg!mnoUqG/+`ekcC9$cgQC><HgR+jSY?VLa@@'@*S:pf%r?Qh/X1lSa2Vo$o'5-obL<i;dAgcO*nikbZj3Z/W9A>!GWrgS-iHA.#/$&61\6Mi^_l*nQmYSg*DX8A[q^^DMhp(H:T=XA/cgtZlF]"W4T4o];a^*pYGCdA~>endstream
+endobj
+31 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 525
+>>
+stream
+Gat%^:M\`>&B4,;'^rO@M^nP;Y%b4=kTQXsd%c\8D&:rI,WUdtI?E,aga,dsK+;AQ]q=/?!!e9]D`n)]'gA5m7#^C>Og5\OG<Ak;.l/eNYW+8`9Rq-)L!3tpBEUh&8B+Th,)1nVGUK"',*o;8/BM@h$Euq\]I6/!js*qHcH=DoZ.`:_ns#D1',I>]E-ShPS2Fooo@FY)G'"mcB'sF1K^(LrLV)tJPUnKK:-^[iFB?\2)(/R-q[+!AQ9;js`JF+NQ\_=(+^H_D&C>sF%oQH;48%4hmn+a*$9^e\s6pc4GpG-nmtO[BMJEduib]2`ei:Jb\CDV6-!XX&'5F<*JO[uToL=#?TY,0i3OE)@p0H-nWfLqFkg<u`rB'nm;r9YfAk$Pg(t?'K,"kau(k.kj>)f$24AB?fS_f$NB]\Hf0jK[>*R*.h7i6T:='F):*SY/u'#!)`Q'M8so?'7UX0Tna:H(0k)gb<$fG`698hk_b:t%hT3]MF1X*XPY+GXifD``1![!QCQIfKhofA?~>endstream
+endobj
+32 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 607
+>>
+stream
+Gatmu4*/n*'SUo6MGl-q77_m>9h6akK^mD>p9cJ]99(9-p>7ZH2N-6sL'AABmd$D?>lbEFZ2MoMgt)8m+<Y.C*CS%Je6d0%8$'pZ<J&20O_+ZR='S]bC`dA1'LfucMHn(20ahtfG8%5lHXKD\=/c0mWgjl:kW8$/Rg`rk=m!.VHP+=t<[(7?N-`A"d?8S%QjJhG+7N"P8f%B">5EdG46i<9mS&ir0<3h.fb:Ys1#li8ABABt-?rP]oO9FBS-O7p#S[4&0!ECtBYr^YaVJnR9=n,INW-!pJu*.Xkk-%Oic:6Y$Ia2(.>!bESFIj-eif?hC=lq3%trLjb=((%)k>-(<V^&rr%P,oLZ_*c*_O2D/K-FiM^Q\e2lc!dPeJff2]Xi@Hm+F2`I"A@Tg3)tig<5]@L*+$mbtgchSJDMY$%h82Wd83l5"iRg23f#Epk3-cIh'.mI38-:Y,lY2#fcG&,3@Ii(/4C%7)u_WZO^\&"Zt+K,P'=LNl(1KR:TR(jBR3bo2VEH\T-ulCNI"]e$NB3tU1@e3\IPI=bN61"6C08IM<6'4trA9F&*/3Ps07NJAUOLSpacS[-Q$4RUGkU9_&=@YX(_mBR&+~>endstream
+endobj
+33 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 646
+>>
+stream
+Gatn"c#28i&;9LuMRh7H%$oD8V/+H?<"oW]'^1[Aee2bVZq2a-qt(%0`K6:X]i9N(TX;>gbcCq,3(//&,B2Dqe")"[d;0tHQD=85029<`K%C`>RVq[_JFT(d\qKGa%?@0c):,Re;i$ZlF2IVt@9L7YZ6HDl!LD7^hc-:aSl<ZaS5o0JgLb%0.!&E4cWH':`9Q3BF4Q]jpRgpD?."K[qFPi%&^=*.2fGb_MNsZWd6RDYEq(mE<LOZU71'^@Y'>DH99GNk/eaqr+6a,0"bT:G^8ZSNYTu<,q_\jaBs2UhWB6'Y/g6:t[DG&uBZK3/%jH!b.ZK<$0l7!L2$;WA:(@N^PJ]uf!W2ZGe$FhWOQ`LriDI%qhO7#[CRbUZ%T!W\SK]#encOHgjIe+?+TmH1#AGj)1AY#*C,?sUF,d%V)q%*jX-$`CD5[=RY-gZd/R3Ql*o8opq1!GILRHL]%;WWK048Z-BalG^#SO7"SC]JK7heNVdnV-%s2!Z%c%2rtU!-6u!9p/hK:MjICoiM/Sbbc.k.&dtillBd(TbIj/DSVjhS_GH7.qT1*f[O40[KT=no((U$^j;:-n;h[jPPHk.lXML?I`Xa07+;*hFl\8<ZYopM$A#f\4?3c$V:hT@s1Kn,ejBX9-gb~>endstream
+endobj
+xref
+0 34
+0000000000 65535 f 
+0000000061 00000 n 
+0000000113 00000 n 
+0000000220 00000 n 
+0000000332 00000 n 
+0000000465 00000 n 
+0000000598 00000 n 
+0000000731 00000 n 
+0000000864 00000 n 
+0000000997 00000 n 
+0000001187 00000 n 
+0000001431 00000 n 
+0000001627 00000 n 
+0000001823 00000 n 
+0000002019 00000 n 
+0000002215 00000 n 
+0000002331 00000 n 
+0000002527 00000 n 
+0000002628 00000 n 
+0000003003 00000 n 
+0000003077 00000 n 
+0000003205 00000 n 
+0000003297 00000 n 
+0000003415 00000 n 
+0000003530 00000 n 
+0000003631 00000 n 
+0000003736 00000 n 
+0000003850 00000 n 
+0000003946 00000 n 
+0000004931 00000 n 
+0000005608 00000 n 
+0000006286 00000 n 
+0000006902 00000 n 
+0000007600 00000 n 
+trailer
+<<
+/ID 
+[<0ccdb0ab379861153935d937951e686b><0ccdb0ab379861153935d937951e686b>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 18 0 R
+/Root 17 0 R
+/Size 34
+>>
+startxref
+8337
+%%EOF

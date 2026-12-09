@@ -1,0 +1,55 @@
+name: Release
+
+# Push a tag such as v1.0.1 to publish a release with the extension zip.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build and publish the release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check that the tag matches the version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match package.json version $version."
+            exit 1
+          fi
+
+      - run: npm run build
+      - run: npm run check
+
+      - name: Install Chromium for the tests
+        run: npx playwright install --with-deps chromium
+
+      - run: npm run test:e2e
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum pressroom-pdf-viewer-*.zip > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" pressroom-pdf-viewer-*.zip SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Pressroom PDF Viewer ${GITHUB_REF_NAME#v}" \
+            --generate-notes

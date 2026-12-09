@@ -1,0 +1,76 @@
+name: PDF display problem
+description: A PDF looks wrong, is missing something, or won't open.
+title: "[Display]: "
+labels: ["display"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this! Display problems are much easier to fix with the PDF that shows them.
+
+        **Please don't attach private documents.** Issues are public. The best example is a link to a public PDF, or a small test file you made that shows the same problem.
+
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong?
+      multiple: true
+      options:
+        - The PDF didn't open in Pressroom (it downloaded, or the browser's own viewer opened)
+        - An error message appeared
+        - Pages are blank or missing
+        - Text is missing, or shows as boxes or the wrong characters
+        - Wrong fonts or layout
+        - Pictures or drawings are missing or wrong
+        - Text can't be selected or searched
+        - Links or bookmarks don't work
+        - Form fields look wrong
+        - Read aloud skips or mispronounces text
+        - It's very slow or the page froze
+        - Something else
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: Link to the PDF
+      description: A public address where the PDF can be downloaded, if there is one.
+      placeholder: https://example.com/report.pdf
+    validations:
+      required: false
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Test file
+      description: If there's no public link, drag a small test PDF into this box. Only share files with nothing private in them.
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Describe the problem
+      description: What do you see, and what did you expect? A screenshot of Pressroom next to another PDF reader helps a lot.
+      placeholder: The table on page 3 is missing its borders. They show in Adobe Acrobat Reader.
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Extension version, browser and operating system
+      placeholder: Pressroom 1.0.0, Edge 143, Windows 11
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the existing issues and this hasn't been reported yet.
+          required: true
+        - label: I haven't attached any private or confidential documents.
+          required: true

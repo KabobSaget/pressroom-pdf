@@ -1,0 +1,29 @@
+{
+  "name": "pressroom-pdf-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A fast, private PDF viewer extension for Chrome and Edge, with reading tools and read aloud.",
+  "license": "Apache-2.0",
+  "author": "KabobSaget (Pixel Peak Tools)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KabobSaget/pressroom-pdf-viewer.git"
+  },
+  "homepage": "https://kabobsaget.github.io/pressroom-pdf-viewer/",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "npm run build && npm run check",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

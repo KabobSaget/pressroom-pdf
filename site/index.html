@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Pressroom PDF Viewer – a free, private PDF reader for Chrome and Edge</title>
+<meta name="description" content="Read PDFs in Chrome and Edge with thumbnails, bookmarks, search, two-page view, night reading and read aloud. Free, open source and private.">
+<link rel="icon" href="assets/icon-32.png">
+<link rel="canonical" href="https://kabobsaget.github.io/pressroom-pdf-viewer/">
+<meta property="og:title" content="Pressroom PDF Viewer">
+<meta property="og:description" content="A free, private PDF reader for Chrome and Edge, with read aloud.">
+<meta property="og:image" content="https://kabobsaget.github.io/pressroom-pdf-viewer/assets/social-card.png">
+<meta property="og:url" content="https://kabobsaget.github.io/pressroom-pdf-viewer/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/icon-32.png" alt="" width="28" height="28"> Pressroom PDF Viewer</a>
+  <nav aria-label="Site">
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="#help">Help</a>
+    <a href="https://github.com/KabobSaget/pressroom-pdf-viewer">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <img class="hero-icon" src="assets/icon-128.png" alt="" width="96" height="96">
+    <h1>Read PDFs your way.<br><span>Privately.</span></h1>
+    <p class="lede">A free PDF reader for Chrome and Microsoft Edge, with the tools you expect from a desktop PDF app: thumbnails, bookmarks, search, two-page view, night reading, and read aloud. Your files stay on your device.</p>
+    <div class="cta">
+      <a class="button primary" href="#install">Get it for Chrome and Edge</a>
+      <a class="button" href="app/viewer/viewer.html?file=../../sample.pdf">Try the live demo</a>
+    </div>
+    <p class="small muted">Version {{VERSION}} · Free and open source · No accounts, ads or tracking</p>
+    <img class="shot" src="assets/viewer.png" alt="Pressroom PDF Viewer showing a guide with page thumbnails on the left, the search bar and the read-aloud bar at the top, and a sentence highlighted as it is read" width="1280" height="800">
+  </section>
+
+  <section id="features" class="features" aria-labelledby="featuresTitle">
+    <h2 id="featuresTitle">Everything you need to read a PDF</h2>
+    <div class="grid">
+      <article>
+        <h3>Find your way</h3>
+        <p>Page thumbnails and the document's bookmarks sit in a sidebar. Jump to any page by number, follow links inside the PDF, and pick up where you left off.</p>
+      </article>
+      <article>
+        <h3>Read it aloud</h3>
+        <p>Hear the document in your computer's own voices. Each sentence is highlighted as it's read, and the pages turn for you. Pick a voice and a speed, or select text to hear just that part.</p>
+      </article>
+      <article>
+        <h3>Search everything</h3>
+        <p>Find every match in the whole document, with a count and highlighting. Match case, whole words or accents when you need to.</p>
+      </article>
+      <article>
+        <h3>Your layout</h3>
+        <p>Fit to width or page, zoom from 50% to 400%, scroll continuously or a page at a time, or show two pages side by side like an open book.</p>
+      </article>
+      <article>
+        <h3>Easy on the eyes</h3>
+        <p>Light and dark appearance that follows your device, and night reading that shows the pages themselves in dark colors.</p>
+      </article>
+      <article>
+        <h3>And the rest</h3>
+        <p>Presentation mode, rotate, print, save a copy, document properties, password-protected PDFs, and full keyboard shortcuts.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="install" class="install" aria-labelledby="installTitle">
+    <h2 id="installTitle">Install</h2>
+    <p>Works in Google Chrome and Microsoft Edge, version 128 or later. Pressroom isn't in the browser stores yet, so you install it from the download below.</p>
+    <a class="button primary download" href="{{ZIP}}" download>Download Pressroom PDF Viewer {{VERSION}} <span>(zip, {{ZIP_SIZE}})</span></a>
+    <ol class="steps">
+      <li><strong>Unzip the download</strong> into a folder you'll keep. The browser loads the extension from that folder, so don't delete it.</li>
+      <li>Open <code>chrome://extensions</code> in Chrome, or <code>edge://extensions</code> in Edge. (Copy the address into the address bar.)</li>
+      <li>Turn on <strong>Developer mode</strong>.</li>
+      <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
+      <li>That's it. Open any PDF on the web and it opens in Pressroom.</li>
+    </ol>
+    <p class="small muted">Also on <a href="https://github.com/KabobSaget/pressroom-pdf-viewer/releases/latest">GitHub Releases</a>. SHA-256 of this zip: <code class="hash">{{SHA256}}</code></p>
+  </section>
+
+  <section id="help" class="help" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Help</h2>
+    <details>
+      <summary>How do I open a PDF that's saved on my computer?</summary>
+      <p>Click the Pressroom button in the browser's toolbar, then <strong>Open a PDF from this device</strong>. You can also drag a PDF onto any Pressroom tab. To have PDFs on your computer open in Pressroom automatically, open the extensions page, click <strong>Details</strong> on Pressroom PDF Viewer, and turn on <strong>Allow access to file URLs</strong>.</p>
+    </details>
+    <details>
+      <summary>How do I use read aloud?</summary>
+      <p>Click the speaker button in the toolbar, then press play, or press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Y</kbd>. Reading starts on the page you're on. To hear only part of a page, select that text first. The voices come from your computer, so the list differs from device to device. Windows, macOS and ChromeOS all include several voices, and you can add more in your system's speech settings.</p>
+    </details>
+    <details>
+      <summary>Can I go back to the browser's own PDF viewer?</summary>
+      <p>Yes. Click the Pressroom button in the toolbar and turn off <strong>Open PDFs from websites in Pressroom</strong>. You can still open any link in Pressroom by right-clicking it and choosing <strong>Open link in Pressroom PDF Viewer</strong>.</p>
+    </details>
+    <details>
+      <summary>A PDF downloaded instead of opening. Why?</summary>
+      <p>Some websites mark PDFs as downloads. When a page is embedded in another page, or when the address is a “download” link, Pressroom respects that. Right-click the link and choose <strong>Open link in Pressroom PDF Viewer</strong> to read it anyway.</p>
+    </details>
+    <details>
+      <summary>A PDF won't open, or looks wrong.</summary>
+      <p>If the website requires you to sign in, make sure you're signed in, then reload. If it still fails, the message on the page offers to open the PDF in the browser's own viewer instead. Please <a href="https://github.com/KabobSaget/pressroom-pdf-viewer/issues/new?template=display_problem.yml">report the problem</a> with a link to the PDF, if it's public.</p>
+    </details>
+    <details>
+      <summary>Is Pressroom really private?</summary>
+      <p>Yes. PDFs are downloaded straight from the website that hosts them and are read inside your browser. Nothing is sent to us or to anyone else, and there's no tracking. Read the <a href="privacy.html">privacy policy</a>, or check the <a href="https://github.com/KabobSaget/pressroom-pdf-viewer">source code</a>.</p>
+    </details>
+    <details>
+      <summary>What are the keyboard shortcuts?</summary>
+      <p>Press <kbd>?</kbd> in the viewer to see them all. The most useful: <kbd>N</kbd> and <kbd>P</kbd> for the next and previous page, <kbd>Ctrl</kbd> <kbd>F</kbd> to search, <kbd>Ctrl</kbd> <kbd>+</kbd> and <kbd>Ctrl</kbd> <kbd>−</kbd> to zoom, <kbd>R</kbd> to rotate, and <kbd>F4</kbd> to show or hide the sidebar.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>
+    <a href="https://github.com/KabobSaget/pressroom-pdf-viewer">Source on GitHub</a> ·
+    <a href="privacy.html">Privacy</a> ·
+    <a href="https://github.com/KabobSaget/pressroom-pdf-viewer/issues/new/choose">Report a problem</a> ·
+    <a href="https://pressroom.pixelpeaktools.com/">Pressroom PDF converter</a>
+  </p>
+  <p class="small muted">Built with <a href="https://mozilla.github.io/pdf.js/">PDF.js</a> {{PDFJS_VERSION}} by Mozilla. Licensed under the Apache License 2.0.</p>
+  <a class="badge" href="https://github.com/KabobSaget"><img src="assets/pixelpeak-tools.svg" alt="" width="18" height="18"> A <b>Pixel Peak Tools</b> project</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+:root {
+  --bg: #f7f7f5; --panel: #fff; --ink: #15171c; --mute: #555a65; --line: #d9dade; --acc: #d93a17; --link: #3b5bdb; --desk: #262a33;
+  color-scheme: light;
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121317; --panel: #1b1d23; --ink: #eceef2; --mute: #a3a8b4; --line: #2d3039; --link: #8ea2ff; --desk: #0b0c10; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+a { color: var(--link); }
+img { max-width: 100%; height: auto; }
+code, kbd { font: .88em ui-monospace, SFMono-Regular, Consolas, monospace; padding: 1px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+kbd { border-bottom-width: 2px; }
+.small { font-size: 14px; }
+.muted { color: var(--mute); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; padding: 8px 12px; background: var(--panel); border-radius: 8px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px clamp(16px, 4vw, 40px); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; text-decoration: none; }
+.top nav { display: flex; gap: 18px; font-size: 15px; }
+.top nav a { color: var(--ink); text-decoration: none; }
+.top nav a:hover { color: var(--acc); }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+section:last-child { border-bottom: 0; }
+h1, h2, h3 { line-height: 1.15; }
+h2 { font-size: clamp(26px, 3.5vw, 34px); margin: 0 0 20px; }
+
+.hero { text-align: center; padding-top: 48px; }
+.hero-icon { border-radius: 22px; box-shadow: 0 12px 30px #0003; }
+.hero h1 { font-size: clamp(36px, 6vw, 60px); margin: 18px 0 14px; letter-spacing: -.02em; }
+.hero h1 span { color: var(--acc); }
+.lede { max-width: 680px; margin: 0 auto 24px; font-size: 19px; color: var(--mute); }
+.cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.button { display: inline-block; padding: 12px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); font-weight: 700; text-decoration: none; }
+.button:hover { border-color: var(--ink); }
+.button.primary { background: var(--acc); border-color: var(--acc); color: #fff; }
+.button.primary:hover { filter: brightness(1.08); }
+.shot { display: block; margin: 36px auto 0; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 24px 60px #0000003d; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.grid article { padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.grid h3 { margin: 0 0 8px; font-size: 20px; }
+.grid p { margin: 0; color: var(--mute); }
+
+.download span { font-weight: 400; opacity: .9; }
+.steps { padding-left: 1.4em; }
+.steps li { margin: 8px 0; }
+.hash { word-break: break-all; font-size: 12px; }
+
+.help details { padding: 14px 18px; margin: 10px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.help summary { cursor: pointer; font-weight: 700; }
+.help details p { margin: 10px 0 2px; }
+
+.prose { max-width: 760px; padding-top: 32px; padding-bottom: 48px; }
+.prose h2 { font-size: 24px; margin: 32px 0 8px; }
+
+.foot { padding: 32px clamp(16px, 4vw, 40px); text-align: center; border-top: 1px solid var(--line); }
+.foot p { margin: 6px 0; }
+.badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.badge img { border-radius: 4px; }
+
+@media (max-width: 560px) {
+  .top nav { gap: 12px; font-size: 14px; }
+}

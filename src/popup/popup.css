@@ -1,0 +1,22 @@
+:root {
+  --bg: #f7f7f5; --panel: #fff; --ink: #15171c; --mute: #555a65; --line: #d9dade; --acc: #d93a17; --link: #3b5bdb;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1b1d23; --panel: #22252c; --ink: #eceef2; --mute: #a3a8b4; --line: #343843; --link: #8ea2ff; }
+}
+body { font-size: 1rem; width: 300px; margin: 0; padding: 14px; background: var(--bg); color: var(--ink); display: grid; gap: 12px; }
+header { display: flex; align-items: center; gap: 10px; }
+h1 { margin: 0; font-size: 15px; }
+p { margin: 0; }
+.muted { color: var(--mute); font-size: 12.5px; }
+button { font: inherit; cursor: pointer; }
+.primary { padding: 9px 12px; border: 0; border-radius: 9px; background: var(--acc); color: #fff; font-weight: 600; }
+.primary:hover { filter: brightness(1.08); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.switch { display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.switch input { width: 18px; height: 18px; margin: 0; accent-color: var(--acc); flex: none; }
+.note { padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; display: grid; gap: 6px; font-size: 13px; }
+.link { padding: 0; border: 0; background: none; color: var(--link); text-decoration: underline; justify-self: start; }
+nav { display: flex; gap: 14px; font-size: 13px; }
+a { color: var(--link); }

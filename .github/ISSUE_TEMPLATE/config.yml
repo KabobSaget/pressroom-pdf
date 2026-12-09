@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help and frequently asked questions
+    url: https://kabobsaget.github.io/pressroom-pdf-viewer/#help
+    about: How to install, open local files, use read aloud and more.
+  - name: Report a security vulnerability
+    url: https://github.com/KabobSaget/pressroom-pdf-viewer/security/policy
+    about: Please report security problems privately, not in a public issue.
