@@ -36,7 +36,7 @@ Helpful details to include:
 **Out of scope:**
 
 - Problems in third-party services or libraries the app relies on (please report those to their maintainers)
-- GitHub Pages or Cloudflare infrastructure
+- GitHub Pages hosting and Cloudflare DNS
 - Denial-of-service attacks, spam and social engineering
 - Reports from automated scanners with no demonstrated impact
 

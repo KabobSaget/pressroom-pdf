@@ -5,8 +5,8 @@
 # in by hand. Dependabot can't read or update those, so check them by hand: see
 # "Pin library versions" in CONTRIBUTING.md.
 #
-# Security alerts are switched on separately, under Settings → Advanced Security
-# (or "Code security") → Dependabot alerts.
+# Security alerts and security updates are switched on separately, under
+# Settings → Advanced Security → Dependabot (both are on for this repository).
 version: 2
 updates:
   - package-ecosystem: "github-actions"
