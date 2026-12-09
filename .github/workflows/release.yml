@@ -1,6 +1,8 @@
 name: Release
 
-# Push a tag such as v1.0.1 to publish a release with the extension zip.
+# Runs when a version tag such as v1.0.1 is pushed, or when a release with a
+# new tag is published on GitHub's website. Builds, tests, and attaches the
+# extension zip to the release (creating the release if it doesn't exist).
 on:
   push:
     tags: ["v*"]
@@ -49,7 +51,12 @@ jobs:
         run: |
           cd dist
           sha256sum pressroom-pdf-viewer-*.zip > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" pressroom-pdf-viewer-*.zip SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "Pressroom PDF Viewer ${GITHUB_REF_NAME#v}" \
-            --generate-notes
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" pressroom-pdf-viewer-*.zip SHA256SUMS.txt \
+              --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" pressroom-pdf-viewer-*.zip SHA256SUMS.txt \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Pressroom PDF Viewer ${GITHUB_REF_NAME#v}" \
+              --generate-notes
+          fi
