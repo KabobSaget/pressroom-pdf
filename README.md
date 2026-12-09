@@ -86,13 +86,13 @@ Once installed, it opens in its own window with its own icon. On desktop, PDFs, 
 
 ## Questions and feedback
 
-Use the [contact page](https://pressroom.pixelpeaktools.com/contact.html) to send a private message or leave a public comment. If a file didn't convert the way you expected, describe the file type and what went wrong. There's no need to send the document itself.
+Use the [contact page](https://pressroom.pixelpeaktools.com/contact.html) to send a private message or leave a public comment. You can also [report a bug](https://github.com/KabobSaget/pressroom-pdf/issues/new?template=bug_report.yml), [report a file that didn't convert correctly](https://github.com/KabobSaget/pressroom-pdf/issues/new?template=conversion_problem.yml) or [suggest a feature](https://github.com/KabobSaget/pressroom-pdf/issues/new?template=feature_request.yml) on GitHub. Please don't send or attach private documents: describe the file type and what went wrong, or share a small test file instead.
 
 ## Good to know
 
 - Word files are laid out to closely match Word's own page and line breaks. Fonts other than Calibri, Cambria, Arial, Times New Roman and Courier New are replaced with similar ones.
 - Old PowerPoint (.ppt) files, SmartArt, EMF/WMF pictures, multi-column Word layouts, Thai and Hindi text, and handwriting recognition aren't supported yet.
-- Edited text doesn't re-flow the rest of the paragraph.
+- Edited text doesn't reflow the rest of the paragraph.
 - FigJam boards are converted as high-resolution pictures with a searchable text layer. Figma design (.fig) and Slides (.deck) files aren't supported yet. To get a .jam file, open the board in FigJam and choose Main menu → File → Save local copy.
 - The first time you run OCR in a language, the recognition engine and that language pack download once and are then kept on your device.
 
@@ -106,10 +106,31 @@ Use the [contact page](https://pressroom.pixelpeaktools.com/contact.html) to sen
 | `ocr/` | Language packs for text recognition |
 | `icons/`, `favicon.ico` | App icons for browsers, Android, iOS and desktop, plus the link-preview image |
 | `manifest.webmanifest`, `sw.js` | What makes the site installable and work offline |
+| `vendor/` | Libraries served from this site rather than a CDN (SheetJS, for Excel files) |
+| `licenses/`, `LICENSE`, `NOTICE` | The project license, plus the licenses and credits for bundled fonts, data and libraries |
+| `.github/` | Issue forms, the pull request template, Dependabot settings and the automatic site check |
 | `docs/screenshots/` | The pictures in this README |
 
 The app is a static site, so it can be hosted anywhere that serves files over HTTPS, such as GitHub Pages, Netlify or Cloudflare Pages. Password protection and offline mode need HTTPS.
 
 ## Built with
 
-[pdf-lib](https://pdf-lib.js.org/) for writing PDFs, [PDF.js](https://mozilla.github.io/pdf.js/) for reading them, [Tesseract.js](https://tesseract.projectnaptha.com/) for text recognition, [JSZip](https://stuk.github.io/jszip/) and [SheetJS](https://sheetjs.com/) for Office files, [fzstd](https://github.com/101arrowz/fzstd) for FigJam files, and open-source fonts including Carlito, Caladea, Liberation and DejaVu.
+| Library | Version | Used for | License |
+|---|---|---|---|
+| [pdf-lib](https://pdf-lib.js.org/) | 1.17.1 | Writing PDFs, password protection | MIT |
+| [PDF.js](https://mozilla.github.io/pdf.js/) | 3.11.174 | Reading PDFs and drawing page previews | Apache 2.0 |
+| [Tesseract.js](https://tesseract.projectnaptha.com/) | 5.1.1 | Text recognition (OCR) | Apache 2.0 |
+| [JSZip](https://stuk.github.io/jszip/) | 3.10.1 | Reading Word, PowerPoint and FigJam files; saving .zip files | MIT |
+| [SheetJS](https://sheetjs.com/) Community Edition | 0.20.3 | Reading Excel and other spreadsheet files | Apache 2.0 |
+| [CFB](https://github.com/SheetJS/js-cfb) | 1.2.2 | Reading old Word (.doc) files | Apache 2.0 |
+| [fzstd](https://github.com/101arrowz/fzstd) | 0.1.1 | Unpacking FigJam files | MIT |
+
+The PDF fonts are Carlito, Caladea, Liberation, DejaVu and a subset of Noto Sans CJK, and text recognition uses the Tesseract `tessdata_fast` language packs. See [NOTICE](NOTICE) for full credits.
+
+## Contributing
+
+Bug reports, ideas and code are all welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and please follow the [Code of Conduct](CODE_OF_CONDUCT.md). To report a security problem privately, see [SECURITY.md](SECURITY.md).
+
+## License
+
+Pressroom PDF is licensed under the [Apache License 2.0](LICENSE). Bundled fonts, language packs and libraries keep their own licenses, which are listed in [NOTICE](NOTICE) and the [licenses](licenses/) folder.

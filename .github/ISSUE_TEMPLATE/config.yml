@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or send feedback
+    url: https://pressroom.pixelpeaktools.com/contact.html
+    about: Send a private message or join the conversation in the comments.
+  - name: Report a security vulnerability
+    url: https://github.com/KabobSaget/pressroom-pdf/security/policy
+    about: Please report security problems privately, not in a public issue.

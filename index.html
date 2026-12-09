@@ -1009,7 +1009,7 @@ const JAM=(()=>{
 try{window.PressroomJAM=JAM}catch{}
 
 
-const LIB={zip:'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',xlsx:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',cfb:'https://cdn.jsdelivr.net/npm/cfb@1.2.2/dist/cfb.min.js',zstd:'https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js'};
+const LIB={zip:'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',xlsx:'vendor/xlsx-0.20.3.full.min.js',cfb:'https://cdn.jsdelivr.net/npm/cfb@1.2.2/dist/cfb.min.js',zstd:'https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js'};
 const {PDFDocument,StandardFonts,rgb,degrees}=window.PDFLib;
 if(!globalThis.pdfjsWorker&&window['pdfjs-dist/build/pdf.worker'])globalThis.pdfjsWorker=window['pdfjs-dist/build/pdf.worker'];
 pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -1192,7 +1192,7 @@ async function addJam(f){if(!('DecompressionStream' in window))throw{m:'this bro
  for(const q of r.pages){const p={id:uid(),kind:'img',src:q.canvas,rot:0,crop:null,name:q.label?`${base} · ${q.label}`:f.name};if(q.words.length)p.ocr={key:imgKey(p),words:q.words,lang:'jam'};pages.push(p)}
  if(r.pages.length>1)warns.push(`${f.name} became ${r.pages.length} pages: the whole board, then each section`)}
 async function addImg(f){const url=URL.createObjectURL(f);try{const im=new Image();im.src=url;await im.decode();let w=im.naturalWidth||1200,h=im.naturalHeight||1200;if(/svg/.test(f.type)||/\.svg$/i.test(f.name)){const k=Math.max(1,2000/Math.max(w,h));w*=k;h*=k}const k=Math.min(1,8000/Math.max(w,h));const c=mk(w*k,h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);pages.push({id:uid(),kind:'img',src:c,rot:0,crop:null,name:f.name})}finally{URL.revokeObjectURL(url)}}
-async function addPdf(f){const bytes=new Uint8Array(await f.arrayBuffer());const js=await pdfjs.getDocument({data:bytes.slice()}).promise;const sid=uid();srcs.set(sid,{bytes,js,lib:null});for(let i=0;i<js.numPages;i++){const pg=await js.getPage(i+1);pages.push({id:uid(),kind:'pdf',sid,index:i,baseRot:pg.rotate||0,rot:0,crop:null,name:js.numPages>1?`${f.name} · p${i+1}`:f.name})}}
+async function addPdf(f){const bytes=new Uint8Array(await f.arrayBuffer());const js=await pdfjs.getDocument({isEvalSupported:false,data:bytes.slice()}).promise;const sid=uid();srcs.set(sid,{bytes,js,lib:null});for(let i=0;i<js.numPages;i++){const pg=await js.getPage(i+1);pages.push({id:uid(),kind:'pdf',sid,index:i,baseRot:pg.rotate||0,rot:0,crop:null,name:js.numPages>1?`${f.name} · p${i+1}`:f.name})}}
 async function addText(f){let t=await f.text(),n=f.name.toLowerCase(),mode=/\.(md|markdown)$/.test(n)?'md':/\.(txt|log)$/.test(n)?'plain':'mono';if(n.endsWith('.json')){try{t=JSON.stringify(JSON.parse(t),null,2)}catch{}}await pushText(t,mode,f.name)}
 /* ---------- HTML pages laid out as real text ---------- */
 async function decodeBytes(u8,ext,crop){const mime={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',jpe:'image/jpeg',gif:'image/gif',bmp:'image/bmp',webp:'image/webp',svg:'image/svg+xml'}[ext];if(!mime)return null;
@@ -1430,7 +1430,7 @@ $('#savePdf').onclick=savePdf;
 $('#saveSplit').onclick=()=>run(async l=>{await loadScript(LIB.zip);const all=await PDFDocument.load(await buildPdf(l,{protect:false}));const lock=wantsProtect();const z=new window.JSZip();const n=all.getPageCount();
  for(let i=0;i<n;i++){status(`Splitting page ${i+1} of ${n}…`);const d=await PDFDocument.create();const [cp]=await d.copyPages(all,[i]);d.addPage(cp);if(lock)await protect(d);z.file(`${base()}-page-${String(i+1).padStart(String(n).length,'0')}.pdf`,await d.save({useObjectStreams:!lock}))}
  await save(base()+'-pages.zip',await z.generateAsync({type:'blob'}),lock)});
-$('#saveImgs').onclick=()=>run(async l=>{const js=await pdfjs.getDocument({data:await buildPdf(l,{protect:false})}).promise,n=js.numPages,ext=S.imgFmt==='png'?'png':'jpg',out=[];
+$('#saveImgs').onclick=()=>run(async l=>{const js=await pdfjs.getDocument({isEvalSupported:false,data:await buildPdf(l,{protect:false})}).promise,n=js.numPages,ext=S.imgFmt==='png'?'png':'jpg',out=[];
  for(let i=0;i<n;i++){status(`Rendering image ${i+1} of ${n}…`);const pg=await js.getPage(i+1),v=pg.getViewport({scale:S.dpi/72}),c=mk(v.width,v.height),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;out.push(await new Promise(r=>c.toBlob(r,S.imgFmt==='png'?'image/png':'image/jpeg',0.92)))}
  if(n===1)return save(`${base()}.${ext}`,out[0]);await loadScript(LIB.zip);const z=new window.JSZip();out.forEach((b,i)=>z.file(`${base()}-page-${String(i+1).padStart(String(n).length,'0')}.${ext}`,b));await save(`${base()}-images.zip`,await z.generateAsync({type:'blob'}))});
 

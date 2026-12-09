@@ -1,0 +1,18 @@
+# Dependabot keeps the GitHub Actions used by this repository's workflows up to date.
+#
+# The app's own libraries (pdf-lib, PDF.js, Tesseract.js and the rest) are loaded
+# from CDN addresses inside index.html, and the SheetJS file in vendor/ is copied
+# in by hand. Dependabot can't read or update those, so check them by hand: see
+# "Pin library versions" in CONTRIBUTING.md.
+#
+# Security alerts are switched on separately, under Settings → Advanced Security
+# (or "Code security") → Dependabot alerts.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "ci"

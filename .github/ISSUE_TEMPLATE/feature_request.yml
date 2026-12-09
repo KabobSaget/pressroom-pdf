@@ -1,0 +1,59 @@
+name: Feature request
+description: Suggest an idea that would make Pressroom PDF more useful.
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea! Telling us about the problem you're trying to solve helps the most, even if you're not sure what the solution should look like.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: What are you trying to do, and what gets in the way today?
+      placeholder: I scan receipts on my phone and have to rotate every page by hand before saving.
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How could Pressroom PDF help? Sketches and screenshots are welcome.
+      placeholder: A button that straightens all scanned pages at once.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of idea is it?
+      multiple: true
+      options:
+        - A new file type to convert
+        - A new page or PDF tool
+        - Better quality for an existing conversion
+        - Text recognition (OCR) or text editing
+        - Installing, offline use or speed
+        - Design or ease of use
+        - Something else
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried instead?
+      description: Workarounds you use now, or other tools that do this well.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Want to help build it?
+      options:
+        - label: I'd like to work on this myself. (See CONTRIBUTING.md to get started.)
+          required: false

@@ -1,7 +1,7 @@
 /* Pressroom PDF offline support.
    The page itself is fetched fresh when online (so updates show at once) and kept for offline use.
    Fonts, language files, icons and the pinned library versions are cached after their first use. */
-const CACHE = 'pressroom-v2';
+const CACHE = 'pressroom-v3';
 const SHELL = ['./', './index.html', './contact.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const LIBS = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com|fonts\.(googleapis|gstatic)\.com)\//;
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

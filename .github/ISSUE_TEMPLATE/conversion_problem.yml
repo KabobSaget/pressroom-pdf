@@ -1,0 +1,93 @@
+name: Conversion problem
+description: A file didn't convert to PDF the way you expected.
+title: "[Conversion]: "
+labels: ["conversion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this! Conversion problems are much easier to fix with a file that shows them.
+
+        **Please don't attach private documents.** Issues are public. The best example is a small test file you made that shows the same problem, such as a one-page Word file with the table that goes wrong. If you can't share a file, describe it as fully as you can.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: File type
+      options:
+        - Word (.docx)
+        - Word 97-2003 (.doc)
+        - Excel (.xlsx, .xls, .ods)
+        - CSV
+        - PowerPoint (.pptx)
+        - FigJam board (.jam)
+        - PDF
+        - Image (JPG, PNG, WebP, GIF, BMP, SVG, AVIF)
+        - HTML, Markdown, text or JSON
+        - Something else
+    validations:
+      required: true
+
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong?
+      multiple: true
+      options:
+        - The file wasn't accepted, or an error appeared
+        - Text is missing
+        - Text shows as boxes or the wrong characters
+        - Wrong font, size or style
+        - Layout, spacing or page breaks are off
+        - Tables, charts or pictures are missing or wrong
+        - Pages are missing, blank or in the wrong order
+        - Text can't be selected or searched
+        - OCR results are poor
+        - It took very long or the page froze
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Describe the problem
+      description: What does the original look like, and what does the PDF look like? Before-and-after screenshots help a lot.
+      placeholder: The table on page 2 has borders in Word, but in the PDF the borders are gone and the columns overlap.
+    validations:
+      required: true
+
+  - type: input
+    id: made-with
+    attributes:
+      label: What made the original file?
+      description: For example Microsoft Word 365, Google Docs, LibreOffice 24, Pages or a scanner app.
+      placeholder: Microsoft Word 365 on Windows
+    validations:
+      required: false
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Test file
+      description: Drag a small test file into this box (zip it first if GitHub doesn't accept its type). Only share files with nothing private in them.
+    validations:
+      required: false
+
+  - type: input
+    id: browser
+    attributes:
+      label: Device and browser
+      placeholder: Windows 11, Chrome 131
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the existing issues and this hasn't been reported yet.
+          required: true
+        - label: I haven't attached any private or confidential documents.
+          required: true

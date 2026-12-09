@@ -1,0 +1,121 @@
+name: Bug report
+description: Something in Pressroom PDF is broken, wrong or hard to use.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem! The more detail you give, the faster it can be fixed.
+
+        **Security problem?** Please don't report it here. Follow the [security policy](https://github.com/KabobSaget/pressroom-pdf/security/policy) to report it privately.
+        **A file didn't convert correctly?** Use the [conversion problem form](https://github.com/KabobSaget/pressroom-pdf/issues/new?template=conversion_problem.yml) instead.
+        **Please don't attach private documents.** Issues are public.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem in a sentence or two.
+      placeholder: The Save as PDF button does nothing after I rotate a page.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can someone else see the same problem?
+      placeholder: |
+        1. Open pressroom.pixelpeaktools.com
+        2. Add two JPG photos
+        3. Rotate the second photo
+        4. Click Save as PDF
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      placeholder: A PDF with both photos should download.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Pressroom PDF?
+      multiple: true
+      options:
+        - Adding or opening files
+        - Arranging pages (reorder, rotate, crop, delete)
+        - Saving or downloading
+        - Text recognition (OCR)
+        - Editing text
+        - Stamps, page numbers or watermark
+        - Password protection
+        - Quick start
+        - Installing the app or offline use
+        - Contact page or comments
+        - Layout, text or design
+        - Something else
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Windows computer
+        - Mac
+        - Linux computer
+        - Chromebook
+        - Android phone or tablet
+        - iPhone
+        - iPad
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: You can usually find this in your browser's About or Help menu.
+      placeholder: Chrome 131, Safari 18, Firefox 133…
+    validations:
+      required: true
+
+  - type: dropdown
+    id: installed
+    attributes:
+      label: How are you using Pressroom PDF?
+      options:
+        - In a browser tab
+        - Installed on my phone or tablet
+        - Installed on my computer
+        - Inside a Google Sites page
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or error messages
+      description: |
+        Drag images into this box to attach them. If you can, also paste any red error lines from your browser's developer console (press F12 on a computer, then open the Console tab).
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the existing issues and this hasn't been reported yet.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
+        - label: I haven't attached any private or confidential documents.
+          required: true

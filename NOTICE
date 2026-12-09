@@ -1,0 +1,54 @@
+Pressroom PDF
+Copyright 2026 KabobSaget (Pixel Peak Tools)
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+This repository also includes the following third-party files. Each keeps
+its own copyright and license; the full license texts are in the licenses/
+folder unless the license is Apache 2.0, whose text is in LICENSE.
+
+Fonts (fonts/)
+- Carlito 1.104 (carlito-*.ttf), unmodified.
+  Copyright 2013 The Carlito Project Authors; copyright (c) 2010-2013 by
+  tyPoland Lukasz Dziedzic with Reserved Font Name "Carlito".
+  SIL Open Font License 1.1. See licenses/OFL-1.1-Carlito.txt.
+- Caladea 1.002 (caladea-*.ttf), unmodified.
+  Copyright (c) 2012 Huerta Tipografia. Apache License 2.0.
+- Liberation Sans, Serif and Mono 2.1.5 (sans-*, serif-*, mono-*.ttf),
+  unmodified. Digitized data copyright (c) 2010 Google Corporation;
+  copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.
+  SIL Open Font License 1.1. See licenses/OFL-1.1-Liberation.txt.
+- DejaVu Sans 2.37 (dejavu-*.ttf), unmodified.
+  Copyright (c) 2003 by Bitstream, Inc.; copyright (c) 2006 by Tavmjong
+  Bah. DejaVu changes are in the public domain. Bitstream Vera license and
+  Arev fonts license. See licenses/Bitstream-Vera-DejaVu.txt.
+- "PR CJK" (cjk/c*.ttf): a Modified Version of Noto Sans CJK 2.004, split
+  into subsets and converted to TrueType outlines.
+  (c) 2014-2021 Adobe. SIL Open Font License 1.1.
+  See licenses/OFL-1.1-NotoSansCJK.txt.
+- arabic.json: letter-shaping tables generated for this project from the
+  Unicode Character Database (Unicode License v3).
+
+Text recognition data (ocr/)
+- Language files from tessdata_fast (https://github.com/tesseract-ocr/tessdata_fast),
+  compressed and base64-encoded. Copyright (c) 1988-1995 Hewlett-Packard
+  and 2006-2022 Google. Apache License 2.0.
+
+Libraries (vendor/)
+- SheetJS Community Edition 0.20.3 (xlsx-0.20.3.full.min.js), unmodified.
+  (C) 2013-present SheetJS. Apache License 2.0.
+  https://sheetjs.com
+
+While it runs, the app also loads these libraries and services from their
+own servers, each under its own terms:
+
+- pdf-lib 1.17.1 (MIT License)
+- PDF.js 3.11.174 by Mozilla (Apache License 2.0)
+- Tesseract.js and tesseract.js-core 5.1.1 (Apache License 2.0)
+- JSZip 3.10.1 (MIT License, or GPL-3.0 at your choice)
+- CFB 1.2.2 by SheetJS (Apache License 2.0)
+- fzstd 0.1.1 (MIT License)
+- The Hanken Grotesk font from Google Fonts (SIL Open Font License 1.1)
+- The comments section by giscus (MIT License) and contact-form delivery by
+  FormSubmit
