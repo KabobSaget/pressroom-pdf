@@ -2,6 +2,11 @@
 
 Changes to Pressroom PDF (the converter) and Pressroom PDF Viewer (the browser extension). Newest first.
 
+## December 12, 2026: link to the Pixel Peak Tools home page
+
+### Both apps
+- The "see all Pixel Peak Tools projects" link and the "A Pixel Peak Tools project" badge now open the new Pixel Peak Tools home page at [pixelpeaktools.com](https://pixelpeaktools.com/) instead of the GitHub profile. In the viewer extension, this reaches users with its next release.
+
 ## December 12, 2026: one home for both apps
 
 ### Both apps
