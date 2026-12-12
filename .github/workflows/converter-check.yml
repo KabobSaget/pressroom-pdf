@@ -1,4 +1,4 @@
-name: Check site
+name: Converter checks
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   check:
-    name: Scripts, files and library versions
+    name: Converter scripts, files and library versions
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -19,4 +19,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Run checks
-        run: python3 .github/scripts/check_site.py
+        run: python3 .github/scripts/check_converter.py

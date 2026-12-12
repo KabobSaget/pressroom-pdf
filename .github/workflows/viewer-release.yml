@@ -1,20 +1,25 @@
-name: Release
+name: Viewer release
 
-# Runs when a version tag such as v1.0.1 is pushed, or when a release with a
-# new tag is published on GitHub's website. Builds, tests, and attaches the
-# extension zip to the release (creating the release if it doesn't exist).
+# Runs when a viewer tag such as viewer-v1.0.2 is pushed, or when a release with
+# a new viewer tag is published on GitHub's website. Builds and tests the
+# extension, then attaches the zip and its SHA-256 checksum to the release
+# (creating the release if it doesn't exist).
 on:
   push:
-    tags: ["v*"]
+    tags: ["viewer-v*"]
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: viewer-extension
+
 jobs:
   release:
-    name: Build and publish the release
+    name: Build and publish the viewer release
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
@@ -26,14 +31,15 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
+          cache-dependency-path: viewer-extension/package-lock.json
 
       - run: npm ci
 
       - name: Check that the tag matches the version
         run: |
           version="$(node -p "require('./package.json').version")"
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME doesn't match package.json version $version."
+          if [ "viewer-v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match viewer-extension/package.json version $version (expected viewer-v$version)."
             exit 1
           fi
 
@@ -57,6 +63,6 @@ jobs:
           else
             gh release create "$GITHUB_REF_NAME" pressroom-pdf-viewer-*.zip SHA256SUMS.txt \
               --repo "$GITHUB_REPOSITORY" \
-              --title "Pressroom PDF Viewer ${GITHUB_REF_NAME#v}" \
+              --title "Pressroom PDF Viewer ${GITHUB_REF_NAME#viewer-v}" \
               --generate-notes
           fi

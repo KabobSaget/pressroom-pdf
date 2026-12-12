@@ -1,6 +1,6 @@
-name: Conversion problem
-description: A file didn't convert to PDF the way you expected.
-title: "[Conversion]: "
+name: "Converter: a file didn't convert correctly"
+description: Pressroom PDF (the converter) turned a file into a PDF that looks wrong, or wouldn't accept it.
+title: "[Converter]: "
 labels: ["conversion"]
 body:
   - type: markdown

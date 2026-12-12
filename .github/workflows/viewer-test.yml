@@ -1,19 +1,29 @@
-name: Test
+name: Viewer tests
 
 on:
   push:
     branches: [main]
+    paths:
+      - "viewer-extension/**"
+      - ".github/workflows/viewer-test.yml"
   pull_request:
+    paths:
+      - "viewer-extension/**"
+      - ".github/workflows/viewer-test.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: viewer-extension
+
 jobs:
   test:
-    name: Build, check and test in Chromium
+    name: Build, check and test the viewer extension in Chromium
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
@@ -23,6 +33,7 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
+          cache-dependency-path: viewer-extension/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -43,5 +54,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: pressroom-pdf-viewer
-          path: dist/*.zip
+          path: viewer-extension/dist/*.zip
           retention-days: 14

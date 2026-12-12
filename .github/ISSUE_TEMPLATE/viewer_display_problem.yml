@@ -1,6 +1,6 @@
-name: PDF display problem
-description: A PDF looks wrong, is missing something, or won't open.
-title: "[Display]: "
+name: "Viewer: a PDF looks wrong or won't open"
+description: Pressroom PDF Viewer (the browser extension) shows a PDF wrongly, or doesn't open it.
+title: "[Viewer]: "
 labels: ["display"]
 body:
   - type: markdown
@@ -61,7 +61,7 @@ body:
     id: versions
     attributes:
       label: Extension version, browser and operating system
-      placeholder: Pressroom 1.0.0, Edge 143, Windows 11
+      placeholder: Pressroom PDF Viewer 1.0.1, Edge 143, Windows 11
     validations:
       required: true
 

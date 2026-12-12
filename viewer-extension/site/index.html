@@ -7,11 +7,11 @@
 <title>Pressroom PDF Viewer – a free, private PDF reader for Chrome and Edge</title>
 <meta name="description" content="Read PDFs in Chrome and Edge with thumbnails, bookmarks, search, two-page view, night reading and read aloud. Free, open source and private.">
 <link rel="icon" href="assets/icon-32.png">
-<link rel="canonical" href="https://kabobsaget.github.io/pressroom-pdf-viewer/">
+<link rel="canonical" href="https://pressroom.pixelpeaktools.com/viewer/">
 <meta property="og:title" content="Pressroom PDF Viewer">
 <meta property="og:description" content="A free, private PDF reader for Chrome and Edge, with read aloud.">
-<meta property="og:image" content="https://kabobsaget.github.io/pressroom-pdf-viewer/assets/social-card.png">
-<meta property="og:url" content="https://kabobsaget.github.io/pressroom-pdf-viewer/">
+<meta property="og:image" content="https://pressroom.pixelpeaktools.com/viewer/assets/social-card.png">
+<meta property="og:url" content="https://pressroom.pixelpeaktools.com/viewer/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -20,10 +20,11 @@
 <header class="top">
   <a class="brand" href="./"><img src="assets/icon-32.png" alt="" width="28" height="28"> Pressroom PDF Viewer</a>
   <nav aria-label="Site">
+    <a href="../">PDF Converter</a>
     <a href="#features">Features</a>
     <a href="#install">Install</a>
     <a href="#help">Help</a>
-    <a href="https://github.com/KabobSaget/pressroom-pdf-viewer">GitHub</a>
+    <a href="https://github.com/KabobSaget/pressroom-pdf/tree/main/viewer-extension">GitHub</a>
   </nav>
 </header>
 
@@ -31,7 +32,7 @@
   <section class="hero">
     <img class="hero-icon" src="assets/icon-128.png" alt="" width="96" height="96">
     <h1>Read PDFs your way.<br><span>Privately.</span></h1>
-    <p class="lede">A free PDF reader for Chrome and Microsoft Edge, with the tools you expect from a desktop PDF app: thumbnails, bookmarks, search, two-page view, night reading, and read aloud. Your files stay on your device.</p>
+    <p class="lede">A free PDF reader for Chrome, Microsoft Edge and Brave, with the tools you expect from a desktop PDF app: thumbnails, bookmarks, search, two-page view, night reading, and read aloud. Your files stay on your device.</p>
     <div class="cta">
       <a class="button primary" href="#install">Get it for Chrome and Edge</a>
       <a class="button" href="app/viewer/viewer.html?file=../../sample.pdf">Try the live demo</a>
@@ -72,16 +73,16 @@
 
   <section id="install" class="install" aria-labelledby="installTitle">
     <h2 id="installTitle">Install</h2>
-    <p>Works in Google Chrome and Microsoft Edge, version 128 or later. Pressroom isn't in the browser stores yet, so you install it from the download below.</p>
+    <p>Works in Google Chrome and Microsoft Edge, version 128 or later. Brave and other browsers built on Chromium 128 or later use the same steps. Pressroom isn't in the browser stores yet, so you install it from the download below.</p>
     <a class="button primary download" href="{{ZIP}}" download>Download Pressroom PDF Viewer {{VERSION}} <span>(zip, {{ZIP_SIZE}})</span></a>
     <ol class="steps">
       <li><strong>Unzip the download</strong> into a folder you'll keep. The browser loads the extension from that folder, so don't delete it.</li>
-      <li>Open <code>chrome://extensions</code> in Chrome, or <code>edge://extensions</code> in Edge. (Copy the address into the address bar.)</li>
+      <li>Open <code>chrome://extensions</code> in Chrome, <code>edge://extensions</code> in Edge, or <code>brave://extensions</code> in Brave. (Copy the address into the address bar.)</li>
       <li>Turn on <strong>Developer mode</strong>.</li>
       <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
       <li>That's it. Open any PDF on the web and it opens in Pressroom.</li>
     </ol>
-    <p class="small muted">Also on <a href="https://github.com/KabobSaget/pressroom-pdf-viewer/releases/latest">GitHub Releases</a>. SHA-256 of this zip: <code class="hash">{{SHA256}}</code></p>
+    <p class="small muted">Also on <a href="https://github.com/KabobSaget/pressroom-pdf/releases?q=viewer&expanded=true">GitHub Releases</a>. SHA-256 of this zip: <code class="hash">{{SHA256}}</code></p>
   </section>
 
   <section id="help" class="help" aria-labelledby="helpTitle">
@@ -104,11 +105,11 @@
     </details>
     <details>
       <summary>A PDF won't open, or looks wrong.</summary>
-      <p>If the website requires you to sign in, make sure you're signed in, then reload. If it still fails, the message on the page offers to open the PDF in the browser's own viewer instead. Please <a href="https://github.com/KabobSaget/pressroom-pdf-viewer/issues/new?template=display_problem.yml">report the problem</a> with a link to the PDF, if it's public.</p>
+      <p>If the website requires you to sign in, make sure you're signed in, then reload. If it still fails, the message on the page offers to open the PDF in the browser's own viewer instead. Please <a href="https://github.com/KabobSaget/pressroom-pdf/issues/new?template=viewer_display_problem.yml">report the problem</a> with a link to the PDF, if it's public.</p>
     </details>
     <details>
       <summary>Is Pressroom really private?</summary>
-      <p>Yes. PDFs are downloaded straight from the website that hosts them and are read inside your browser. Nothing is sent to us or to anyone else, and there's no tracking. Read the <a href="privacy.html">privacy policy</a>, or check the <a href="https://github.com/KabobSaget/pressroom-pdf-viewer">source code</a>.</p>
+      <p>Yes. PDFs are downloaded straight from the website that hosts them and are read inside your browser. Nothing is sent to us or to anyone else, and there's no tracking. Read the <a href="privacy.html">privacy policy</a>, or check the <a href="https://github.com/KabobSaget/pressroom-pdf/tree/main/viewer-extension">source code</a>.</p>
     </details>
     <details>
       <summary>What are the keyboard shortcuts?</summary>
@@ -119,9 +120,9 @@
 
 <footer class="foot">
   <p>
-    <a href="https://github.com/KabobSaget/pressroom-pdf-viewer">Source on GitHub</a> ·
+    <a href="https://github.com/KabobSaget/pressroom-pdf/tree/main/viewer-extension">Source on GitHub</a> ·
     <a href="privacy.html">Privacy</a> ·
-    <a href="https://github.com/KabobSaget/pressroom-pdf-viewer/issues/new/choose">Report a problem</a> ·
+    <a href="https://github.com/KabobSaget/pressroom-pdf/issues/new/choose">Report a problem</a> ·
     <a href="https://pressroom.pixelpeaktools.com/">Pressroom PDF converter</a>
   </p>
   <p class="small muted">Built with <a href="https://mozilla.github.io/pdf.js/">PDF.js</a> {{PDFJS_VERSION}} by Mozilla. Licensed under the Apache License 2.0.</p>

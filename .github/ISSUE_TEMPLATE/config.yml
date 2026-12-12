@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Ask a question or send feedback
+  - name: Ask a question or send feedback about the converter
     url: https://pressroom.pixelpeaktools.com/contact.html
     about: Send a private message or join the conversation in the comments.
+  - name: Viewer extension help and frequently asked questions
+    url: https://pressroom.pixelpeaktools.com/viewer/#help
+    about: How to install the extension, open local files, use read aloud and more.
   - name: Report a security vulnerability
     url: https://github.com/KabobSaget/pressroom-pdf/security/policy
     about: Please report security problems privately, not in a public issue.

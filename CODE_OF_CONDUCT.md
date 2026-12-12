@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Pressroom PDF is a Pixel Peak Tools project. We want it to be a friendly, welcoming place to report bugs, suggest ideas and contribute, whatever your background or experience.
+Pressroom PDF and Pressroom PDF Viewer are Pixel Peak Tools projects. We want this repository to be a friendly, welcoming place to report bugs, suggest ideas and contribute, whatever your background or experience.
 
 ## Our standards
 
@@ -23,7 +23,7 @@ Pressroom PDF is a Pixel Peak Tools project. We want it to be a friendly, welcom
 
 ## Scope
 
-This code applies in all project spaces: issues, pull requests, discussions, commit messages, code comments and email sent to project addresses. It also applies when someone represents the project in public.
+This code applies in all project spaces for both apps: issues, pull requests, discussions, commit messages, code comments, the comments on the contact page, store reviews that we reply to, and email sent to project addresses. It also applies when someone represents the project in public.
 
 ## Reporting a concern
 

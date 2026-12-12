@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Pressroom PDF is broken, wrong or hard to use.
+description: Something in Pressroom PDF (the converter) or Pressroom PDF Viewer (the browser extension) is broken, wrong or hard to use.
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -9,8 +9,20 @@ body:
         Thanks for taking the time to report a problem! The more detail you give, the faster it can be fixed.
 
         **Security problem?** Please don't report it here. Follow the [security policy](https://github.com/KabobSaget/pressroom-pdf/security/policy) to report it privately.
-        **A file didn't convert correctly?** Use the [conversion problem form](https://github.com/KabobSaget/pressroom-pdf/issues/new?template=conversion_problem.yml) instead.
+        **A file didn't convert correctly?** Use the [converter problem form](https://github.com/KabobSaget/pressroom-pdf/issues/new?template=converter_problem.yml) instead.
+        **A PDF looks wrong in the viewer?** Use the [viewer display problem form](https://github.com/KabobSaget/pressroom-pdf/issues/new?template=viewer_display_problem.yml) instead.
         **Please don't attach private documents.** Issues are public.
+
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app?
+      options:
+        - Pressroom PDF (the converter website)
+        - Pressroom PDF Viewer (the browser extension)
+        - Both, or not sure
+    validations:
+      required: true
 
   - type: textarea
     id: what-happened
@@ -45,19 +57,27 @@ body:
   - type: dropdown
     id: area
     attributes:
-      label: Which part of Pressroom PDF?
+      label: Which part?
       multiple: true
       options:
-        - Adding or opening files
-        - Arranging pages (reorder, rotate, crop, delete)
-        - Saving or downloading
-        - Text recognition (OCR)
-        - Editing text
-        - Stamps, page numbers or watermark
-        - Password protection
-        - Quick start
-        - Installing the app or offline use
-        - Contact page or comments
+        - "Converter: adding or opening files"
+        - "Converter: arranging pages (reorder, rotate, crop, delete)"
+        - "Converter: saving or downloading"
+        - "Converter: text recognition (OCR)"
+        - "Converter: editing text"
+        - "Converter: stamps, page numbers or watermark"
+        - "Converter: password protection"
+        - "Converter: quick start"
+        - "Converter: installing the app or offline use"
+        - "Converter: contact page or comments"
+        - "Viewer: opening PDFs from websites or my computer"
+        - "Viewer: thumbnails, bookmarks or page navigation"
+        - "Viewer: zoom, page display or rotation"
+        - "Viewer: search"
+        - "Viewer: read aloud"
+        - "Viewer: night reading, print, save or properties"
+        - "Viewer: toolbar popup, right-click menu or settings"
+        - Website or live demo
         - Layout, text or design
         - Something else
     validations:
@@ -90,14 +110,26 @@ body:
   - type: dropdown
     id: installed
     attributes:
-      label: How are you using Pressroom PDF?
+      label: How are you using it?
       options:
-        - In a browser tab
-        - Installed on my phone or tablet
-        - Installed on my computer
-        - Inside a Google Sites page
+        - Converter in a browser tab
+        - Converter installed on my phone or tablet
+        - Converter installed on my computer
+        - Converter inside the Google Sites page
+        - Viewer extension in Chrome
+        - Viewer extension in Edge
+        - Viewer extension in Brave or another Chromium browser
     validations:
       required: true
+
+  - type: input
+    id: viewer-version
+    attributes:
+      label: Viewer extension version (viewer only)
+      description: Shown in the window that opens from the extension's toolbar button.
+      placeholder: "1.0.1"
+    validations:
+      required: false
 
   - type: textarea
     id: extra

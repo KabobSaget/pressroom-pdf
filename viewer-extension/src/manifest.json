@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Pressroom PDF Viewer",
   "short_name": "Pressroom",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read PDFs with thumbnails, bookmarks, search, two-page view, night reading and read aloud. Private: files stay on your device.",
   "minimum_chrome_version": "128",
   "icons": {
@@ -38,5 +38,5 @@
       "matches": ["<all_urls>"]
     }
   ],
-  "homepage_url": "https://kabobsaget.github.io/pressroom-pdf-viewer/"
+  "homepage_url": "https://pressroom.pixelpeaktools.com/viewer/"
 }

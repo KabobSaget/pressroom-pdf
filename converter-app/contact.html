@@ -56,7 +56,7 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
 .hnav a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .hacts{align-items:center}
 .foot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px) calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-.foot b{color:var(--ink)}.foot nav{display:flex;gap:18px}.foot a{color:var(--ink);text-underline-offset:3px}
+.foot b{color:var(--ink)}.foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}.foot a{color:var(--ink);text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 button,input,select,textarea{font:inherit}
 main.wrap{padding:clamp(24px,3vw,40px) max(4vw,16px) 48px;display:grid;gap:22px}
@@ -91,6 +91,12 @@ h2{margin:0;font-size:20px;line-height:1.25}
 @media(max-width:600px){header p{font-size:15px}.hnav a{padding:0 12px}}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.cform{grid-template-columns:minmax(0,1fr)}}
+
+/* Dec 12, 2026: brighter header, matching the app page */
+:root{--hb1:#ffffff;--hb2:#f5f5f1;--hglow:#d93a1726}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb1:#242832;--hb2:#181a20;--hglow:#d93a1738}}
+:root[data-theme=dark]{--hb1:#242832;--hb2:#181a20;--hglow:#d93a1738}
+header.band:has(.hacts>:not([hidden]))::after{right:calc(max(4vw,16px) + 260px)}
 </style>
 </head>
 <body>
@@ -99,7 +105,7 @@ h2{margin:0;font-size:20px;line-height:1.25}
   <h1>Pressroom <i>PDF</i></h1>
   <p>Free PDF converter and editor that runs in your browser, so your files are never uploaded.</p>
  </div>
- <div class="hacts" id="hacts"><nav class="hnav" aria-label="Site"><a href="./">App</a><a href="contact.html" aria-current="page">Contact</a></nav></div>
+ <div class="hacts" id="hacts"><nav class="hnav" aria-label="Site"><a href="./">App</a><a href="viewer/" title="Pressroom PDF Viewer, a free PDF reader extension for Chrome, Edge and Brave">Viewer</a><a href="contact.html" aria-current="page">Contact</a></nav></div>
 </header>
 <main class="wrap">
  <section class="intro" aria-labelledby="introH">

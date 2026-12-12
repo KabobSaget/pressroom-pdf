@@ -1,14 +1,16 @@
-# Dependabot keeps the GitHub Actions used by this repository's workflows up to date.
+# Dependabot opens pull requests when something this repository depends on has
+# a new version. Every pull request runs the checks for the app it changes.
 #
-# The app's own libraries (pdf-lib, PDF.js, Tesseract.js and the rest) are loaded
-# from CDN addresses inside index.html, and the SheetJS file in vendor/ is copied
-# in by hand. Dependabot can't read or update those, so check them by hand: see
-# "Pin library versions" in CONTRIBUTING.md.
+# Not covered: the converter (converter-app/) loads its libraries from pinned
+# CDN addresses inside index.html, and copies SheetJS into converter-app/vendor/
+# by hand. Dependabot can't read those, so check them by hand (see
+# "Part 1" in CONTRIBUTING.md).
 #
 # Security alerts and security updates are switched on separately, under
-# Settings → Advanced Security → Dependabot (both are on for this repository).
+# Settings → Advanced Security → Dependabot.
 version: 2
 updates:
+  # The actions used by every workflow in .github/workflows (both apps).
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -16,3 +18,20 @@ updates:
       day: "monday"
     commit-message:
       prefix: "ci"
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  # Pressroom PDF Viewer: PDF.js (the viewer engine) and Playwright (tests only).
+  - package-ecosystem: "npm"
+    directory: "/viewer-extension"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    # Keep exact versions in package.json; just raise them.
+    versioning-strategy: increase
+    commit-message:
+      prefix: "viewer"
+    groups:
+      viewer-test-tools:
+        dependency-type: "development"

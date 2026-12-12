@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea that would make Pressroom PDF more useful.
+description: Suggest an idea that would make Pressroom PDF (the converter) or Pressroom PDF Viewer (the browser extension) more useful.
 title: "[Idea]: "
 labels: ["enhancement"]
 body:
@@ -7,6 +7,17 @@ body:
     attributes:
       value: |
         Thanks for sharing an idea! Telling us about the problem you're trying to solve helps the most, even if you're not sure what the solution should look like.
+
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app is it for?
+      options:
+        - Pressroom PDF (the converter website)
+        - Pressroom PDF Viewer (the browser extension)
+        - Both
+    validations:
+      required: true
 
   - type: textarea
     id: problem
@@ -21,7 +32,7 @@ body:
     id: idea
     attributes:
       label: Your idea
-      description: How could Pressroom PDF help? Sketches and screenshots are welcome.
+      description: How could Pressroom help? Sketches and screenshots are welcome.
       placeholder: A button that straightens all scanned pages at once.
     validations:
       required: true
@@ -37,6 +48,10 @@ body:
         - Better quality for an existing conversion
         - Text recognition (OCR) or text editing
         - Installing, offline use or speed
+        - "Viewer: reading, navigation or search"
+        - "Viewer: read aloud"
+        - "Viewer: notes, highlights or markup"
+        - Accessibility
         - Design or ease of use
         - Something else
     validations:

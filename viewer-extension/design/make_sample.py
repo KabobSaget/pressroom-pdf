@@ -113,7 +113,7 @@ def main():
             c.setFont("Helvetica", 11)
             c.drawString(0.9 * inch, y - 16, "Website:")
             c.setFillColor(HexColor("#3b5bdb"))
-            url = "https://kabobsaget.github.io/pressroom-pdf-viewer/"
+            url = "https://pressroom.pixelpeaktools.com/viewer/"
             c.drawString(1.6 * inch, y - 16, url)
             c.linkURL(url, (1.6 * inch, y - 20, 5.6 * inch, y - 4), relative=0, thickness=0)
             c.setFillColor(INK)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Checks run on every push and pull request (see .github/workflows/check.yml).
+"""Checks for the Pressroom PDF converter (converter-app/), run on every push and
+pull request by .github/workflows/converter-check.yml.
 
 They catch the mistakes that are easiest to make in a single-file app:
 - a script with a syntax error, which would stop the whole page from working
@@ -9,7 +10,7 @@ They catch the mistakes that are easiest to make in a single-file app:
 - a PDF.js document opened without the safety setting for CVE-2024-4367
 - a broken manifest
 
-Run it yourself from the repository folder with:  python3 .github/scripts/check_site.py
+Run it yourself from the repository folder with:  python3 .github/scripts/check_converter.py
 (The script syntax check needs Node.js; it is skipped with a warning if Node isn't installed.)
 """
 import hashlib
@@ -21,7 +22,9 @@ import subprocess
 import sys
 import tempfile
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "converter-app"))
+# Addresses that belong to the rest of the published website, not to converter-app/.
+SITE_PATHS = ("viewer/",)
 PAGES = ["index.html", "contact.html"]
 # Fingerprints of files in vendor/. Update these only after checking a new file
 # against the fingerprint its publisher lists (for SheetJS: https://cdn.sheetjs.com/).
@@ -85,6 +88,8 @@ try:
 except json.JSONDecodeError as e:
     errors.append(f"manifest.webmanifest isn't valid JSON: {e}")
 for ref in sorted(local_refs):
+    if ref.startswith(SITE_PATHS):
+        continue
     if not exists(ref):
         errors.append(f"Missing file: {ref}")
 
@@ -105,7 +110,7 @@ for path, expected in VENDOR_SHA256.items():
         errors.append(f"{path} doesn't match its recorded SHA-256 fingerprint")
 for name in os.listdir(os.path.join(ROOT, "vendor")) if exists("vendor") else []:
     if f"vendor/{name}" not in VENDOR_SHA256:
-        errors.append(f"vendor/{name} has no recorded fingerprint in check_site.py")
+        errors.append(f"vendor/{name} has no recorded fingerprint in check_converter.py")
 
 # 5. Every PDF.js document is opened with eval turned off (CVE-2024-4367)
 for call in re.findall(r"getDocument\(\{[^}]{0,120}", index):
