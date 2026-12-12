@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pressroom PDF – free PDF converter and editor</title>
-<meta name="description" content="Free PDF converter and editor. Turn images, cropped images, Word, Excel, PowerPoint and other files into one clean PDF. Merge, crop, stamp, split, OCR, edit text and password-protect. Runs in your browser, so your files are never uploaded.">
+<meta name="description" content="Free PDF converter and editor. Turn images, cropped images, Word, Excel, PowerPoint and other files into one clean PDF. Merge, crop, sign, stamp, split, OCR, edit text and password-protect. Runs in your browser, so your files are never uploaded.">
 <meta name="theme-color" content="#121317">
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -78,7 +78,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;align-items:st
 .on .tick{background:var(--sel);border-color:#fff}.on .tick svg{opacity:1;color:#fff}
 .cap{display:flex;gap:8px;font-size:13px;color:#c5c9d3;align-items:baseline}
 .cap b{color:#fff;font-size:14px}.cap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.acts{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
 .acts button{min-height:44px;border:0;border-radius:8px;background:none;color:#dfe2e8;cursor:pointer;display:grid;place-items:center}
 .acts button:hover{background:#ffffff1a}.acts .del:hover{background:#d93a1740}
 .add{border:2px dashed #ffffff40;border-radius:14px;min-height:290px;display:grid;place-items:center;text-align:center;color:#c9cdd6;cursor:pointer;background:none;font-size:15px;padding:12px}
@@ -107,7 +107,14 @@ summary::after{content:"+";margin-left:auto;font-weight:400;font-size:22px;color
 .save .btn{justify-content:center;width:100%}
 .hint{font-size:13px;color:var(--mute);margin:-6px 0 12px}
 .edbox{width:min(1040px,100%)}.edscroll{overflow:auto;max-height:max(240px,calc(100vh - 340px));max-height:max(240px,calc(100dvh - 340px));border:1px solid var(--line);border-radius:10px;background:#888}
-.edstage{position:relative;margin:auto;cursor:text}.edstage canvas{display:block}
+.edstage{position:relative;margin:auto;cursor:text}.sgbox{width:min(1240px,100%)}.sgwrap{display:grid;gap:14px;align-items:start}.sgside{display:grid;gap:10px;min-width:0}.sgmake{display:grid;gap:10px;align-content:start}
+@media(min-width:900px){.sgwrap{grid-template-columns:360px minmax(0,1fr)}#sgScroll{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}}.sgrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sgrow .sp,.mbar .sp{flex:1}
+#sgPad{display:block;width:100%;max-width:600px;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px dashed #9aa0ab;border-radius:10px;touch-action:none;cursor:crosshair;margin-bottom:6px}
+.sgstage{cursor:default}.sg{position:absolute;outline:1.5px dashed #d93a17aa;outline-offset:1px;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none}
+.sg img{display:block;width:100%;height:100%;pointer-events:none}.sg span{display:block;white-space:pre;pointer-events:none}
+.sg.sel,.sg:focus-visible{outline:2px solid var(--sel)}.sgh{position:absolute;right:-11px;bottom:-11px;width:22px;height:22px;border-radius:50%;background:var(--sel);border:2px solid #fff;cursor:nwse-resize;box-shadow:0 1px 3px #0006}
+.sg:not(.sel) .sgh{opacity:.55}
+.edstage canvas{display:block}
 .tb{position:absolute;white-space:pre;color:#000;border-radius:2px;outline:1px dashed transparent;cursor:pointer;min-height:8px;overflow:visible}
 .tb:not(.chg){color:transparent!important}.tb:hover,.tb:focus-visible{outline:1.5px dashed var(--sel);background:#4f74ff14}
 .tb.sel{outline:2px solid var(--sel);cursor:text}.tb.sel:not(.chg){color:#000!important;background:#fff}.tb.del{outline:1.5px dashed var(--acc)}
@@ -123,7 +130,7 @@ summary::after{content:"+";margin-left:auto;font-weight:400;font-size:22px;color
 #cropCv{touch-action:none;cursor:crosshair;display:block;margin:auto;max-width:100%}
 #pvCv{display:block;margin:auto;max-width:100%;max-height:72vh;height:auto;background:#fff;box-shadow:0 8px 30px #0005}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line)}.desk{min-height:440px}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sheet{height:140px}.sheet canvas{max-width:116px;max-height:116px}.acts{grid-template-columns:repeat(4,1fr)}.tools .count{width:100%;margin:0}.empty{min-height:340px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sheet{height:140px}.sheet canvas{max-width:116px;max-height:116px}.acts{grid-template-columns:repeat(5,1fr)}.tools .count{width:100%;margin:0}.empty{min-height:340px}}
 body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}header.band{padding-top:max(clamp(20px,3vw,40px),env(safe-area-inset-top))}
 @media(max-width:600px){header p{font-size:15px}.tools{gap:6px}.tools .btn{padding:0 12px;min-width:44px;justify-content:center}.tools .ib{padding:0}}
 /* header nav */
@@ -218,7 +225,7 @@ header.band:has(.hacts>:not([hidden]))::after{right:calc(max(4vw,16px) + 260px)}
 <header class="band">
  <div>
   <h1>Pressroom <i>PDF</i></h1>
-  <p>Turn images, cropped images, documents and other PDFs into one clean PDF. Merge, reorder, rotate, crop, stamp, split and password-protect. Free, and it all runs in your browser, so your files are never uploaded.</p>
+  <p>Turn images, cropped images, documents and other PDFs into one clean PDF. Merge, reorder, rotate, crop, sign, stamp, split and password-protect. Free, and it all runs in your browser, so your files are never uploaded.</p>
  </div>
  <div class="hacts" id="hacts"><nav class="hnav" aria-label="Site"><a href="./" aria-current="page">App</a><a href="viewer/" id="navViewer" title="Pressroom PDF Viewer, a free PDF reader extension for Chrome, Edge and Brave">Viewer</a><a href="contact.html" id="navContact">Contact</a></nav></div>
  <ul class="trust" aria-label="Why Pressroom PDF is safe to use">
@@ -244,7 +251,7 @@ header.band:has(.hacts>:not([hidden]))::after{right:calc(max(4vw,16px) + 260px)}
   <p class="note" id="sampleNote" hidden>Two sample pages are loaded so you can try things out. Adding your own files replaces them.</p>
   <section class="tasks" aria-labelledby="tasksH">
    <div class="thead"><h2 id="tasksH">Quick start</h2><span>Pick a job and Pressroom sets it up for you.</span></div>
-   <div class="tgrid"><button class="task" data-task="combine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="11" height="14" rx="2"/><rect x="10" y="3" width="11" height="14" rx="2"/></svg><span><b>Combine files</b><small>Merge PDFs, photos and documents into one PDF</small></span></button><button class="task" data-task="photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 19 6-6 4 4 3-3 4 4"/></svg><span><b>Photos to PDF</b><small>Turn pictures and screenshots into pages</small></span></button><button class="task" data-task="office"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h7M9 17h5"/></svg><span><b>Office files to PDF</b><small>Word, Excel and PowerPoint, with real text</small></span></button><button class="task" data-task="ocr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 10h8M8 14h5"/></svg><span><b>Make a scan searchable</b><small>Recognize text so it can be found and copied</small></span></button><button class="task" data-task="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span><b>Edit text in a PDF</b><small>Change wording, font or color on a page</small></span></button><button class="task" data-task="stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6z"/><path d="M9 17h6"/><path d="M10 7l2-2 2 2M12 5v7"/></svg><span><b>Number and watermark</b><small>Add page numbers, headers and a stamp</small></span></button><button class="task" data-task="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg><span><b>Password-protect</b><small>Lock a PDF and limit printing or copying</small></span></button><button class="task" data-task="split"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h7v18H4zM13 3h7v18h-7z"/><path d="M11 12h2"/></svg><span><b>Split a PDF</b><small>Save every page as its own file</small></span></button></div>
+   <div class="tgrid"><button class="task" data-task="combine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="11" height="14" rx="2"/><rect x="10" y="3" width="11" height="14" rx="2"/></svg><span><b>Combine files</b><small>Merge PDFs, photos and documents into one PDF</small></span></button><button class="task" data-task="photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 19 6-6 4 4 3-3 4 4"/></svg><span><b>Photos to PDF</b><small>Turn pictures and screenshots into pages</small></span></button><button class="task" data-task="office"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h7M9 17h5"/></svg><span><b>Office files to PDF</b><small>Word, Excel and PowerPoint, with real text</small></span></button><button class="task" data-task="ocr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 10h8M8 14h5"/></svg><span><b>Make a scan searchable</b><small>Recognize text so it can be found and copied</small></span></button><button class="task" data-task="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span><b>Edit text in a PDF</b><small>Change wording, font or color on a page</small></span></button><button class="task" data-task="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c2.5 0 3.5-5 5.5-5s1 4 3 4 2-2.5 3.5-2.5"/><path d="m15 4 5 5-6.5 6.5H8.5v-5z"/><path d="M3 21h18"/></svg><span><b>Sign a PDF</b><small>Draw, type or upload your signature and add the date</small></span></button><button class="task" data-task="stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6z"/><path d="M9 17h6"/><path d="M10 7l2-2 2 2M12 5v7"/></svg><span><b>Number and watermark</b><small>Add page numbers, headers and a stamp</small></span></button><button class="task" data-task="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg><span><b>Password-protect</b><small>Lock a PDF and limit printing or copying</small></span></button><button class="task" data-task="split"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h7v18H4zM13 3h7v18h-7z"/><path d="M11 12h2"/></svg><span><b>Split a PDF</b><small>Save every page as its own file</small></span></button></div>
   </section>
   <p class="note">Converts JPG, PNG, WebP, GIF, BMP, SVG and AVIF images, PDF, Word (.docx and .doc), Excel (.xlsx, .xls, .ods), PowerPoint (.pptx), FigJam boards (.jam), HTML, Markdown, plain text, CSV and JSON, in any language including Chinese, Japanese, Korean, Arabic and Hebrew. Paste a screenshot with Ctrl+V. Drag pages to reorder.</p>
   <div id="status" role="status" aria-live="polite"></div>
@@ -337,6 +344,23 @@ header.band:has(.hacts>:not([hidden]))::after{right:calc(max(4vw,16px) + 260px)}
   <p class="hint" id="edNone" hidden></p>
   <div class="edscroll"><div class="edstage" id="edStage"><canvas id="edCv" aria-label="Page being edited"></canvas></div></div>
   <label class="chk" id="edSecureRow"><input type="checkbox" id="edSecure" checked>Remove the original text completely (recommended). This rebuilds the page as a high-resolution image with a searchable text layer; links and form fields on this page are not kept. Untick to keep the page fully vector; the old text is then only covered and can still be copied out.</label>
+ </div>
+</div>
+<div class="modal" id="signM" role="dialog" aria-modal="true" aria-labelledby="sgH">
+ <div class="mbox sgbox">
+  <div class="mbar"><h2 id="sgH">Sign</h2><span class="sp"></span><button class="btn" id="sgCancel">Cancel</button><button class="btn pri" id="sgDone">Apply</button></div>
+  <div class="sgwrap"><div class="sgmake">
+   <div class="sgrow" role="group" aria-label="How to make your signature"><button class="btn" data-sgm="draw" aria-pressed="true">Draw</button><button class="btn" data-sgm="type" aria-pressed="false">Type</button><button class="btn" data-sgm="up" aria-pressed="false">Upload</button><span class="sp"></span><button class="btn" id="sgSaved" hidden>Use my saved signature</button></div>
+   <div id="sgDraw"><canvas id="sgPad" width="900" height="300" aria-label="Signature pad: draw your signature here with a mouse, finger or pen"></canvas><div class="sgrow"><span class="hint" style="margin:0">Sign inside the box with your mouse, finger or pen.</span><span class="sp"></span><button class="btn" id="sgClear">Clear</button></div></div>
+   <div id="sgType" hidden class="sgrow"><label class="fld" style="margin:0;flex:1 1 220px">Your name<input type="text" id="sgText" autocomplete="name" maxlength="60" placeholder="Type your name"></label><label class="fld" style="margin:0">Style<select id="sgStyle"><option value="caladea-bi">Classic</option><option value="serif-i">Formal</option><option value="carlito-i">Modern</option></select></label></div>
+   <div id="sgUp" hidden><div class="sgrow"><button class="btn" id="sgPick">Choose a photo or scan of your signature</button><span class="hint" id="sgUpName" style="margin:0"></span></div><input type="file" id="sgFile" accept="image/png,image/jpeg,image/webp" hidden><label class="chk"><input type="checkbox" id="sgClean" checked>Remove the paper background (keeps only the ink)</label></div>
+   <div class="sgrow" id="sgInkRow"><span>Ink:</span><label class="chk" style="min-height:36px"><input type="radio" name="sgInk" value="black" checked>Black</label><label class="chk" style="min-height:36px"><input type="radio" name="sgInk" value="blue">Blue</label></div>
+   <div class="sgrow"><button class="btn pri" id="sgPlace">Place signature</button><button class="btn" id="sgDate">Add today's date</button><span class="sp"></span><label class="chk" style="min-height:36px;font-size:14px"><input type="checkbox" id="sgKeep">Remember my signature on this device</label><button class="btn" id="sgForget" hidden>Delete saved signature</button></div>
+   <p class="hint" style="margin:0">On the page: drag to move, and drag the round corner handle to resize. With a signature selected, the arrow keys nudge it and Delete removes it.</p>
+  </div><div class="sgside">
+  <div class="mbar edbar" id="sgBar" hidden><span id="sgDateRow" hidden><label class="fld" style="margin:0">Date text<input type="text" id="sgDateText" maxlength="60"></label></span><span class="sp"></span><button class="btn" id="sgAll" aria-pressed="false">Also put on every page</button><button class="btn" id="sgDel">Remove</button></div>
+  <div class="edscroll" id="sgScroll"><div class="edstage sgstage" id="sgStage"><canvas id="sgCv" aria-label="Page being signed"></canvas></div></div>
+  </div></div>
  </div>
 </div>
 <input type="file" id="fileIn" multiple hidden accept="image/*,.pdf,.docx,.doc,.xlsx,.xlsm,.xlsb,.xls,.ods,.pptx,.ppt,.jam,.html,.htm,.md,.markdown,.txt,.csv,.tsv,.json,.xml,.log,.yml,.yaml">
@@ -1081,7 +1105,7 @@ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Mat
 const norm=r=>((r%360)+360)%360;
 const hex=v=>/^[0-9a-f]{6}$/i.test(v||'')?[0,2,4].map(i=>parseInt(v.slice(i,i+2),16)/255):null;
 const css=c=>`rgb(${c.map(v=>Math.round(v*255)).join(',')})`;
-const ICON={rotl:'<path d="M4 4v5h5"/><path d="M4.6 13a8 8 0 1 0 1.9-7.9L4 9"/>',rotr:'<path d="M20 4v5h-5"/><path d="M19.4 13a8 8 0 1 1-1.9-7.9L20 9"/>',crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',zoom:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',del:'<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/>',check:'<path d="m4 12 5 5L20 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'};
+const ICON={sign:'<path d="M3 18c2.5 0 3.5-5 5.5-5s1 4 3 4 2-2.5 3.5-2.5"/><path d="m15 4 5 5-6.5 6.5H8.5v-5z"/><path d="M3 21h18"/>',rotl:'<path d="M4 4v5h5"/><path d="M4.6 13a8 8 0 1 0 1.9-7.9L4 9"/>',rotr:'<path d="M20 4v5h-5"/><path d="M19.4 13a8 8 0 1 1-1.9-7.9L20 9"/>',crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',zoom:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',del:'<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/>',check:'<path d="m4 12 5 5L20 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
 /* ---------- status ---------- */
@@ -1338,8 +1362,8 @@ const grid=$('#grid');
 function render(){const fr=document.createDocumentFragment();
  if(!pages.length){const b=document.createElement('button');b.className='empty';b.dataset.act='add';b.innerHTML=`<span><svg viewBox="0 0 120 100" style="width:150px;height:125px;stroke-width:2.5"><rect x="34" y="8" width="56" height="72" rx="3" fill="#fff2" transform="rotate(8 62 44)"/><rect x="26" y="14" width="56" height="72" rx="3" fill="#fff3"/><path d="M40 34h28M40 44h28M40 54h18" stroke="#fff"/><circle cx="88" cy="74" r="16" fill="#d93a17" stroke="#d93a17"/><path d="M88 66v16M80 74h16" stroke="#fff"/></svg><strong>Drop files here to make a PDF</strong><small>or click to choose images, PDFs, Word, Excel, PowerPoint, HTML or text files</small></span>`;fr.append(b)}
  pages.forEach((p,i)=>{const d=document.createElement('div');d.className='card'+(sel.has(p.id)?' on':'');d.draggable=true;d.dataset.id=p.id;
-  const crop=p.kind==='img'||p.kind==='pdf';const badges=(p.ocr?'<span class="bdg">Searchable</span>':'')+(p.edits?'<span class="bdg">Edited</span>':'');
-  d.innerHTML=`<button class="sheet" data-act="toggle" aria-pressed="${sel.has(p.id)}" aria-label="Select page ${i+1}"><span class="ph"></span><span class="tick">${ic('check')}</span></button><div class="cap"><b>${i+1}</b><span class="nm"></span>${badges}</div><div class="acts">${[['rotl','Rotate left'],['rotr','Rotate right'],crop&&['crop','Crop'],crop&&['edit','Edit text'],['zoom','Preview'],['left','Move earlier'],['right','Move later'],['del','Delete page']].filter(Boolean).map(([a,l])=>`<button data-act="${a}" class="${a}" aria-label="${l}" title="${l}">${ic(a)}</button>`).join('')}</div>`;
+  const crop=p.kind==='img'||p.kind==='pdf';const badges=(p.ocr?'<span class="bdg">Searchable</span>':'')+(p.edits?'<span class="bdg">Edited</span>':'')+(p.sigs?'<span class="bdg">Signed</span>':'');
+  d.innerHTML=`<button class="sheet" data-act="toggle" aria-pressed="${sel.has(p.id)}" aria-label="Select page ${i+1}"><span class="ph"></span><span class="tick">${ic('check')}</span></button><div class="cap"><b>${i+1}</b><span class="nm"></span>${badges}</div><div class="acts">${[['rotl','Rotate left'],['rotr','Rotate right'],crop&&['crop','Crop'],crop&&['edit','Edit text'],['sign','Sign'],['zoom','Preview'],['left','Move earlier'],['right','Move later'],['del','Delete page']].filter(Boolean).map(([a,l])=>`<button data-act="${a}" class="${a}" aria-label="${l}" title="${l}">${ic(a)}</button>`).join('')}</div>`;
   d.querySelector('.nm').textContent=p.name;d.querySelector('.nm').title=p.name;
   thumb(p).then(c=>{c.style.transform=`rotate(${dispRot(p)}deg)`;const ph=d.querySelector('.ph');if(ph)ph.replaceWith(c);else{const old=d.querySelector('canvas');old&&old!==c&&old.replaceWith(c)}});
   fr.append(d)});
@@ -1360,7 +1384,7 @@ grid.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)r
  if(a==='toggle'){sel.has(id)?sel.delete(id):sel.add(id);render();grid.querySelector(`[data-id="${id}"] .sheet`)?.focus()}
  else if(a==='rotl')rotate([id],-90);else if(a==='rotr')rotate([id],90);else if(a==='del')del([id]);
  else if(a==='left'){move(i,i-1);grid.querySelector(`[data-id="${id}"] .left`)?.focus()}else if(a==='right'){move(i,i+1);grid.querySelector(`[data-id="${id}"] .right`)?.focus()}
- else if(a==='crop')openCrop(p);else if(a==='edit')openEdit(p);else if(a==='zoom')openPv(i)});
+ else if(a==='crop')openCrop(p);else if(a==='edit')openEdit(p);else if(a==='sign')openSign(p);else if(a==='zoom')openPv(i)});
 grid.addEventListener('dblclick',e=>{const c=e.target.closest('.card');if(c)openPv(idx(+c.dataset.id))});
 let pendingTask=null;const ACCEPT=fileIn.accept;
 function pick(accept,after){fileIn.accept=accept||ACCEPT;pendingTask=after||null;fileIn.click()}
@@ -1419,9 +1443,13 @@ async function openPv(i){if(i<0||i>=pages.length)return;pvI=i;if(!pM.classList.c
 $('#pvPrev').onclick=()=>openPv(pvI-1);$('#pvNext').onclick=()=>openPv(pvI+1);
 const closePv=()=>{pM.classList.remove('show');lastFocus&&lastFocus.focus()};$('#pvClose').onclick=closePv;
 for(const m of[cM,pM])m.addEventListener('click',e=>{if(e.target===m)m===cM?closeCrop():closePv()});
-const trap=(m,e)=>{const f=[...m.querySelectorAll('button,select,input')].filter(b=>!b.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
+const trap=(m,e)=>{const f=[...m.querySelectorAll('button,select,input,[tabindex="0"]')].filter(b=>!b.disabled&&b.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
 
-document.addEventListener('keydown',e=>{if(eM.classList.contains('show')){if(e.key==='Escape'){e.preventDefault();closeEdit()}else if(e.key==='Tab')trap(eM,e);return}if(cM.classList.contains('show')){if(e.key==='Tab')trap(cM,e);if(e.key==='Escape')closeCrop();if(e.key==='Enter'&&e.target.tagName!=='SELECT'&&e.target.tagName!=='BUTTON')$('#cropOk').click();return}
+document.addEventListener('keydown',e=>{if(sM.classList.contains('show')){if(e.key==='Escape'){e.preventDefault();closeSign();return}if(e.key==='Tab'){trap(sM,e);return}
+  const o=sCur!=null&&sItems[sCur];if(!o||e.target.closest('input,select,textarea'))return;
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('#sgDel').click();return}
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();const k=e.shiftKey?0.05:0.005;o.u=Math.max(0,Math.min(1-o.w,o.u+d[0]*k));o.v=Math.max(0,Math.min(1-o.h,o.v+d[1]*k));sgCss(o,sStage.querySelector(`.sg[data-i="${sCur}"]`))}return}
+ if(eM.classList.contains('show')){if(e.key==='Escape'){e.preventDefault();closeEdit()}else if(e.key==='Tab')trap(eM,e);return}if(cM.classList.contains('show')){if(e.key==='Tab')trap(cM,e);if(e.key==='Escape')closeCrop();if(e.key==='Enter'&&e.target.tagName!=='SELECT'&&e.target.tagName!=='BUTTON')$('#cropOk').click();return}
  if(pM.classList.contains('show')){if(e.key==='Tab')trap(pM,e);if(e.key==='Escape')closePv();if(e.key==='ArrowLeft')openPv(pvI-1);if(e.key==='ArrowRight')openPv(pvI+1);return}
  if(e.target.closest('input,select,textarea'))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}
@@ -1455,7 +1483,7 @@ async function stamp(E,pg,i,n){const b=pg.getCropBox(),{x:bx,y:by,width:W,height
 const pwVal=()=>({open:$('#pwOpen').value,owner:$('#pwOwner').value});
 const wantsProtect=()=>{const p=pwVal();return!!(p.open||p.owner||!S.allowPrint||!S.allowCopy||!S.allowEdit)};
 const protect=d=>{const p=pwVal();return protectPdf(d,{user:p.open,owner:p.owner,print:S.allowPrint,copy:S.allowCopy,edit:S.allowEdit})};
-async function buildDoc(list){await fontsFor(S.header+' '+S.footer+' '+S.wm+' Page 0123456789 of',['r','b']);const out=await PDFDocument.create();const E=FE.forDoc(out);
+async function buildDoc(list,o={}){await fontsFor(S.header+' '+S.footer+' '+S.wm+' Page 0123456789 of '+list.flatMap(p=>(p.sigs||[]).map(s=>s.text||'')).join(' '),['r','b']);const out=await PDFDocument.create();const E=FE.forDoc(out),sigCache=new Map();
  if(S.title)out.setTitle(S.title);if(S.author)out.setAuthor(S.author);if(S.subject)out.setSubject(S.subject);if(S.keywords)out.setKeywords(S.keywords.split(',').map(s=>s.trim()).filter(Boolean));out.setCreator('Pressroom PDF');out.setProducer('Pressroom PDF (pdf-lib)');
  for(const [i,p] of list.entries()){status(`Building page ${i+1} of ${list.length}…`);let pg;
   if(p.kind==='pdf'){if(p.edits&&p.secure!==false){pg=await flattenPdfPage(out,E,p)}else{const s=srcs.get(p.sid);s.lib=s.lib||await PDFDocument.load(s.bytes,{ignoreEncryption:true});const [cp]=await out.copyPages(s.lib,[p.index]);pg=out.addPage(cp);
@@ -1469,7 +1497,8 @@ async function buildDoc(list){await fontsFor(S.header+' '+S.footer+' '+S.wm+' Pa
    for(const r of p.rules||[])pg.drawLine({start:{x:r[0],y:r[1]},end:{x:r[2],y:r[3]},thickness:r[5]||.6,color:r[4]?rgb(...r[4]):rgb(.75,.77,.8)});
    for(const l of p.lines)if(l.t&&l.t.trim())await E.draw(pg,l.t,{x:l.x??p.m,y:l.y,size:l.z,k:fk(l.k),color:l.c||[.08,.09,.11],rtl:l.rtl,kern:l.kern,cs:l.cs});
    if(p.rot)pg.setRotation(degrees(p.rot))}
-  await stamp(E,pg,i,list.length)}
+  if(o.sigs!==false)await drawSigs(out,E,pg,p,sigCache);
+  if(o.stamps!==false)await stamp(E,pg,i,list.length)}
  E.finish();return out}
 async function buildPdf(list,opt={}){const out=await buildDoc(list);const enc2=opt.protect!==false&&wantsProtect();if(enc2){status('Encrypting…');await protect(out)}return out.save({useObjectStreams:!enc2})}
 const scopeList=()=>S.scope==='sel'?pages.filter(p=>sel.has(p.id)):pages;
@@ -1512,6 +1541,8 @@ const TASKS={
  ocr:()=>{const go=()=>openPanel('ocrBox','#ocrRun');real()?go():pick(QS_IMG+','+QS_PDF,go)},
  edit:()=>{const go=list=>{const p=(list||pages).find(q=>q.kind==='pdf'||q.kind==='img');if(p)openEdit(p);else status('Add a PDF or a picture first, then click its pencil button to edit the text.')};
   const pdfs=pages.filter(p=>!p.sample&&p.kind==='pdf');pdfs.length?go(pdfs):pick(QS_PDF,go)},
+ sign:()=>{const go=list=>{const p=(list||pages).find(q=>!q.sample)||(list||pages)[0];if(p)openSign(p);else status('Add a PDF or a picture first, then click its pen button to sign it.')};
+  const real2=pages.filter(p=>!p.sample);real2.length?go(real2):pick(QS_PDF+','+QS_IMG,go)},
  stamp:()=>{const go=()=>openPanel('stampBox','[data-k=num]');real()?go():pick(null,go)},
  lock:()=>{const go=()=>openPanel('pwBox','#pwOpen');real()?go():pick(null,go)},
  split:()=>{const go=()=>{flashEl($('#saveSplit'));status('Click "Split: one PDF per page" to save each page as its own PDF.','ok')};real()?go():pick(QS_PDF,go)}};
@@ -1534,7 +1565,7 @@ $('aside').addEventListener('input',spLater);$('aside').addEventListener('change
 new MutationObserver(spLater).observe(grid,{childList:true,subtree:true});
 
 /* ---------- OCR: searchable text for scans and pictures (Tesseract.js, language data shipped with this page) ---------- */
-const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/',TCORE='https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/';
+const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/',TCORE='https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/';
 const OCRS={worker:null,lang:null,prog:null};
 const NONLATIN=/^(ara|heb|rus|chi_sim|chi_tra|jpn|kor)$/;
 async function ocrWorker(lang){const want=NONLATIN.test(lang)?lang+'+eng':lang;if(OCRS.worker&&OCRS.lang===want)return OCRS.worker;
@@ -1636,6 +1667,80 @@ $('#edDone').onclick=async()=>{const p=eP;if(!p)return;const edits=eItems.filter
  await fontsFor(edits.map(e=>e.text).join(' '),[...new Set(edits.map(edKey))]);
  snap();p.edits=edits.length?edits:null;p.secure=$('#edSecure').checked;p.ev=(p.ev||0)+1;closeEdit();render();
  status(edits.length?`Saved ${edits.length} text change${edits.length>1?'s':''} on ${p.name}.${p.kind==='pdf'&&p.secure?' The old text will be removed completely when you save the PDF.':''}`:'No changes.',edits.length?'ok':'note')};
+
+/* ---------- signing: draw, type or upload a signature, then place it (and a date) on a page ---------- */
+/* Positions are fractions of the page as it is SEEN (after cropping and rotation), like the stamps, so a signature always sits upright where it was placed. */
+const sM=$('#signM'),sStage=$('#sgStage'),sCv=$('#sgCv'),sPad=$('#sgPad'),sPx=sPad.getContext('2d');let sP=null,sItems=[],sCur=null,sMode='draw',sStrokes=[],sUp=null,sVW=612,sVH=792;
+const INK={black:[0.07,0.08,0.1],blue:[0.08,0.2,0.56]},inkCss=()=>css(INK[document.querySelector('input[name=sgInk]:checked')?.value||'black']);
+const SIGKEY='pressroom-sig',savedSig=()=>{try{return localStorage.getItem(SIGKEY)}catch{return null}};
+function sgTrim(c){const x=c.getContext('2d'),{width:W,height:H}=c,d=x.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1;
+ for(let y=0;y<H;y++)for(let i=0;i<W;i++)if(d[(y*W+i)*4+3]>10){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return null;const pd=6,o=mk(x1-x0+1+2*pd,y1-y0+1+2*pd);o.getContext('2d').drawImage(c,x0-pd,y0-pd,o.width,o.height,0,0,o.width,o.height);return o}
+function strokesTo(c){const x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);x.strokeStyle=inkCss();x.lineCap=x.lineJoin='round';x.lineWidth=W*0.007;
+ for(const s of sStrokes){if(!s.length)continue;x.beginPath();x.moveTo(s[0][0]*W,s[0][1]*H);if(s.length===1)x.lineTo(s[0][0]*W+0.1,s[0][1]*H);
+  for(let i=1;i<s.length-1;i++){const mx=(s[i][0]+s[i+1][0])/2,my=(s[i][1]+s[i+1][1])/2;x.quadraticCurveTo(s[i][0]*W,s[i][1]*H,mx*W,my*H)}if(s.length>1){const l=s[s.length-1];x.lineTo(l[0]*W,l[1]*H)}x.stroke()}return c}
+const padDraw=()=>strokesTo(sPad);
+{let on=false;const pt=e=>{const r=sPad.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ sPad.addEventListener('pointerdown',e=>{e.preventDefault();on=true;sPad.setPointerCapture(e.pointerId);sStrokes.push([pt(e)]);padDraw()});
+ sPad.addEventListener('pointermove',e=>{if(!on)return;const s=sStrokes[sStrokes.length-1],p=pt(e),l=s[s.length-1];if(Math.hypot(p[0]-l[0],(p[1]-l[1])/3)>0.002){s.push(p);padDraw()}});
+ for(const ev of['pointerup','pointercancel'])sPad.addEventListener(ev,()=>{on=false})}
+$('#sgClear').onclick=()=>{sStrokes=[];padDraw()};
+for(const r of document.querySelectorAll('input[name=sgInk]'))r.addEventListener('change',padDraw);
+function sgMode(m){sMode=m;for(const b of document.querySelectorAll('[data-sgm]'))b.setAttribute('aria-pressed',b.dataset.sgm===m);$('#sgDraw').hidden=m!=='draw';$('#sgType').hidden=m!=='type';$('#sgUp').hidden=m!=='up';$('#sgInkRow').hidden=m==='up'}
+for(const b of document.querySelectorAll('[data-sgm]'))b.onclick=()=>sgMode(b.dataset.sgm);
+$('#sgPick').onclick=()=>$('#sgFile').click();
+$('#sgFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const bm=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=mk(bm.width*k,bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);sUp=c;$('#sgUpName').textContent=f.name}catch{status('That picture could not be opened. Try a PNG or JPG.','err')}};
+async function makeSig(){
+ if(sMode==='draw'){if(!sStrokes.some(s=>s.length))throw{m:'Draw your signature in the box first.'};return sgTrim(strokesTo(mk(1500,500)))}
+ if(sMode==='type'){const t=$('#sgText').value.trim();if(!t)throw{m:'Type your name first.'};const key=$('#sgStyle').value;await fontsFor(t,[key]);const c=mk(Math.min(8000,t.length*140+200),300),x=c.getContext('2d');x.font=cssFont(key,180);x.fillStyle=inkCss();x.textBaseline='alphabetic';x.fillText(t,60,210);return sgTrim(c)}
+ if(!sUp)throw{m:'Choose a picture of your signature first.'};const c=mk(sUp.width,sUp.height),x=c.getContext('2d');x.drawImage(sUp,0,0);
+ if($('#sgClean').checked){const d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){const l=0.299*a[i]+0.587*a[i+1]+0.114*a[i+2];a[i+3]=Math.round(a[i+3]*Math.max(0,Math.min(1,(215-l)/90)))}x.putImageData(d,0,0)}
+ return sgTrim(c)}
+function sgAdd(o){sItems.push(o);sgBoxes();sgSelect(sItems.length-1);sStage.querySelector(`.sg[data-i="${sItems.length-1}"]`)?.scrollIntoView({block:'nearest',inline:'nearest'})}
+function placeImg(url,w0,h0){const ar=w0/h0;let w=0.3,h=w*sVW/ar/sVH;if(h>0.12){h=0.12;w=h*sVH*ar/sVW}sgAdd({kind:'img',url,ar,u:Math.max(0,0.62-w/2),v:0.78-h/2>0?0.78-h/2:0,w,h,gid:uid()})}
+$('#sgPlace').onclick=async()=>{try{const c=await makeSig();if(!c)throw{m:sMode==='up'?'No signature was found in that picture. Untick "Remove the paper background" and try again.':'Nothing to place yet.'};const url=c.toDataURL('image/png');
+  if($('#sgKeep').checked){try{localStorage.setItem(SIGKEY,url);$('#sgSaved').hidden=false;$('#sgForget').hidden=false}catch{}}placeImg(url,c.width,c.height);status('Signature placed. Drag it where it belongs, and drag its corner dot to resize it.','ok')}
+ catch(e){status(e&&e.m?e.m:'The signature could not be made.','err')}};
+$('#sgSaved').onclick=()=>{const u=savedSig();if(!u)return;const im=new Image();im.onload=()=>placeImg(u,im.naturalWidth,im.naturalHeight);im.src=u};
+$('#sgForget').onclick=()=>{try{localStorage.removeItem(SIGKEY)}catch{}$('#sgSaved').hidden=true;$('#sgForget').hidden=true;$('#sgKeep').checked=false;status('Your saved signature was deleted from this device.','ok')};
+const sgMeasure=o=>{const x=sPx;x.save();x.font=cssFont('sans-r',100);const w=x.measureText(o.text||' ').width/100;x.restore();o.w=Math.max(0.02,w*o.size*sVH/sVW);o.h=o.size*1.2};
+$('#sgDate').onclick=async()=>{const t=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});await fontsFor(t+' 0123456789',['r']);const o={kind:'text',text:t,size:11/sVH,c:INK[document.querySelector('input[name=sgInk]:checked')?.value||'black'],u:0.62,v:0.84,gid:uid()};sgMeasure(o);o.u=Math.min(o.u,1-o.w);sgAdd(o)};
+function sgCss(o,el){const H=parseFloat(sCv.style.height)||1;Object.assign(el.style,{left:o.u*100+'%',top:o.v*100+'%',width:o.w*100+'%',height:o.h*100+'%'});
+ if(o.kind==='text'){const s=el.querySelector('span');s.textContent=o.text;s.style.fontSize=o.size*H+'px';s.style.lineHeight=o.size*1.2*H+'px';s.style.fontFamily=cssFont('sans-r',10).replace(/^[\d.]+px /,'');s.style.color=css(o.c||[0,0,0])}}
+function sgBoxes(){sStage.querySelectorAll('.sg').forEach(e=>e.remove());sItems.forEach((o,i)=>{const el=document.createElement('div');el.className='sg';el.dataset.i=i;el.tabIndex=0;el.setAttribute('role','button');
+  el.setAttribute('aria-label',(o.kind==='img'?'Signature':'Date '+o.text)+'. Use the arrow keys to move it, or Delete to remove it.');
+  el.innerHTML=o.kind==='img'?`<img alt="" src="${o.url}">`:'<span></span>';const h=document.createElement('i');h.className='sgh';h.title='Drag to resize';el.append(h);sgCss(o,el);
+  el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();sgSelect(i);el.focus({preventScroll:true});const r=sStage.getBoundingClientRect(),st0={x:e.clientX,y:e.clientY,u:o.u,v:o.v,w:o.w,h:o.h,size:o.size},rs=e.target===h;el.setPointerCapture(e.pointerId);
+   const mv=ev=>{const dx=(ev.clientX-st0.x)/r.width,dy=(ev.clientY-st0.y)/r.height;
+    if(rs){const k=Math.max(0.15,(st0.w+dx)/st0.w);let w=Math.min(st0.w*k,1-o.u),kk=w/st0.w;if(st0.h*kk>1-o.v)kk=(1-o.v)/st0.h;o.w=st0.w*kk;o.h=st0.h*kk;if(o.kind==='text')o.size=st0.size*kk}
+    else{o.u=Math.max(0,Math.min(1-o.w,st0.u+dx));o.v=Math.max(0,Math.min(1-o.h,st0.v+dy))}sgCss(o,el)};
+   const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)};
+   el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+  sStage.append(el)})}
+function sgSelect(i){sCur=i;sStage.querySelectorAll('.sg').forEach(e=>e.classList.toggle('sel',+e.dataset.i===i));const o=i==null?null:sItems[i];$('#sgBar').hidden=!o;$('#sgAll').hidden=pages.length<2;
+ if(o){$('#sgDateRow').hidden=o.kind!=='text';if(o.kind==='text')$('#sgDateText').value=o.text;$('#sgAll').setAttribute('aria-pressed',!!o.all)}}
+$('#sgDateText').oninput=e=>{const o=sItems[sCur];if(!o||o.kind!=='text')return;o.text=e.target.value;fontsFor(o.text,['r']).then(()=>{sgMeasure(o);o.u=Math.max(0,Math.min(o.u,1-o.w));sgCss(o,sStage.querySelector(`.sg[data-i="${sCur}"]`))})};
+$('#sgDel').onclick=()=>{if(sCur==null)return;sItems.splice(sCur,1);sgBoxes();sgSelect(null)};
+$('#sgAll').onclick=()=>{const o=sItems[sCur];if(!o)return;o.all=!o.all;$('#sgAll').setAttribute('aria-pressed',o.all);status(o.all?`This will also go on the other ${pages.length-1} page${pages.length===2?'':'s'}, in the same spot, when you click Apply.`:'It will only go on this page.','note')};
+sStage.addEventListener('pointerdown',e=>{if(e.target===sStage||e.target===sCv)sgSelect(null)});
+async function openSign(p){if(busy)return status('Please wait for the current task to finish.','err');busy=true;sP=p;lastFocus=document.activeElement;status('Opening the signing tool…');sItems=[];sgBoxes();sgSelect(null);sCv.width=1;sCv.height=1;$('#sgH').textContent=`Sign page ${idx(p.id)+1}`;sM.classList.add('show');
+ try{const d=await buildDoc([p],{sigs:false,stamps:false}),js=await pdfjs.getDocument({isEvalSupported:false,data:await d.save()}).promise,pg=await js.getPage(1),v1=pg.getViewport({scale:1});sVW=v1.width;sVH=v1.height;
+  const sc0=$('#sgScroll'),mw=Math.max(200,sc0.clientWidth-4),mh=Math.max(260,(parseFloat(getComputedStyle(sc0).maxHeight)||innerHeight*0.6)-4),k=Math.min(mw/sVW,mh/sVH),dpr=Math.min(2,devicePixelRatio||1),v=pg.getViewport({scale:k*dpr*1.5});
+  sCv.width=v.width;sCv.height=v.height;const x=sCv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,v.width,v.height);await pg.render({canvasContext:x,viewport:v}).promise;js.destroy();
+  sCv.style.width=sVW*k+'px';sCv.style.height=sVH*k+'px';sStage.style.width=sCv.style.width;sStage.style.height=sCv.style.height}
+ catch(e){console.error(e);busy=false;sM.classList.remove('show');return status('This page could not be opened for signing.','err')}
+ busy=false;sItems=(p.sigs||[]).map(o=>({...o}));sgBoxes();sgSelect(null);const sv=!!savedSig();$('#sgSaved').hidden=!sv;$('#sgForget').hidden=!sv;
+ st.className='';padDraw();(sv?$('#sgSaved'):$('#sgPad')).focus()}
+const closeSign=()=>{sM.classList.remove('show');sP=null;sgSelect(null);lastFocus&&lastFocus.focus()};
+$('#sgCancel').onclick=closeSign;
+$('#sgDone').onclick=()=>{const p=sP;if(!p)return;snap();const clean=o=>{const{all,...r}=o;return r};p.sigs=sItems.length?sItems.map(clean):null;
+ const shared=sItems.filter(o=>o.all);let n=0;if(shared.length)for(const q of pages){if(q===p)continue;const ids=new Set(shared.map(o=>o.gid));const keep2=(q.sigs||[]).filter(o=>!ids.has(o.gid));q.sigs=[...keep2,...shared.map(o=>clean({...o}))];n++}
+ closeSign();render();status(p.sigs?`Signed page ${idx(p.id)+1}${n?` and ${n} other page${n>1?'s':''}`:''}. The signature is added when you save the PDF.`:'Signatures removed from this page.',p.sigs?'ok':'note')};
+async function drawSigs(out,E,pg,p,cache){if(!p.sigs||!p.sigs.length)return;const b=pg.getCropBox(),{x:bx,y:by,width:W,height:H}=b,r=norm(pg.getRotation().angle),sw=r%180!==0,VW=sw?H:W,VH=sw?W:H;
+ const at=(u,v)=>r===90?[bx+W-v,by+u]:r===180?[bx+W-u,by+H-v]:r===270?[bx+v,by+H-u]:[bx+u,by+v];
+ for(const s of p.sigs){if(s.kind==='img'){let im=cache.get(s.url);if(!im){const bin=atob(s.url.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);im=await out.embedPng(u8);cache.set(s.url,im)}
+   const [x,y]=at(s.u*VW,VH-(s.v+s.h)*VH);pg.drawImage(im,{x,y,width:s.w*VW,height:s.h*VH,rotate:degrees(r)})}
+  else if(s.text&&s.text.trim()){const z=s.size*VH,[x,y]=at(s.u*VW,VH-s.v*VH-z*0.95);await E.draw(pg,s.text,{x,y,size:z,k:'sans-r',color:s.c||[0,0,0],rotate:r,rtl:isRtlText(s.text)})}}}
 
 /* ---------- applying edits and text layers when the PDF is built ---------- */
 async function drawEditTexts(E,pg,edits,R){for(const e of edits||[])if(e.text&&e.text.trim())await E.draw(pg,e.text,{x:R.x+e.x*R.w,y:R.y+R.h-e.base*R.h,size:e.fz*R.h,k:edKey(e),color:e.c||[0,0,0],rtl:isRtlText(e.text)})}

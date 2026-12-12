@@ -68,7 +68,7 @@ The converter has no build step, no framework and nothing to install. The whole 
 | `ocr/` | Text-recognition language packs, loaded only when someone runs OCR |
 | `vendor/` | Libraries served from the site instead of a CDN (currently SheetJS, for Excel files) |
 
-The other libraries (pdf-lib, PDF.js, Tesseract.js, JSZip, CFB and fzstd) are loaded from cdnjs or jsDelivr at pinned versions. Their addresses are in the `LIB` list near the top of the main script in `index.html`, and in its `<script>` tags. Dependabot can't update these addresses, so check for new versions by hand.
+The other libraries (pdf-lib, PDF.js, Tesseract.js, JSZip, CFB and fzstd) are loaded from cdnjs or jsDelivr at pinned versions. Their addresses are in the `LIB` list near the top of the main script in `index.html`, in its `<script>` tags, and (for Tesseract.js) in the `TESS` and `TCORE` addresses in the text-recognition section. Dependabot can't update these addresses, so check for new versions by hand.
 
 ### Running the converter on your computer
 

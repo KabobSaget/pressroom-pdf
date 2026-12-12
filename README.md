@@ -50,9 +50,10 @@ Most everyday PDF jobs, like combining a few scans, turning a Word file into a P
 | **Any language** | Chinese, Japanese, Korean, Arabic, Hebrew, Cyrillic, Greek and emoji all display correctly |
 | **Stamps** | Page numbers, header and footer text, and a watermark, which stay upright on rotated pages |
 | **Searchable scans (OCR)** | Recognizes text in scans and photos in 18 languages, so you can search, select and copy it |
+| **Sign** | Draw, type or upload your signature, place it anywhere on a page, add today's date, and put it on every page in one step. A photo of a signature on paper keeps only the ink |
 | **Edit existing text** | Click text on a PDF page or a scan to change its wording, font, size, color or style, or to delete it |
 | **Password protection** | AES-256 encryption with an open password, plus optional limits on printing, copying and editing |
-| **Quick start** | One click on a common job (combine files, photos to PDF, make a scan searchable, edit text, password-protect, split) opens the right file picker and sets up the tool for you |
+| **Quick start** | One click on a common job (combine files, photos to PDF, make a scan searchable, edit text, sign, add numbers and a watermark, password-protect, split) opens the right file picker and sets up the tool for you |
 | **Live preview** | Page numbers, headers, footers and watermarks appear on the page thumbnails as you type |
 | **Save your way** | One combined PDF, one PDF per page in a .zip, or each page as a PNG or JPG image |
 
@@ -93,7 +94,7 @@ Once installed, it opens in its own window with its own icon. On desktop, PDFs, 
 ## How to use it
 
 1. **Add files.** Click **Add files**, drag files onto the page, or paste a screenshot with Ctrl+V. Or pick a job under **Quick start** and the app sets itself up.
-2. **Arrange the pages.** Drag to reorder, and use the buttons on each page to rotate, crop, edit text or delete it.
+2. **Arrange the pages.** Drag to reorder, and use the buttons on each page to rotate, crop, edit text, sign or delete it.
 3. **Pick your settings.** In the side panel, set the page size, margins, stamps, OCR and an optional password.
 4. **Save.** Click **Save as PDF**, or save one PDF per page or page images.
 
@@ -107,6 +108,7 @@ Use the [contact page](https://pressroom.pixelpeaktools.com/contact.html) to sen
 - Old PowerPoint (.ppt) files, SmartArt, EMF/WMF pictures, multi-column Word layouts, Thai and Hindi text, and handwriting recognition aren't supported yet.
 - Edited text doesn't reflow the rest of the paragraph.
 - FigJam boards are converted as high-resolution pictures with a searchable text layer. Figma design (.fig) and Slides (.deck) files aren't supported yet. To get a .jam file, open the board in FigJam and choose Main menu → File → Save local copy.
+- Signatures are pictures placed on the page, like a signed and scanned paper. They are not certificate-based digital signatures, so they don't prove who signed or show later changes. If you tick **Remember my signature on this device**, it's kept only in this browser's storage, never uploaded, and **Delete saved signature** removes it.
 - The first time you run OCR in a language, the recognition engine and that language pack download once and are then kept on your device.
 
 ## Repository layout
@@ -136,7 +138,7 @@ The website is built and published by a GitHub workflow (`.github/workflows/page
 |---|---|---|---|
 | [pdf-lib](https://pdf-lib.js.org/) | 1.17.1 | Writing PDFs, password protection | MIT |
 | [PDF.js](https://mozilla.github.io/pdf.js/) | 3.11.174 | Reading PDFs and drawing page previews | Apache 2.0 |
-| [Tesseract.js](https://tesseract.projectnaptha.com/) | 5.1.1 | Text recognition (OCR) | Apache 2.0 |
+| [Tesseract.js](https://tesseract.projectnaptha.com/) | 7.0.0 | Text recognition (OCR) | Apache 2.0 |
 | [JSZip](https://stuk.github.io/jszip/) | 3.10.2 | Reading Word, PowerPoint and FigJam files; saving .zip files | MIT |
 | [SheetJS](https://sheetjs.com/) Community Edition | 0.20.3 | Reading Excel and other spreadsheet files | Apache 2.0 |
 | [CFB](https://github.com/SheetJS/js-cfb) | 1.2.2 | Reading old Word (.doc) files | Apache 2.0 |

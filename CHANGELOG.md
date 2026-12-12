@@ -2,6 +2,21 @@
 
 Changes to Pressroom PDF (the converter) and Pressroom PDF Viewer (the browser extension). Newest first.
 
+## December 12, 2026: Sign PDF and faster text recognition (converter)
+
+### Pressroom PDF (converter)
+- **New: Sign a PDF.** Use the new pen button on any page, or the **Sign a PDF** tile under Quick start:
+  - Make your signature by drawing it with a mouse, finger or pen, by typing your name (Classic, Formal or Modern style), or by uploading a photo or scan of it. For photos, Pressroom removes the paper background and keeps only the ink.
+  - Choose black or blue ink.
+  - Drag the signature anywhere on the page and resize it from its corner handle. You can also move it with the arrow keys.
+  - Add today's date, and change its wording if you like.
+  - **Also put on every page** adds the same signature or date to every page in one step, for initials, for example.
+  - Signatures stay upright and in place on rotated and cropped pages. Pages show a **Signed** label, and Ctrl+Z undoes signing.
+  - **Remember my signature on this device** is optional and off by default. A remembered signature stays in your browser only and is never uploaded, and **Delete saved signature** removes it.
+  - These are pictures of a signature, like a signed paper that was scanned. They are not certificate-based digital signatures.
+- **Updated: text recognition (OCR).** Tesseract.js 5.1.1 → 7.0.0. On browsers that support it, the new engine runs about 15–35% faster (the project's estimate), and versions 6.0 and 7.0 also fixed memory leaks that could crash long OCR jobs. Tested with English and Russian scans, which were recognized word for word.
+- The offline cache was renewed (version 5), so installed copies pick up these changes.
+
 ## December 12, 2026: link to the Pixel Peak Tools home page
 
 ### Both apps

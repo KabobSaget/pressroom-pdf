@@ -49,7 +49,7 @@ own servers, each under its own terms:
 
 - pdf-lib 1.17.1 (MIT License)
 - PDF.js 3.11.174 by Mozilla (Apache License 2.0)
-- Tesseract.js and tesseract.js-core 5.1.1 (Apache License 2.0)
+- Tesseract.js and tesseract.js-core 7.0.0 (Apache License 2.0)
 - JSZip 3.10.2 (MIT License, or GPL-3.0 at your choice)
 - CFB 1.2.2 by SheetJS (Apache License 2.0)
 - fzstd 0.1.1 (MIT License)
