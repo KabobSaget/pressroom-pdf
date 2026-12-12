@@ -11,7 +11,7 @@ Changes to Pressroom PDF (the converter) and Pressroom PDF Viewer (the browser e
 - **Automatic updates and checks for both.** Dependabot now watches the converter's workflows and the viewer's libraries (PDF.js and the test tools) in one file. Each app has its own checks, and every pull request runs them.
 
 ### Pressroom PDF (converter)
-- **Brighter design.** In light mode the page area is now a bright light table with white page cards instead of dark graphite. Dark mode is softer too, and the header is brighter in both.
+- **Refined design.** The page area keeps its classic charcoal (light mode) and near-black (dark mode) shades, now with a faint dot grid and a warm glow. A brighter, light-table version was tried first and set aside because it made the page look faded.
 - **Safe by design, at a glance.** Three short cards under the header explain what makes Pressroom safe to use: **No sign-up**, **Secure** and **Privacy first**.
 - **New links.** The header and footer link to the PDF Viewer extension, and the footer links to these update notes.
 - **Fixed:** on phones, the footer was slightly wider than the screen, so the page could scroll sideways.

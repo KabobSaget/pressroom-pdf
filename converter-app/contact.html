@@ -92,10 +92,7 @@ h2{margin:0;font-size:20px;line-height:1.25}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.cform{grid-template-columns:minmax(0,1fr)}}
 
-/* Dec 12, 2026: brighter header, matching the app page */
-:root{--hb1:#ffffff;--hb2:#f5f5f1;--hglow:#d93a1726}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb1:#242832;--hb2:#181a20;--hglow:#d93a1738}}
-:root[data-theme=dark]{--hb1:#242832;--hb2:#181a20;--hglow:#d93a1738}
+/* Header drawing sits left of the action buttons */
 header.band:has(.hacts>:not([hidden]))::after{right:calc(max(4vw,16px) + 260px)}
 </style>
 </head>

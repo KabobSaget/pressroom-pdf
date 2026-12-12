@@ -162,26 +162,26 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
 @media(max-width:600px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.task{flex-direction:column;gap:6px;padding:10px 12px}.task small{font-size:12.5px}.hnav a{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* Dec 12, 2026: a brighter desk. Light mode is a bright light table with white
-   cards; dark mode is lifted from near-black to a softer graphite. */
-:root{--hb1:#ffffff;--hb2:#f5f5f1;--hglow:#d93a1726;
- --desk-bg:radial-gradient(ellipse 60% 70% at 92% -20%,#d93a1714,transparent 65%),radial-gradient(circle,#15171c14 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,#f4f6f9,#e8ecf2);
- --d-ink:#15171c;--d-mute:#525866;--d-soft:#3b404b;--d-line:#15171c1c;--d-line2:#15171c33;--d-card:#ffffff;--d-card-b:#15171c17;--d-card-sh:0 1px 2px #15171c12;--d-card-hsh:0 12px 26px #15171c24;
- --d-btn:#ffffffe6;--d-btn-b:#15171c24;--d-hover:#15171c0f;--d-dash:#15171c40;--d-ph:#15171c12;--d-tick:#ffffffcc;--d-tick-b:#15171c59;
- --d-sheet:0 1px 0 #ffffff inset,0 10px 22px #15171c33,0 2px 4px #15171c1f;--d-task:#ffffffd9;--d-task-h:#ffffff;--d-icon:#d93a17;--d-icon-b:#d93a1759;--d-head:#15171c;--d-act:#3b404b;
- --trust-bg:#ffffffc2;--trust-ic:#d93a1714}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb1:#242832;--hb2:#181a20;--hglow:#d93a1738;
- --desk-bg:radial-gradient(ellipse 60% 70% at 92% -20%,#d93a171f,transparent 65%),radial-gradient(circle,#ffffff0d 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,#252a34,#1c2028);
+/* Desk colors. Light mode keeps the classic charcoal desk; dark mode keeps the
+   near-black desk. A faint dot grid and warm glow add depth without glare. */
+:root{--hb1:#fdfdfb;--hb2:#f0f0ec;--hglow:#d93a171f;
+ --desk-bg:radial-gradient(ellipse 60% 70% at 92% -20%,#d93a171a,transparent 65%),radial-gradient(circle,#ffffff0a 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,#2a2e37,#22252d);
  --d-ink:#eceef3;--d-mute:#b9bdc8;--d-soft:#c9cdd6;--d-line:#ffffff1a;--d-line2:#ffffff38;--d-card:#ffffff12;--d-card-b:#ffffff21;--d-card-sh:none;--d-card-hsh:0 10px 24px #0006;
  --d-btn:#ffffff17;--d-btn-b:#ffffff2b;--d-hover:#ffffff1c;--d-dash:#ffffff47;--d-ph:#ffffff1c;--d-tick:#0006;--d-tick-b:#fff9;
  --d-sheet:0 1px 0 #ffffff40 inset,0 12px 24px #0008,0 2px 4px #0006;--d-task:#ffffff0f;--d-task-h:#ffffff1a;--d-icon:#ff8a6b;--d-icon-b:#ff8a6b66;--d-head:#f2f3f6;--d-act:#dfe2e8;
- --trust-bg:#ffffff0d;--trust-ic:#ff8a6b1f}}
-:root[data-theme=dark]{--hb1:#242832;--hb2:#181a20;--hglow:#d93a1738;
- --desk-bg:radial-gradient(ellipse 60% 70% at 92% -20%,#d93a171f,transparent 65%),radial-gradient(circle,#ffffff0d 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,#252a34,#1c2028);
+ --trust-bg:#ffffffb3;--trust-ic:#d93a1714}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb1:#1c1f26;--hb2:#121317;--hglow:#d93a1730;
+ --desk-bg:radial-gradient(ellipse 60% 70% at 92% -20%,#d93a1714,transparent 65%),radial-gradient(circle,#ffffff08 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,#121419,#0b0c10);
  --d-ink:#eceef3;--d-mute:#b9bdc8;--d-soft:#c9cdd6;--d-line:#ffffff1a;--d-line2:#ffffff38;--d-card:#ffffff12;--d-card-b:#ffffff21;--d-card-sh:none;--d-card-hsh:0 10px 24px #0006;
  --d-btn:#ffffff17;--d-btn-b:#ffffff2b;--d-hover:#ffffff1c;--d-dash:#ffffff47;--d-ph:#ffffff1c;--d-tick:#0006;--d-tick-b:#fff9;
  --d-sheet:0 1px 0 #ffffff40 inset,0 12px 24px #0008,0 2px 4px #0006;--d-task:#ffffff0f;--d-task-h:#ffffff1a;--d-icon:#ff8a6b;--d-icon-b:#ff8a6b66;--d-head:#f2f3f6;--d-act:#dfe2e8;
- --trust-bg:#ffffff0d;--trust-ic:#ff8a6b1f}
+ --trust-bg:#ffffff0a;--trust-ic:#ff8a6b1f}}
+:root[data-theme=dark]{--hb1:#1c1f26;--hb2:#121317;--hglow:#d93a1730;
+ --desk-bg:radial-gradient(ellipse 60% 70% at 92% -20%,#d93a1714,transparent 65%),radial-gradient(circle,#ffffff08 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,#121419,#0b0c10);
+ --d-ink:#eceef3;--d-mute:#b9bdc8;--d-soft:#c9cdd6;--d-line:#ffffff1a;--d-line2:#ffffff38;--d-card:#ffffff12;--d-card-b:#ffffff21;--d-card-sh:none;--d-card-hsh:0 10px 24px #0006;
+ --d-btn:#ffffff17;--d-btn-b:#ffffff2b;--d-hover:#ffffff1c;--d-dash:#ffffff47;--d-ph:#ffffff1c;--d-tick:#0006;--d-tick-b:#fff9;
+ --d-sheet:0 1px 0 #ffffff40 inset,0 12px 24px #0008,0 2px 4px #0006;--d-task:#ffffff0f;--d-task-h:#ffffff1a;--d-icon:#ff8a6b;--d-icon-b:#ff8a6b66;--d-head:#f2f3f6;--d-act:#dfe2e8;
+ --trust-bg:#ffffff0a;--trust-ic:#ff8a6b1f}
 .desk{background:var(--desk-bg);color:var(--d-ink)}
 .tools .btn{background:var(--d-btn);border-color:var(--d-btn-b);color:var(--d-ink)}
 .tools .btn:hover{border-color:var(--d-line2)}
