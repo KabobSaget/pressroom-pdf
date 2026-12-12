@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<title>Pressroom PDF Viewer</title>
+<link rel="stylesheet" href="popup.css">
+<script type="module" src="popup.js"></script>
+</head>
+<body>
+<header>
+  <img src="../icons/icon-48.png" alt="" width="32" height="32">
+  <div>
+    <h1>Pressroom PDF Viewer</h1>
+    <p class="muted">Version <span id="version"></span></p>
+  </div>
+</header>
+
+<button id="open" class="primary">Open a PDF from this device</button>
+
+<label class="switch">
+  <input id="autoOpen" type="checkbox" role="switch">
+  <span>Open PDFs from websites in Pressroom</span>
+</label>
+
+<section id="fileAccess" class="note" hidden>
+  <p><strong>PDFs saved on this computer</strong> open in Pressroom only after you turn on “Allow access to file URLs” for this extension.</p>
+  <button id="openDetails" class="link">Open the extension's settings</button>
+</section>
+
+<nav>
+  <a href="https://kabobsaget.github.io/pressroom-pdf-viewer/" target="_blank" rel="noopener">Help</a>
+  <a href="https://github.com/KabobSaget/pressroom-pdf-viewer/issues/new/choose" target="_blank" rel="noopener">Report a problem</a>
+  <a href="https://kabobsaget.github.io/pressroom-pdf-viewer/privacy.html" target="_blank" rel="noopener">Privacy</a>
+</nav>
+</body>
+</html>

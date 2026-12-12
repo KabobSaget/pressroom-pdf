@@ -1,0 +1,32 @@
+# Dependabot opens pull requests when a dependency has a new version. Each pull
+# request runs the full test suite (.github/workflows/ci.yml) before it's merged.
+#
+# Security alerts and security updates are switched on separately, under
+# Settings → Advanced Security → Dependabot.
+version: 2
+updates:
+  # PDF.js (the viewer engine) and Playwright (used only for tests).
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    # Keep exact versions in package.json; just raise them.
+    versioning-strategy: increase
+    commit-message:
+      prefix: "deps"
+    groups:
+      test-tools:
+        dependency-type: "development"
+
+  # The actions used by the workflows in .github/workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns: ["*"]
