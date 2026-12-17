@@ -44,6 +44,14 @@ Libraries (converter-app/vendor/)
   (C) 2013-present SheetJS. Apache License 2.0.
   https://sheetjs.com
 
+Brand artwork and photos
+- The Pressroom PDF logo, document mark and app icons (converter-app/icons/,
+  docs/brand/) and the photos in converter-app/images/ (hero, background
+  and feature pictures) were supplied by the project owner for use in
+  Pressroom PDF.
+- The text on the sharing picture (converter-app/icons/social-card.jpg) is set
+  in DejaVu Sans Bold; see converter-app/licenses/ for its license.
+
 While it runs, the app also loads these libraries and services from their
 own servers, each under its own terms:
 

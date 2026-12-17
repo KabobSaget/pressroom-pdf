@@ -19,8 +19,8 @@
     {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ],
   "screenshots": [
-    {"src": "docs/screenshots/01-desktop-pages.png", "sizes": "1440x900", "type": "image/png", "form_factor": "wide", "label": "Pages laid out with page setup"},
-    {"src": "docs/screenshots/05-phone.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Pressroom PDF on a phone"}
+    {"src": "images/screenshot-desktop.webp", "sizes": "1440x900", "type": "image/webp", "form_factor": "wide", "label": "Pages laid out with page setup"},
+    {"src": "images/screenshot-phone.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Pressroom PDF on a phone"}
   ],
   "file_handlers": [
     {"action": "./", "accept": {"application/pdf": [".pdf"], "image/*": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".svg", ".avif"], "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"]}}

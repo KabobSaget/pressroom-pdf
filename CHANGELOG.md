@@ -2,6 +2,24 @@
 
 Changes to Pressroom PDF (the converter) and Pressroom PDF Viewer (the browser extension). Newest first.
 
+## December 17, 2026: new logo, icons and photos (converter)
+
+### Pressroom PDF (converter)
+- **New logo.** The blue document mark now sits next to the name at the top of the app and the contact page. The name is now a single color, as in the new logo.
+- **New app icons.** The browser tab icon, the home-screen and install icons (including the "maskable" ones Android crops into shapes) and the Apple touch icon all use the new mark. The smallest tab icons use a slightly bolder version so they stay sharp.
+- **Photos.** The app header shows a desk photo that fades into the background, with a square crop on phones and a lighter treatment on tablets so the text stays easy to read. The contact page has its own desk photo.
+- **New section: "Everyday paperwork, done on your own device."** It sits below Quick start, with a photo and a link to Pressroom PDF Viewer.
+- **Matching icons.** Quick start, the page buttons and the Secure card use the new icon set in the brand blue. **Edit text** now shows a "T" so it no longer looks like **Sign**, which uses the pen. Main buttons such as **Save as PDF** keep their orange color.
+- **New sharing picture.** Links to Pressroom shared on social media and in chat apps now show a desk photo with the logo and the tagline. It's a JPG (82 KB, down from 136 KB). A thin white strip along the left edge of the original photo was trimmed off.
+- **Fixed:** the two screenshots listed in the app's install information pointed to files that aren't on the website, so they never loaded. They now point to new, smaller copies in `images/`.
+- **Screenshots** in the README were retaken for the new look (desktop, tablet and phone).
+- The offline cache was renewed (version 6), so installed copies pick up the new pictures.
+
+### Repository
+- `docs/brand/` holds the logo for light and dark backgrounds and the document mark, as SVG and PNG. The README now opens with the logo, which switches to match GitHub's light or dark theme.
+- The site check now also looks for missing files in `images/`, pictures used from CSS, and the install screenshots, which would have caught the problem above.
+- README, CONTRIBUTING and NOTICE updated for the new folders and artwork.
+
 ## December 12, 2026: Sign PDF and faster text recognition (converter)
 
 ### Pressroom PDF (converter)

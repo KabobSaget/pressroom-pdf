@@ -1,8 +1,9 @@
-<p align="center">
-  <img src="converter-app/icons/icon-192.png" width="96" height="96" alt="Pressroom PDF app icon">
-</p>
-
-<h1 align="center">Pressroom PDF</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-on-dark.png">
+    <img src="docs/brand/logo-on-light.png" width="380" alt="Pressroom PDF">
+  </picture>
+</h1>
 
 <p align="center">
   <strong>A free PDF converter and editor that runs entirely in your browser.</strong><br>
@@ -17,7 +18,7 @@
   <a href="CHANGELOG.md">What's new</a>
 </p>
 
-![Pressroom PDF on a desktop computer, with Word, PowerPoint and PDF pages laid out and the Page setup panel open](docs/screenshots/converter/01-desktop-pages.png)
+![Pressroom PDF on a desktop computer, with a four-page PDF report, a signed receipt photo and a scan laid out, and the Page setup panel open](docs/screenshots/converter/01-desktop-pages.png)
 
 ## Two apps, one repository
 
@@ -72,7 +73,7 @@ Click any line to retype it or change its font, size, style or color. By default
 ### Tablet and phone
 
 <p>
-  <img src="docs/screenshots/converter/04-tablet.png" width="58%" alt="Pressroom PDF on a tablet in portrait, showing eight pages from four files">
+  <img src="docs/screenshots/converter/04-tablet.png" width="58%" alt="Pressroom PDF on a tablet in portrait, showing six pages from three files">
   &nbsp;
   <img src="docs/screenshots/converter/05-phone.png" width="30%" alt="Pressroom PDF on a phone in dark mode, with large touch-friendly buttons">
 </p>
@@ -122,10 +123,12 @@ The two apps live in clearly separate folders, so it's always obvious which one 
 | `converter-app/contact.html` | Contact page: private message form and public comments |
 | `converter-app/fonts/`, `converter-app/ocr/` | Fonts for PDFs with real, selectable text, and language packs for text recognition |
 | `converter-app/icons/`, `favicon.ico`, `manifest.webmanifest`, `sw.js` | App icons, and what makes the converter installable and work offline |
+| `converter-app/images/` | Header and page photos, and the app screenshots shown when installing |
 | `converter-app/vendor/` | Libraries served from the site rather than a CDN (SheetJS, for Excel files) |
 | `converter-app/licenses/` | License texts for the bundled fonts |
 | `viewer-extension/` | **Pressroom PDF Viewer, the browser extension**, with its own build, tests and website (published at `/viewer/`). See [its README](viewer-extension/README.md). |
 | `docs/screenshots/converter/` | The pictures in this README |
+| `docs/brand/` | The Pressroom PDF logo (for light and dark backgrounds) and the document mark, as SVG and PNG |
 | `.github/` | Issue forms, pull request template, Dependabot settings, and the workflows that check, test and publish both apps |
 | `CHANGELOG.md` | Update notes for both apps |
 | `LICENSE`, `NOTICE` | The Apache 2.0 license, and credits for everything bundled in either app |

@@ -29,6 +29,7 @@ Please search the [existing issues](https://github.com/KabobSaget/pressroom-pdf/
 | `converter-app/` | The converter. Everything here is published as the main website. |
 | `viewer-extension/` | The extension, with its own build, tests and website (published at `/viewer/`) |
 | `docs/screenshots/converter/` | Pictures used in the main README |
+| `docs/brand/` | The logo and document mark, as SVG and PNG |
 | `.github/ISSUE_TEMPLATE/`, `pull_request_template.md` | Issue forms and the pull request checklist, shared by both apps |
 | `.github/workflows/converter-check.yml` | Quick checks on the converter (`.github/scripts/check_converter.py`) |
 | `.github/workflows/viewer-test.yml` | Builds and tests the extension in Chromium |
@@ -64,6 +65,7 @@ The converter has no build step, no framework and nothing to install. The whole 
 | `contact.html` | The contact page: message form and comments |
 | `sw.js` | Service worker that makes the app installable and lets it work offline |
 | `manifest.webmanifest`, `icons/`, `favicon.ico` | App name, colors and icons for installing on phones and computers |
+| `images/` | Header and page photos, and the screenshots the install prompt shows |
 | `fonts/` | Fonts embedded in PDFs so that text stays real and selectable (licenses in `licenses/`) |
 | `ocr/` | Text-recognition language packs, loaded only when someone runs OCR |
 | `vendor/` | Libraries served from the site instead of a CDN (currently SheetJS, for Excel files) |
@@ -89,7 +91,7 @@ To run the converter's automatic checks: `python3 .github/scripts/check_converte
 ### Things to keep in mind
 
 - **Fonts and data need licenses too.** If you add a font or data file, add its license text to `converter-app/licenses/` and its copyright to NOTICE.
-- **Update the offline cache.** If you change `index.html`, `contact.html`, the manifest, icons or anything in `vendor/`, increase the version in `const CACHE = 'pressroom-v…'` in `sw.js`, so installed apps pick up the change.
+- **Update the offline cache.** If you change `index.html`, `contact.html`, the manifest, icons, images or anything in `vendor/`, increase the version in `const CACHE = 'pressroom-v…'` in `sw.js`, so installed apps pick up the change.
 - **Leave `/viewer/` alone in `sw.js`.** The viewer's website shares the domain, and the converter's service worker must not cache it.
 
 ### Converter testing checklist
@@ -100,7 +102,7 @@ To run the converter's automatic checks: `python3 .github/scripts/check_converte
 - [ ] The saved PDF opens in another viewer, and its text can be selected and searched.
 - [ ] If you changed a converter, you tried at least one real file of that type, such as `.docx`, `.xlsx`, `.pptx` or `.jam`.
 - [ ] If you changed OCR, text editing, stamps or password protection, you tried that feature from start to finish, including opening a protected PDF with its password.
-- [ ] If you changed a page, the manifest, icons or `vendor/`, you increased `CACHE` in `sw.js`.
+- [ ] If you changed a page, the manifest, icons, images or `vendor/`, you increased `CACHE` in `sw.js`.
 
 ---
 

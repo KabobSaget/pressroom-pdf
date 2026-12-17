@@ -73,7 +73,10 @@ for page in PAGES:
     for ref in re.findall(r"""(?:src|href)=["']([^"'#?]+)["']""", text):
         if not re.match(r"^(https?:|mailto:|data:|blob:|javascript:|/)", ref) and "${" not in ref:
             local_refs.add(ref)
-    for ref in re.findall(r"""['"]((?:fonts|ocr|vendor|icons)/[A-Za-z0-9_./-]+\.[a-z0-9]+)['"]""", text):
+    for ref in re.findall(r"""['"]((?:fonts|ocr|vendor|icons|images)/[A-Za-z0-9_./-]+\.[a-z0-9]+)['"]""", text):
+        local_refs.add(ref)
+    # pictures used from CSS, such as url(images/hero.webp)
+    for ref in re.findall(r"""url\(\s*['"]?((?:fonts|icons|images)/[A-Za-z0-9_./-]+\.[a-z0-9]+)['"]?\s*\)""", text):
         local_refs.add(ref)
 for ref in re.findall(r"'\./([^']+)'", read("sw.js")):
     if ref:
@@ -83,7 +86,7 @@ try:
     for key in ("name", "start_url", "icons"):
         if key not in manifest:
             errors.append(f"manifest.webmanifest: missing \"{key}\"")
-    for icon in manifest.get("icons", []):
+    for icon in manifest.get("icons", []) + manifest.get("screenshots", []):
         local_refs.add(icon["src"].lstrip("./"))
 except json.JSONDecodeError as e:
     errors.append(f"manifest.webmanifest isn't valid JSON: {e}")
