@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Contact – Pressroom PDF</title>
 <meta name="description" content="Questions, feedback or a file that didn't convert right? Send the Pressroom PDF team a private message or leave a public comment.">
-<meta name="theme-color" content="#121317">
+<meta name="theme-color" content="#fbfbf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181b20" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,21 +24,19 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo.woff" as="font" type="font/woff" crossorigin>
 <style>
-:root{color-scheme:light dark;--hb1:#fdfdfb;--hb2:#f0f0ec;--hdot:#15171c1a;--hglow:#d93a171f;--hphoto:.85;--bg:#f7f7f5;--ink:#15171c;--mute:#555a65;--line:#d9dade;--panel:#fff;--desk:#262a33;--acc:#d93a17;--sel:#4f74ff;--field:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb1:#1c1f26;--hb2:#121317;--hdot:#ffffff17;--hglow:#d93a1730;--hphoto:.55;--bg:#121317;--ink:#eceef2;--mute:#a3a8b4;--line:#2d3039;--panel:#1b1d23;--desk:#0b0c10;--field:#111318}}
-:root[data-theme=dark]{color-scheme:dark;--hb1:#1c1f26;--hb2:#121317;--hdot:#ffffff17;--hglow:#d93a1730;--hphoto:.55;--bg:#121317;--ink:#eceef2;--mute:#a3a8b4;--line:#2d3039;--panel:#1b1d23;--desk:#0b0c10;--field:#111318}
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff) format("woff");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;--bg:#f2f2ee;--ink:#22252a;--mute:#585d64;--line:#d6d8d1;--panel:#fbfbf8;--field:#fff;--acc:#c2185b;--acc-h:#a3124b;--sel:#0a84b8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e8eaee;--mute:#a8adb6;--line:#2c3038;--panel:#181b20;--field:#0f1115;--acc:#d02a6a;--acc-h:#e0457f;--sel:#3ba6d9}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121417;--ink:#e8eaee;--mute:#a8adb6;--line:#2c3038;--panel:#181b20;--field:#0f1115;--acc:#d02a6a;--acc-h:#e0457f;--sel:#3ba6d9}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 header.band{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-bottom:clamp(20px,2.4vw,32px)}
-header.band{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 50% 150% at 100% 0%,var(--hglow),transparent 70%),linear-gradient(180deg,var(--hb1),var(--hb2))}
-header.band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--hdot) 1.1px,transparent 1.6px) 0 0/20px 20px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 80%);mask-image:linear-gradient(90deg,transparent 30%,#000 80%)}
-header.band::after{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;right:0;bottom:0;width:min(62%,900px);background:url(images/background.webp) 70% 40%/cover no-repeat;opacity:var(--hphoto);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+header.band{position:relative;background:var(--panel);border-bottom:1px solid var(--line)}
 
 .hacts{display:flex;flex-wrap:wrap;gap:8px}
 .hacts{position:relative}
@@ -87,19 +86,26 @@ h2{margin:0;font-size:20px;line-height:1.25}
 .notice.bad{background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-left-color:var(--acc)}
 .setup{color:var(--mute);padding:6px 0}
 .btn:disabled{opacity:.6;cursor:progress}
-@media(max-width:1100px){header.band::after{width:100%;opacity:calc(var(--hphoto) * .4);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}}
 @media(max-width:600px){header p{font-size:15px}.hnav a{padding:0 12px}}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.cform{grid-template-columns:minmax(0,1fr)}}
 
-/* Header drawing sits left of the action buttons */
+/* Paste-up table: paper header with the name set wide, Archivo, magenta actions */
+h1{font-stretch:125%;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.015em}
+.hmark{width:.8em;height:.88em;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+h2{font-stretch:118%;font-weight:800;letter-spacing:-.01em}
+.btn{border-radius:6px}.btn.pri:hover{background:var(--acc-h);border-color:var(--acc-h)}
+.hnav{border-radius:6px;background:var(--panel);backdrop-filter:none}.hnav a{border-radius:4px}
+.panel{border-radius:4px}
+.field input,.field select,.field textarea,.notice{border-radius:4px}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 
 </style>
 </head>
 <body>
 <header class="band">
  <div>
-  <h1><img class="hmark" src="icons/mark.svg" alt="" width="40" height="44">Pressroom PDF</h1>
+  <h1><svg class="hmark" viewBox="2 1 20 22" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>Pressroom PDF</h1>
   <p>Free PDF converter and editor that runs in your browser, so your files are never uploaded.</p>
  </div>
  <div class="hacts" id="hacts"><nav class="hnav" aria-label="Site"><a href="./">App</a><a href="viewer/" title="Pressroom PDF Viewer, a free PDF reader extension for Chrome, Edge and Brave">Viewer</a><a href="contact.html" aria-current="page">Contact</a></nav></div>

@@ -2,10 +2,23 @@
 
 Changes to Pressroom PDF (the converter) and Pressroom PDF Viewer (the browser extension). Newest first.
 
+## December 22, 2026: blue-grey desk, matching pages and self-hosted font (both apps)
+
+### Pressroom PDF (converter)
+- **Desk color.** The cutting mat is now dark blue-grey instead of green, close to the earlier graphite desk. The grid and crop marks stay. Dark mode uses a deeper, near-navy mat, and its panels and page background are a cooler grey to match.
+- **Contact page** now matches the app: paper header without the photo, Archivo headings, magenta **Send message** button, squarer corners.
+- **Self-hosted font.** Archivo now loads from the site itself (`fonts/archivo.woff`, 113 KB, Latin characters) instead of Google Fonts. Pages no longer contact Google's servers, and the font works offline. The offline cache was renewed (version 8). The font's license is in `licenses/OFL-1.1-Archivo.txt`, and NOTICE is updated.
+- **Screenshots.** The README screenshots and the install screenshots (`images/screenshot-*.webp`) were retaken for the new look.
+
+### Pressroom PDF Viewer (website)
+- The Viewer's website at /viewer/ now matches the converter: Archivo with wide headings, magenta buttons, and the viewer screenshot laid on the blue-grey cutting mat with crop marks. Feature boxes are now plain rows, and the headline is a single color.
+- The site uses the same self-hosted Archivo file, so it makes no outside font requests.
+- The extension itself is unchanged.
+
 ## December 22, 2026: new look, a paste-up table (converter)
 
 ### Pressroom PDF (converter)
-- **New look.** The page now looks like a print shop's paste-up table. Your pages sit on a green cutting mat with a faint grid, and thin crop marks frame each page. Dark mode uses a deeper green mat.
+- **New look.** The page now looks like a print shop's paste-up table. Your pages sit on a cutting mat with a faint grid, and thin crop marks frame each page.
 - **New colors.** Process magenta is now the action color (**Add files**, **Save as PDF**) and process cyan marks selected pages. The orange and blue accents are gone, and the logo mark next to the name is drawn in the text color.
 - **New typeface.** Archivo replaces Hanken Grotesk. Headings use its wide style and body text its normal width. Page counts use evenly spaced numbers so they don't shift as they change.
 - **Simpler header.** The desk photo and the three "No sign-up / Secure / Privacy first" boxes are replaced by one plain sentence, so the pages and the **Add files** button start higher on the screen. This matters most on phones, where you no longer scroll past the boxes to start.

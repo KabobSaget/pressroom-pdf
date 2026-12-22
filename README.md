@@ -123,7 +123,7 @@ The two apps live in clearly separate folders, so it's always obvious which one 
 | `converter-app/contact.html` | Contact page: private message form and public comments |
 | `converter-app/fonts/`, `converter-app/ocr/` | Fonts for PDFs with real, selectable text, and language packs for text recognition |
 | `converter-app/icons/`, `favicon.ico`, `manifest.webmanifest`, `sw.js` | App icons, and what makes the converter installable and work offline |
-| `converter-app/images/` | Header and page photos, and the app screenshots shown when installing |
+| `converter-app/images/` | The app screenshots shown when installing, plus the earlier header and page photos (no longer shown on the site, kept for reference) |
 | `converter-app/vendor/` | Libraries served from the site rather than a CDN (SheetJS, for Excel files) |
 | `converter-app/licenses/` | License texts for the bundled fonts |
 | `viewer-extension/` | **Pressroom PDF Viewer, the browser extension**, with its own build, tests and website (published at `/viewer/`). See [its README](viewer-extension/README.md). |
