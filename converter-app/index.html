@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pressroom PDF – free PDF converter and editor</title>
 <meta name="description" content="Free PDF converter and editor. Turn images, cropped images, Word, Excel, PowerPoint and other files into one clean PDF. Merge, crop, sign, stamp, split, OCR, edit text and password-protect. Runs in your browser, so your files are never uploaded.">
-<meta name="theme-color" content="#121317">
+<meta name="theme-color" content="#fbfbf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161918" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,27 +26,26 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="artifact-thumbnail" href="icons/social-card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm, capable print-shop tool; plain words, no fuss.
-   IDEA: a graphite light table where white sheets are laid out, trimmed and stacked.
-   PICTURE: the working page grid itself, glowing paper on a dark desk.
-   COLOUR and TYPE: graphite desk, paper white, vermilion stamp accent, cobalt selection; Hanken Grotesk.
-   LAYOUT: title band, then desk (pages) beside a settings column; stacks under 900px. */
-:root{color-scheme:light dark;--hb1:#fdfdfb;--hb2:#f0f0ec;--hdot:#15171c1a;--hglow:#d93a171f;--bg:#f7f7f5;--ink:#15171c;--mute:#555a65;--line:#d9dade;--panel:#fff;--desk:#262a33;--acc:#d93a17;--sel:#4f74ff;--field:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb1:#1c1f26;--hb2:#121317;--hdot:#ffffff17;--hglow:#d93a1730;--bg:#121317;--ink:#eceef2;--mute:#a3a8b4;--line:#2d3039;--panel:#1b1d23;--desk:#0b0c10;--field:#111318}}
-:root[data-theme=dark]{color-scheme:dark;--hb1:#1c1f26;--hb2:#121317;--hdot:#ffffff17;--hglow:#d93a1730;--bg:#121317;--ink:#eceef2;--mute:#a3a8b4;--line:#2d3039;--panel:#1b1d23;--desk:#0b0c10;--field:#111318}
+   IDEA: a paste-up table. Pages sit on a green self-healing cutting mat, framed by crop marks,
+   and a slightly out-of-register registration target marks where new sheets go.
+   COLOUR: cutting-mat green desk, paper white, process magenta for actions, process cyan for
+   selection and focus, process yellow only for heads-up messages.
+   TYPE: Archivo; headings in its expanded width (like wood-type posters), body at normal width.
+   LAYOUT: slim paper header, then the mat (pages) beside a settings column; stacks under 900px,
+   where a Save bar stays pinned to the bottom of the screen. */
+:root{color-scheme:light dark;--bg:#f2f2ee;--ink:#22252a;--mute:#585d64;--line:#d6d8d1;--panel:#fbfbf8;--field:#fff;--desk:#2e5a4c;--acc:#c2185b;--acc-h:#a3124b;--sel:#0a84b8;--yel:#e8b400}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121514;--ink:#e8ebe7;--mute:#a6ada8;--line:#2c3330;--panel:#181c1a;--field:#101312;--desk:#1d3b32;--acc:#d02a6a;--acc-h:#e0457f;--sel:#3ba6d9}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121514;--ink:#e8ebe7;--mute:#a6ada8;--line:#2c3330;--panel:#181c1a;--field:#101312;--desk:#1d3b32;--acc:#d02a6a;--acc-h:#e0457f;--sel:#3ba6d9}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 header.band{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-bottom:clamp(20px,2.4vw,32px)}
-header.band{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 50% 150% at 100% 0%,var(--hglow),transparent 70%),linear-gradient(180deg,var(--hb1),var(--hb2))}
-header.band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--hdot) 1.1px,transparent 1.6px) 0 0/20px 20px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 80%);mask-image:linear-gradient(90deg,transparent 30%,#000 80%)}
-header.band::after{content:"";position:absolute;z-index:-2;pointer-events:none;top:0;right:0;bottom:0;width:min(64%,1000px);background:url(images/hero.webp) 70% 38%/cover no-repeat;opacity:var(--hphoto);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
-@media(min-width:701px) and (max-width:1100px){header.band::after{background-image:url(images/hero.webp)!important}}
-@media(max-width:1100px){header.band::after{width:100%;background-image:url(images/hero-mobile.webp);background-position:60% 30%;opacity:calc(var(--hphoto) * .45);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}header.band::before{-webkit-mask-image:linear-gradient(200deg,#000,transparent 60%);mask-image:linear-gradient(200deg,#000,transparent 60%)}}
+header.band{position:relative;background:var(--panel)}
 .hacts{display:flex;flex-wrap:wrap;gap:8px}
 .hacts{position:relative}
 .hacts:empty{display:none}
@@ -169,73 +169,104 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
 @media(max-width:600px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.task{flex-direction:column;gap:6px;padding:10px 12px}.task small{font-size:12.5px}.hnav a{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* Desk colors. Light mode keeps the classic charcoal desk; dark mode keeps the
-   near-black desk. A faint dot grid and warm glow add depth without glare. */
-:root{--hb1:#fdfdfb;--hb2:#f0f0ec;--hglow:#d93a171f;
- --desk-bg:radial-gradient(ellipse 60% 70% at 92% -20%,#d93a171a,transparent 65%),radial-gradient(circle,#ffffff0a 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,#2a2e37,#22252d);
- --d-ink:#eceef3;--d-mute:#b9bdc8;--d-soft:#c9cdd6;--d-line:#ffffff1a;--d-line2:#ffffff38;--d-card:#ffffff12;--d-card-b:#ffffff21;--d-card-sh:none;--d-card-hsh:0 10px 24px #0006;
- --d-btn:#ffffff17;--d-btn-b:#ffffff2b;--d-hover:#ffffff1c;--d-dash:#ffffff47;--d-ph:#ffffff1c;--d-tick:#0006;--d-tick-b:#fff9;
- --d-sheet:0 1px 0 #ffffff40 inset,0 12px 24px #0008,0 2px 4px #0006;--d-task:#ffffff0f;--d-task-h:#ffffff1a;--d-icon:#5cb0f4;--d-icon-b:#5cb0f466;--d-head:#f2f3f6;--d-act:#dfe2e8;
- --trust-bg:#ffffffc7;--trust-ic:#258de01a;--hphoto:.85;--brand:#1f7fd0}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hb1:#1c1f26;--hb2:#121317;--hglow:#d93a1730;
- --desk-bg:radial-gradient(ellipse 60% 70% at 92% -20%,#d93a1714,transparent 65%),radial-gradient(circle,#ffffff08 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,#121419,#0b0c10);
- --d-ink:#eceef3;--d-mute:#b9bdc8;--d-soft:#c9cdd6;--d-line:#ffffff1a;--d-line2:#ffffff38;--d-card:#ffffff12;--d-card-b:#ffffff21;--d-card-sh:none;--d-card-hsh:0 10px 24px #0006;
- --d-btn:#ffffff17;--d-btn-b:#ffffff2b;--d-hover:#ffffff1c;--d-dash:#ffffff47;--d-ph:#ffffff1c;--d-tick:#0006;--d-tick-b:#fff9;
- --d-sheet:0 1px 0 #ffffff40 inset,0 12px 24px #0008,0 2px 4px #0006;--d-task:#ffffff0f;--d-task-h:#ffffff1a;--d-icon:#5cb0f4;--d-icon-b:#5cb0f466;--d-head:#f2f3f6;--d-act:#dfe2e8;
- --trust-bg:#14171dc2;--trust-ic:#258de029;--hphoto:.6;--brand:#4aa6f2}}
-:root[data-theme=dark]{--hb1:#1c1f26;--hb2:#121317;--hglow:#d93a1730;
- --desk-bg:radial-gradient(ellipse 60% 70% at 92% -20%,#d93a1714,transparent 65%),radial-gradient(circle,#ffffff08 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,#121419,#0b0c10);
- --d-ink:#eceef3;--d-mute:#b9bdc8;--d-soft:#c9cdd6;--d-line:#ffffff1a;--d-line2:#ffffff38;--d-card:#ffffff12;--d-card-b:#ffffff21;--d-card-sh:none;--d-card-hsh:0 10px 24px #0006;
- --d-btn:#ffffff17;--d-btn-b:#ffffff2b;--d-hover:#ffffff1c;--d-dash:#ffffff47;--d-ph:#ffffff1c;--d-tick:#0006;--d-tick-b:#fff9;
- --d-sheet:0 1px 0 #ffffff40 inset,0 12px 24px #0008,0 2px 4px #0006;--d-task:#ffffff0f;--d-task-h:#ffffff1a;--d-icon:#5cb0f4;--d-icon-b:#5cb0f466;--d-head:#f2f3f6;--d-act:#dfe2e8;
- --trust-bg:#14171dc2;--trust-ic:#258de029;--hphoto:.6;--brand:#4aa6f2}
-.desk{background:var(--desk-bg);color:var(--d-ink)}
+/* Paste-up table. The desk is a self-healing cutting mat: a fine grid every 24px and a
+   stronger line every 120px. Dark mode uses a deeper green mat. */
+:root{--mat:#2e5a4c;--mat-minor:#ffffff0a;--mat-major:#ffffff1a;
+ --d-ink:#f1f4ef;--d-mute:#c6d3cc;--d-soft:#dde6e1;--d-line:#ffffff2b;--d-line2:#ffffff59;--d-mark:#ffffffa6;
+ --d-btn:#ffffff14;--d-btn-b:#ffffff33;--d-hover:#ffffff1f;--d-ph:#ffffff1f;--d-tick:#00000059;--d-tick-b:#ffffffb3;
+ --d-sheet:0 1px 2px #0000004d,0 10px 22px #0000004d;--d-act:#e6ede9;--d-head:#fbfbf8;--d-link:#9fe0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--mat:#1d3b32;--mat-minor:#ffffff08;--mat-major:#ffffff14;
+ --d-ink:#eef2ee;--d-mute:#b4c3bb;--d-soft:#d3ddd7;--d-line:#ffffff24;--d-line2:#ffffff4d;--d-mark:#ffffff8c;
+ --d-btn:#ffffff12;--d-btn-b:#ffffff2b;--d-hover:#ffffff1a;--d-ph:#ffffff1a;--d-tick:#00000066;--d-tick-b:#ffffff99;
+ --d-sheet:0 1px 2px #00000066,0 10px 22px #00000066;--d-act:#dbe4df;--d-head:#f4f6f3;--d-link:#8fd6fa}}
+:root[data-theme=dark]{--mat:#1d3b32;--mat-minor:#ffffff08;--mat-major:#ffffff14;
+ --d-ink:#eef2ee;--d-mute:#b4c3bb;--d-soft:#d3ddd7;--d-line:#ffffff24;--d-line2:#ffffff4d;--d-mark:#ffffff8c;
+ --d-btn:#ffffff12;--d-btn-b:#ffffff2b;--d-hover:#ffffff1a;--d-ph:#ffffff1a;--d-tick:#00000066;--d-tick-b:#ffffff99;
+ --d-sheet:0 1px 2px #00000066,0 10px 22px #00000066;--d-act:#dbe4df;--d-head:#f4f6f3;--d-link:#8fd6fa}
+.desk{background:linear-gradient(var(--mat-major) 1px,transparent 1px) -1px -1px/120px 120px,linear-gradient(90deg,var(--mat-major) 1px,transparent 1px) -1px -1px/120px 120px,linear-gradient(var(--mat-minor) 1px,transparent 1px) -1px -1px/24px 24px,linear-gradient(90deg,var(--mat-minor) 1px,transparent 1px) -1px -1px/24px 24px,var(--mat);color:var(--d-ink)}
+/* the mat's own accents: cyan and magenta lifted so they read on green */
+:root{--d-sel:#6fd0f5;--d-acc:#ff8fb8;--mk:var(--d-mark)}
 .tools .btn{background:var(--d-btn);border-color:var(--d-btn-b);color:var(--d-ink)}
-.tools .btn:hover{border-color:var(--d-line2)}
-.tools .count,.note,.empty small,.thead span,.task small{color:var(--d-mute)}
-.card{background:var(--d-card);border-color:var(--d-card-b);box-shadow:var(--d-card-sh)}
-.card:hover{border-color:var(--d-line2);box-shadow:var(--d-card-hsh)}
-.sheet canvas{box-shadow:var(--d-sheet)}
-.ph{background:var(--d-ph)}
+.tools .btn:hover{background:var(--d-hover);border-color:var(--d-line2)}
+.tools #bAdd{background:var(--acc);border-color:var(--acc);color:#fff}.tools #bAdd:hover{background:var(--acc-h);border-color:var(--acc-h)}
+.tools .count{color:var(--d-mute);font-variant-numeric:tabular-nums}
+.desk :focus-visible{outline-color:#fff}
+/* crop marks: two short hairlines at each corner of a page, a stack of eight background layers */
+.card,.add,.empty{--cm:linear-gradient(var(--mk),var(--mk));background:var(--cm) 0 0/16px 1.5px,var(--cm) 0 0/1.5px 16px,var(--cm) 100% 0/16px 1.5px,var(--cm) 100% 0/1.5px 16px,var(--cm) 0 100%/16px 1.5px,var(--cm) 0 100%/1.5px 16px,var(--cm) 100% 100%/16px 1.5px,var(--cm) 100% 100%/1.5px 16px;background-repeat:no-repeat}
+.card{border:0;border-radius:0;padding:16px 14px 8px;box-shadow:none;transition:none}
+.card:hover{--mk:#fff;box-shadow:none}
+.card.on{--mk:var(--d-sel);box-shadow:none;background-color:#6fd0f514;border:0}
+.card.over{--mk:var(--d-acc);transform:none;background-color:#ff8fb81a}
+.grid{gap:28px 26px}
+.sheet{border-radius:0}
+.sheet canvas{box-shadow:var(--d-sheet);border-radius:1px}
+.ph{background:var(--d-ph);border-radius:1px}
 .tick{background:var(--d-tick);border-color:var(--d-tick-b)}
-.cap{color:var(--d-soft)}
-.cap b{color:var(--d-ink)}
-.acts button{color:var(--d-act)}
-.acts button:hover{background:var(--d-hover)}
-.add,.empty{border-color:var(--d-dash);color:var(--d-soft)}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,2.4vw,28px);align-items:center;margin-top:22px;padding:clamp(12px,1.6vw,18px);border-radius:16px;border:1px solid var(--d-card-b);background:var(--d-task)}
-.about img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
-.about h2{margin:0 0 8px;font-size:clamp(18px,1.8vw,22px);line-height:1.25;color:var(--d-head)}
-.about p{margin:0 0 8px;font-size:14.5px;line-height:1.5;color:var(--d-mute)}.about p:last-child{margin:0}
-.about a{color:var(--d-icon);text-underline-offset:3px}
-@media(max-width:760px){.about{grid-template-columns:1fr}}
-.tasks{border-top-color:var(--d-line)}
-.thead h2{color:var(--d-head)}
-.task{border-color:var(--d-card-b);background:var(--d-task);color:var(--d-ink)}
-.task svg{stroke:var(--d-icon)}
-.task:hover{background:var(--d-task-h);border-color:var(--d-icon-b)}
-/* trust strip under the header */
-.trust{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:2px 0 0;padding:0;list-style:none;position:relative}
-.trust li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--trust-bg);border:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.trust svg{width:36px;height:36px;flex:none;padding:7px;border-radius:10px;background:var(--trust-ic);fill:none;stroke:var(--acc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.trust span{font-size:14px;line-height:1.42;color:var(--mute)}
-.trust b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:1px}
-.trust svg{stroke:var(--brand)}
-@media(max-width:560px){.trust{gap:6px}.trust li{padding:8px 10px;gap:10px;border-radius:12px}.trust svg{width:30px;height:30px;padding:6px}.trust span{font-size:13px;line-height:1.35}.trust b{font-size:14.5px}}
+.on .tick{background:var(--sel);border-color:#fff}
+.cap{color:var(--d-soft)}.cap b{color:var(--d-ink);font-variant-numeric:tabular-nums}
+.acts button{color:var(--d-act);border-radius:4px}
+.acts button:hover{background:var(--d-hover)}.acts .del:hover{background:#ff8fb833}
+.bdg{background:#6fd0f538;color:#e9f8ff}
+/* a blank sheet waiting for files, marked with a slightly out-of-register registration target */
+.add,.empty{border:1.5px dashed var(--d-line2);border-radius:2px;color:var(--d-soft);background-color:#ffffff08;background-origin:border-box}
+.add:hover,.empty:hover{--mk:#fff;border-color:#ffffffb3;color:var(--d-ink)}
+.add svg,.empty svg{display:none}
+.add>span::before,.empty>span::before{content:"";display:block;margin:0 auto 14px;width:44px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke-width='1.6'%3E%3Cg stroke='%2300aeef' transform='translate(-1 .7)'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cg stroke='%23ec008c' transform='translate(.9 .9)'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cg stroke='%23ffe100' transform='translate(.4 -1)'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cg stroke='%23fff'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cpath fill='%23fff' d='M24 24V17a7 7 0 0 1 7 7zM24 24v7a7 7 0 0 1-7-7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.empty>span::before{width:84px;height:84px;margin-bottom:6px}
+.empty{border-radius:2px;min-height:440px}
+.empty strong{font-stretch:112%;font-weight:800;letter-spacing:-.01em;color:var(--d-head)}
+.empty small{color:var(--d-mute)}
+.note{color:var(--d-mute)}
+/* quick start: plain rows on the mat, not cards */
+.tasks{border-top:0;margin-top:30px;padding-top:0}
+.thead h2,.about h2{color:var(--d-head);font-stretch:118%;font-weight:800;letter-spacing:-.01em}
+.thead h2{font-size:20px}
+.thead span{color:var(--d-mute)}
+.tgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px}
+.task{border:0;border-top:1px solid var(--d-line);border-radius:0;background:none;color:var(--d-ink);padding:12px 6px;min-height:60px;transition:background .15s}
+.task svg{stroke:var(--d-ink);opacity:.75}
+.task small{color:var(--d-mute)}
+.task b{font-weight:600}
+.task:hover{background:var(--d-hover);border-color:var(--d-line);transform:none}
+.task:hover svg{opacity:1;stroke:var(--d-acc)}
+/* about: text only */
+.about{display:block;max-width:68ch;margin-top:34px;padding:18px 0 0;border:0;border-top:1px solid var(--d-line);border-radius:0;background:none}
+.about h2{margin:0 0 8px;font-size:clamp(18px,1.8vw,22px);line-height:1.25}
+.about p{margin:0 0 8px;font-size:15px;line-height:1.6;color:var(--d-mute)}.about p:last-child{margin:0}
+.about a{color:var(--d-link);text-underline-offset:3px}
+#status{border-radius:4px}#status.note{border-left-color:var(--yel)}
+#dropHint{border-radius:2px;border-color:var(--d-acc);background:#16302acc}
+/* header: paper, slim, the name set wide */
+header.band{border-bottom:1px solid var(--line)}
+h1{font-stretch:125%;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.015em}
+.hmark{width:.8em;height:.88em;stroke:var(--ink);stroke-width:2.2}
+header p{margin-top:10px;max-width:64ch}
+.hnav{border-radius:6px;background:var(--panel);backdrop-filter:none}
+.hnav a{border-radius:4px}
+main{border-top:0}
+/* settings column */
+.btn{border-radius:6px}
+.btn.pri:hover{background:var(--acc-h);border-color:var(--acc-h)}
+summary{font-stretch:112%;font-weight:700}
+.fld input:not([type=range]),.fld select,.seg{border-radius:4px}
+.mbox{border-radius:8px}
+.save #savePdf{min-height:52px;font-size:17px}
+/* phones and narrow tablets: keep Save as PDF in reach */
+@media(max-width:900px){
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .save #savePdf{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:auto;z-index:30;box-shadow:0 0 0 4px var(--panel),0 10px 28px #0006}
+ #status{bottom:84px}
+}
+@media(max-width:600px){.tgrid{grid-template-columns:minmax(0,1fr)}.task{flex-direction:row;gap:12px;padding:10px 4px}.empty{min-height:320px}.card{padding:14px 10px 6px}.grid{gap:16px 12px}}
 </style>
 </head>
 <body>
 <header class="band">
  <div>
-  <h1><img class="hmark" src="icons/mark.svg" alt="" width="40" height="44">Pressroom PDF</h1>
-  <p>Turn images, cropped images, documents and other PDFs into one clean PDF. Merge, reorder, rotate, crop, sign, stamp, split and password-protect. Free, and it all runs in your browser, so your files are never uploaded.</p>
+  <h1><svg class="hmark" viewBox="2 1 20 22" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>Pressroom PDF</h1>
+  <p>Turn images, documents and other PDFs into one clean PDF, then merge, crop, sign, stamp, split or lock it. No sign-up, no watermarks, and nothing is uploaded: it all runs on your own device, even offline once installed.</p>
  </div>
  <div class="hacts" id="hacts"><nav class="hnav" aria-label="Site"><a href="./" aria-current="page">App</a><a href="viewer/" id="navViewer" title="Pressroom PDF Viewer, a free PDF reader extension for Chrome, Edge and Brave">Viewer</a><a href="contact.html" id="navContact">Contact</a></nav></div>
- <ul class="trust" aria-label="Why Pressroom PDF is safe to use">
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 11.5-5.4"/><path d="m15.5 18 2 2 4-4.5"/></svg><span><b>No sign-up</b>Open the page and start. No account, no email, no trial countdown.</span></li>
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6q0 6-8 9-8-3-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Secure</b>Files are converted right on your device, so it's fast and nothing is uploaded. Lock PDFs with AES-256 passwords.</span></li>
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13.4 13.4 0 0 1-2.6 3.7M6.4 6.4C4.4 7.8 3 9.9 2.5 12c1 2.5 4.5 7 9.5 7a9.9 9.9 0 0 0 4.4-1"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/></svg><span><b>Privacy first</b>No trackers, no ads, no copies on a server. Once installed, it keeps working offline.</span></li>
- </ul>
 </header>
 <main>
  <section class="desk" id="desk" aria-label="Pages">
@@ -258,7 +289,6 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
   </section>
   <p class="note">Converts JPG, PNG, WebP, GIF, BMP, SVG and AVIF images, PDF, Word (.docx and .doc), Excel (.xlsx, .xls, .ods), PowerPoint (.pptx), FigJam boards (.jam), HTML, Markdown, plain text, CSV and JSON, in any language including Chinese, Japanese, Korean, Arabic and Hebrew. Paste a screenshot with Ctrl+V. Drag pages to reorder.</p>
   <section class="about" aria-labelledby="aboutH">
-   <img src="images/feature.webp" width="1200" height="675" alt="A laptop on a desk with a PDF document open beside a column of page thumbnails" loading="lazy" decoding="async">
    <div><h2 id="aboutH">Everyday paperwork, done on your own device</h2>
    <p>Combine receipts, sign a form, make a scanned contract searchable or lock a report with a password: Pressroom does the PDF jobs that many apps charge for, at no cost. It all happens inside this browser tab, so your documents stay on your computer or phone.</p>
    <p>Just need to read PDFs? <a href="viewer/" class="viewerLink">Try Pressroom PDF Viewer</a>, a free reader for Chrome, Edge and Brave.</p></div>

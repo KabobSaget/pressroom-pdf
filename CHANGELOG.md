@@ -2,6 +2,21 @@
 
 Changes to Pressroom PDF (the converter) and Pressroom PDF Viewer (the browser extension). Newest first.
 
+## December 22, 2026: new look, a paste-up table (converter)
+
+### Pressroom PDF (converter)
+- **New look.** The page now looks like a print shop's paste-up table. Your pages sit on a green cutting mat with a faint grid, and thin crop marks frame each page. Dark mode uses a deeper green mat.
+- **New colors.** Process magenta is now the action color (**Add files**, **Save as PDF**) and process cyan marks selected pages. The orange and blue accents are gone, and the logo mark next to the name is drawn in the text color.
+- **New typeface.** Archivo replaces Hanken Grotesk. Headings use its wide style and body text its normal width. Page counts use evenly spaced numbers so they don't shift as they change.
+- **Simpler header.** The desk photo and the three "No sign-up / Secure / Privacy first" boxes are replaced by one plain sentence, so the pages and the **Add files** button start higher on the screen. This matters most on phones, where you no longer scroll past the boxes to start.
+- **Empty desk.** After **Clear all**, the mat shows a blank sheet with crop marks and a registration target, the cross-in-a-circle printers line pages up with. The **Add more files** tile uses the same target.
+- **Quick start** jobs are now plain rows on the mat instead of boxes, in three columns on wide screens and one column on phones.
+- **"Everyday paperwork" section** is text only. The laptop photo was removed; it also showed as an empty grey box on phones.
+- **Phones and narrow tablets:** **Save as PDF** now stays pinned to the bottom of the screen, so you don't scroll past every setting to save.
+- **Accessibility:** text and buttons meet WCAG AA contrast in light and dark mode, keyboard focus shows a white outline on the mat, and the reduced-motion setting is still respected.
+- The offline cache was renewed (version 7), so installed copies pick up the new font.
+- No features, buttons or settings changed. Only the page's styles and the header, empty-desk and "Everyday paperwork" markup were edited.
+
 ## December 17, 2026: new logo, icons and photos (converter)
 
 ### Pressroom PDF (converter)
