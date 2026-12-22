@@ -7,6 +7,7 @@ Pressroom PDF itself is licensed under the [Apache License 2.0](../../LICENSE). 
 | `fonts/carlito-*.ttf` | The Carlito Project Authors | SIL Open Font License 1.1 | [OFL-1.1-Carlito.txt](OFL-1.1-Carlito.txt) |
 | `fonts/sans-*`, `serif-*`, `mono-*.ttf` (Liberation) | Google, Red Hat | SIL Open Font License 1.1 | [OFL-1.1-Liberation.txt](OFL-1.1-Liberation.txt) |
 | `fonts/cjk/` (modified Noto Sans CJK) | Adobe, Google | SIL Open Font License 1.1 | [OFL-1.1-NotoSansCJK.txt](OFL-1.1-NotoSansCJK.txt) |
+| `fonts/archivo.woff` (Latin subset of Archivo, used for the app's own text) | The Archivo Project Authors (Omnibus-Type) | SIL Open Font License 1.1 | [OFL-1.1-Archivo.txt](OFL-1.1-Archivo.txt) |
 | `fonts/dejavu-*.ttf` | DejaVu authors, Bitstream, Tavmjong Bah | Bitstream Vera and Arev licenses | [Bitstream-Vera-DejaVu.txt](Bitstream-Vera-DejaVu.txt) |
 | `fonts/caladea-*.ttf` | Huerta Tipografía | Apache License 2.0 | [LICENSE](../../LICENSE) |
 | `ocr/` (tessdata_fast) | Hewlett-Packard, Google | Apache License 2.0 | [LICENSE](../../LICENSE) |
