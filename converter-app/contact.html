@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Contact – Pressroom PDF</title>
 <meta name="description" content="Questions, feedback or a file that didn't convert right? Send the Pressroom PDF team a private message or leave a public comment.">
-<meta name="theme-color" content="#fbfbf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#181b20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1f2a9c">
+<script>
+/* Light or dark: follows the device until the visitor picks one, then remembers it here. */
+(()=>{const K='pressroom-theme',R=document.documentElement,M=matchMedia('(prefers-color-scheme: dark)');let pick=null;
+ const read=()=>{try{const v=localStorage.getItem(K);return v==='dark'||v==='light'?v:null}catch{return pick}};
+ const apply=()=>{const t=read()||(M.matches?'dark':'light');R.dataset.theme=t;document.querySelector('meta[name=theme-color]')?.setAttribute('content',t==='dark'?'#171e6b':'#1f2a9c');
+  const to=t==='dark'?'light':'dark';for(const b of document.querySelectorAll('[data-theme-toggle]')){b.setAttribute('aria-label',`Switch to ${to} theme`);b.title=`Switch to ${to} theme`;b.querySelector('span').textContent=to==='dark'?'Dark':'Light'}
+  dispatchEvent(new CustomEvent('pressroom-theme',{detail:t}))};
+ apply();document.addEventListener('DOMContentLoaded',apply);M.addEventListener('change',apply);addEventListener('storage',e=>{if(e.key===K||e.key===null)apply()});
+ document.addEventListener('click',e=>{if(!e.target.closest('[data-theme-toggle]'))return;pick=R.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(K,pick)}catch{}apply()})})();
+</script>
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,16 +33,14 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" href="fonts/archivo.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Archivo";src:url(fonts/archivo.woff) format("woff");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light dark;--bg:#f2f2ee;--ink:#22252a;--mute:#585d64;--line:#d6d8d1;--panel:#fbfbf8;--field:#fff;--acc:#c2185b;--acc-h:#a3124b;--sel:#0a84b8}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e8eaee;--mute:#a8adb6;--line:#2c3038;--panel:#181b20;--field:#0f1115;--acc:#d02a6a;--acc-h:#e0457f;--sel:#3ba6d9}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#121417;--ink:#e8eaee;--mute:#a8adb6;--line:#2c3038;--panel:#181b20;--field:#0f1115;--acc:#d02a6a;--acc-h:#e0457f;--sel:#3ba6d9}
-:root[data-theme=light]{color-scheme:light}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#161b45;--mute:#51587d;--line:#cfd6e6;--panel:#fff;--field:#fff;--acc:#1f2a9c;--acc-h:#161f7a;--sel:#3d4fd8;--bad:#b3261e;--head:#1f2a9c;--head-mute:#dfe3ff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1128;--ink:#e9ecfb;--mute:#aab2d6;--line:#2d3569;--panel:#131839;--field:#0d1128;--acc:#4d5fe8;--acc-h:#3f50d2;--sel:#93a2ff;--bad:#ffa299;--head:#171e6b;--head-mute:#cdd3f7}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 header.band{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-bottom:clamp(20px,2.4vw,32px)}
 header.band{position:relative;background:var(--panel);border-bottom:1px solid var(--line)}
@@ -67,39 +74,47 @@ h2{margin:0;font-size:20px;line-height:1.25}
 .side p{margin:6px 0 0;color:var(--mute)}
 .side ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
 .side li{display:flex;gap:12px;align-items:flex-start}
-.side li svg{width:22px;height:22px;flex:none;margin-top:2px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side li svg{width:22px;height:22px;flex:none;margin-top:2px;fill:none;stroke:var(--sel);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .side li b{display:block}.side li span{color:var(--mute);font-size:15px}
 .phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:16px}
 .sub{font-size:14px;color:var(--mute)}
 .cform{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .field{display:grid;gap:6px}.field.full{grid-column:1/-1}
-.field label{font-size:14px;font-weight:600}.req{color:var(--acc)}
+.field label{font-size:14px;font-weight:600}.req{color:var(--bad)}
 .field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
 .field textarea{min-height:150px;resize:vertical;line-height:1.5}
 .field input:focus,.field select:focus,.field textarea:focus{outline:3px solid color-mix(in srgb,var(--sel) 45%,transparent);border-color:var(--sel)}
-.field [aria-invalid=true]{border-color:var(--acc)}
-.err{font-size:13px;color:var(--acc);min-height:0}
+.field [aria-invalid=true]{border-color:var(--bad)}
+.err{font-size:13px;color:var(--bad);min-height:0}
 .count{font-size:12.5px;color:var(--mute);justify-self:end}
 .honey{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .formfoot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 .notice{margin-top:14px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--sel) 12%,var(--panel));border-left:5px solid var(--sel)}
-.notice.bad{background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-left-color:var(--acc)}
+.notice.bad{background:color-mix(in srgb,var(--bad) 10%,var(--panel));border-left-color:var(--bad)}
 .setup{color:var(--mute);padding:6px 0}
 .btn:disabled{opacity:.6;cursor:progress}
 @media(max-width:600px){header p{font-size:15px}.hnav a{padding:0 12px}}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.cform{grid-template-columns:minmax(0,1fr)}}
 
-/* Paste-up table: paper header with the name set wide, Archivo, magenta actions */
-h1{font-stretch:125%;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.015em}
+/* Light table: ink-blue header, white page, Schibsted Grotesk */
+h1{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.015em}
 .hmark{width:.8em;height:.88em;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-h2{font-stretch:118%;font-weight:800;letter-spacing:-.01em}
+h2{font-weight:800;letter-spacing:-.01em}
 .btn{border-radius:6px}.btn.pri:hover{background:var(--acc-h);border-color:var(--acc-h)}
 .hnav{border-radius:6px;background:var(--panel);backdrop-filter:none}.hnav a{border-radius:4px}
 .panel{border-radius:4px}
 .field input,.field select,.field textarea,.notice{border-radius:4px}
 :focus-visible{outline:3px solid var(--sel);outline-offset:2px}
-
+/* header: a solid band of ink blue, with the navigation, Share and theme switch on it */
+header.band{background:var(--head);color:#fff;border:0}header p{color:var(--head-mute)}.hmark{stroke:#fff}
+.hnav{background:none;border-color:#ffffff66}.hnav a{color:#fff}.hnav a:hover{background:#ffffff24}.hnav a[aria-current=page]{background:#fff;color:#1f2a9c}
+.hbtn{min-height:46px;padding:0 14px;border:1px solid #ffffff66;border-radius:6px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.hbtn:hover{background:#ffffff24}.hbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hbtn .sun,[data-theme=dark] .hbtn .moon{display:none}[data-theme=dark] .hbtn .sun{display:block}
+header.band :focus-visible{outline-color:#fff}
+body{background:var(--mat)}.foot{background:var(--panel)}h1{font-weight:800;letter-spacing:-.03em}:root{--mat:#e3eaf3}:root[data-theme=dark]{--mat:#1b2250}
+main a{color:var(--sel)}
 </style>
 </head>
 <body>
@@ -108,7 +123,7 @@ h2{font-stretch:118%;font-weight:800;letter-spacing:-.01em}
   <h1><svg class="hmark" viewBox="2 1 20 22" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>Pressroom PDF</h1>
   <p>Free PDF converter and editor that runs in your browser, so your files are never uploaded.</p>
  </div>
- <div class="hacts" id="hacts"><nav class="hnav" aria-label="Site"><a href="./">App</a><a href="viewer/" title="Pressroom PDF Viewer, a free PDF reader extension for Chrome, Edge and Brave">Viewer</a><a href="contact.html" aria-current="page">Contact</a></nav></div>
+ <div class="hacts" id="hacts"><nav class="hnav" aria-label="Site"><a href="./">App</a><a href="viewer/" title="Pressroom PDF Viewer, a free PDF reader extension for Chrome, Edge and Brave">Viewer</a><a href="contact.html" aria-current="page">Contact</a></nav><button type="button" class="hbtn" data-theme-toggle aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Dark</span></button></div>
 </header>
 <main class="wrap">
  <section class="intro" aria-labelledby="introH">
@@ -169,9 +184,10 @@ f.addEventListener('submit',async e=>{e.preventDefault();note.hidden=true;if($('
  catch(err){note.className='notice bad';note.textContent='Sorry, your message couldn\'t be sent. Check your connection and try again in a moment.';note.hidden=false}
  finally{send.disabled=false;send.textContent='Send message'}});
 if(GISCUS.repoId&&GISCUS.categoryId){const sc=document.createElement('script');sc.src='https://giscus.app/client.js';sc.async=true;sc.crossOrigin='anonymous';
- const a={repo:GISCUS.repo,'repo-id':GISCUS.repoId,category:GISCUS.category,'category-id':GISCUS.categoryId,mapping:'specific',term:'Pressroom PDF comments',strict:'0','reactions-enabled':'1','emit-metadata':'0','input-position':'top',theme:'preferred_color_scheme',lang:'en',loading:'lazy'};
+ const a={repo:GISCUS.repo,'repo-id':GISCUS.repoId,category:GISCUS.category,'category-id':GISCUS.categoryId,mapping:'specific',term:'Pressroom PDF comments',strict:'0','reactions-enabled':'1','emit-metadata':'0','input-position':'top',theme:document.documentElement.dataset.theme,lang:'en',loading:'lazy'};
  for(const [k,v] of Object.entries(a))sc.setAttribute('data-'+k,v);$('giscusBox').appendChild(sc)}
-else $('giscusBox').innerHTML='<p class="setup">Comments are coming soon.</p>';
+addEventListener('pressroom-theme',e=>document.querySelector('iframe.giscus-frame')?.contentWindow.postMessage({giscus:{setConfig:{theme:e.detail}}},'https://giscus.app'));
+if(!(GISCUS.repoId&&GISCUS.categoryId))$('giscusBox').innerHTML='<p class="setup">Comments are coming soon.</p>';
 try{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch{}
 </script>
 </body>
