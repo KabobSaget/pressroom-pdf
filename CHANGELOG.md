@@ -2,15 +2,23 @@
 
 Changes to Pressroom PDF (the converter) and Pressroom PDF Viewer (the browser extension). Newest first.
 
-## December 23, 2026: grid removed from the desk (both apps)
+## December 23, 2026: Light table theme, dark theme switch and Share (both apps)
 
 ### Pressroom PDF (converter)
-- **Plain desk.** The grid lines behind your pages are gone. The desk is now one flat blue-grey (near-navy in dark mode). The crop marks around each page stay.
+- **New look: Light table.** A solid ink-blue header, a pale blue desk and a white settings panel. Ink blue replaces magenta as the action color. The grid lines behind your pages are gone; the crop marks around each page stay.
+- **Dark theme to match.** A deeper blue header, a navy desk and brighter blue buttons.
+- **New: Dark / Light button** in the header of every page. Pressroom follows your device's setting until you press it, then remembers your choice in this browser. The choice carries over to the Contact and Viewer pages.
+- **New: Share.** The **Share** button in the header and **Share PDF** under **Save as PDF** open one window with two parts:
+  - **Your PDF:** download it as a PDF or as images, print it, send it to another app (on devices that support it), or start an email in your email app, Gmail or Outlook.com. The email buttons download the PDF and open a new message; you attach the file yourself, because a website can't attach it for you.
+  - **This website:** copy the link to Pressroom, or share it by email, WhatsApp, Facebook, X, LinkedIn or Reddit. These never include your pages.
+  - Nothing is uploaded. The PDF is made on your device, and Share uses the same page selection, stamps and password settings as **Save as PDF**.
+- **New typeface.** Schibsted Grotesk replaces Archivo. It loads from the site itself and works offline. The license is in `licenses/OFL-1.1-SchibstedGrotesk.txt`, and NOTICE is updated.
+- **Comments** on the Contact page switch between light and dark along with the page.
+- **Screenshots** in the README and the install information were retaken for the new look.
 - The offline cache was renewed (version 9), so installed copies pick up the change.
-- No features, buttons or settings changed.
 
 ### Pressroom PDF Viewer (website)
-- The same grid is gone from behind the screenshot at /viewer/. The extension itself is unchanged.
+- The Viewer's website and its privacy page use the same Light table look, typeface and **Dark / Light** button. The extension itself is unchanged.
 
 ## December 22, 2026: blue-grey desk, matching pages and self-hosted font (both apps)
 

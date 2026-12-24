@@ -31,12 +31,12 @@ Fonts (converter-app/fonts/)
   into subsets and converted to TrueType outlines.
   (c) 2014-2021 Adobe. SIL Open Font License 1.1.
   See converter-app/licenses/OFL-1.1-NotoSansCJK.txt.
-- Archivo (archivo.woff), a Modified Version of Archivo 2.001 by Omnibus-Type:
-  subset to Latin characters and converted to WOFF, keeping its width and
-  weight axes. Copyright 2020 The Archivo Project Authors
-  (https://github.com/Omnibus-Type/Archivo). SIL Open Font License 1.1.
-  See converter-app/licenses/OFL-1.1-Archivo.txt. Pressroom PDF Viewer's
-  website uses the same file (viewer-extension/site/assets/).
+- Schibsted Grotesk (schibsted-grotesk.woff2): the Latin subset, in WOFF2
+  format, as published by Fontsource (https://fontsource.org). Copyright
+  2023 The Schibsted-Grotesk Project Authors
+  (https://github.com/schibsted/schibsted-grotesk). SIL Open Font License 1.1.
+  See converter-app/licenses/OFL-1.1-SchibstedGrotesk.txt. Pressroom PDF
+  Viewer's website uses the same file (viewer-extension/site/assets/).
 - arabic.json: letter-shaping tables generated for this project from the
   Unicode Character Database (Unicode License v3).
 

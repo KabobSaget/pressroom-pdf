@@ -18,7 +18,7 @@
   <a href="CHANGELOG.md">What's new</a>
 </p>
 
-![Pressroom PDF on a desktop computer, with a four-page PDF report, a signed receipt photo and a scan laid out, and the Page setup panel open](docs/screenshots/converter/01-desktop-pages.png)
+![Pressroom PDF on a desktop computer, with a four-page PDF report, a receipt photo and a scan laid out, and the Page setup panel open](docs/screenshots/converter/01-desktop-pages.png)
 
 ## Two apps, one repository
 
@@ -57,11 +57,13 @@ Most everyday PDF jobs, like combining a few scans, turning a Word file into a P
 | **Quick start** | One click on a common job (combine files, photos to PDF, make a scan searchable, edit text, sign, add numbers and a watermark, password-protect, split) opens the right file picker and sets up the tool for you |
 | **Live preview** | Page numbers, headers, footers and watermarks appear on the page thumbnails as you type |
 | **Save your way** | One combined PDF, one PDF per page in a .zip, or each page as a PNG or JPG image |
+| **Share** | Print, send the PDF to another app on devices that support it, or start an email in your email app, Gmail or Outlook.com. The PDF is made on your device and never uploaded |
+| **Light and dark themes** | Switch with one button; your choice is remembered in your browser |
 
 ## Screenshots
 
 ### Stamps, page numbers and password protection
-Add a header, a footer, a watermark and "Page 1 of 9" numbering, then lock the file with a password. This is the dark theme, which follows your device's setting.
+Add a header, a footer, a watermark and "Page 1 of 9" numbering, then lock the file with a password. This is the dark theme. It follows your device's setting until you choose with the **Dark** / **Light** button at the top of the page.
 
 ![The Stamps and numbering panel with a header, footer and DRAFT watermark filled in, and the Password protection panel turned on](docs/screenshots/converter/02-stamps-password.png)
 

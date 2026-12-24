@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pressroom PDF – free PDF converter and editor</title>
 <meta name="description" content="Free PDF converter and editor. Turn images, cropped images, Word, Excel, PowerPoint and other files into one clean PDF. Merge, crop, sign, stamp, split, OCR, edit text and password-protect. Runs in your browser, so your files are never uploaded.">
-<meta name="theme-color" content="#fbfbf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#181b20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1f2a9c">
+<script>
+/* Light or dark: follows the device until the visitor picks one, then remembers it here. */
+(()=>{const K='pressroom-theme',R=document.documentElement,M=matchMedia('(prefers-color-scheme: dark)');let pick=null;
+ const read=()=>{try{const v=localStorage.getItem(K);return v==='dark'||v==='light'?v:null}catch{return pick}};
+ const apply=()=>{const t=read()||(M.matches?'dark':'light');R.dataset.theme=t;document.querySelector('meta[name=theme-color]')?.setAttribute('content',t==='dark'?'#171e6b':'#1f2a9c');
+  const to=t==='dark'?'light':'dark';for(const b of document.querySelectorAll('[data-theme-toggle]')){b.setAttribute('aria-label',`Switch to ${to} theme`);b.title=`Switch to ${to} theme`;b.querySelector('span').textContent=to==='dark'?'Dark':'Light'}
+  dispatchEvent(new CustomEvent('pressroom-theme',{detail:t}))};
+ apply();document.addEventListener('DOMContentLoaded',apply);M.addEventListener('change',apply);addEventListener('storage',e=>{if(e.key===K||e.key===null)apply()});
+ document.addEventListener('click',e=>{if(!e.target.closest('[data-theme-toggle]'))return;pick=R.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(K,pick)}catch{}apply()})})();
+</script>
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,24 +34,22 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="artifact-thumbnail" href="icons/social-card.jpg">
-<link rel="preload" href="fonts/archivo.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Archivo";src:url(fonts/archivo.woff) format("woff");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
 /* VOICE: a calm, capable print-shop tool; plain words, no fuss.
-   IDEA: a paste-up table. Pages sit on a dark blue-grey cutting mat, framed by crop marks,
-   and a slightly out-of-register registration target marks where new sheets go.
-   COLOUR: blue-grey cutting-mat desk, paper white, process magenta for actions, process cyan for
-   selection and focus, process yellow only for heads-up messages.
-   TYPE: Archivo; headings in its expanded width (like wood-type posters), body at normal width.
-   LAYOUT: slim paper header, then the mat (pages) beside a settings column; stacks under 900px,
+   IDEA: a light table. Pages lie on a pale, evenly lit desk, framed by crop marks, under a
+   solid band of ink blue. In the dark theme the same table is dimmed to navy.
+   COLOUR: ink blue for the header, actions and selection, pale blue desk, white settings panel;
+   yellow only for heads-up messages and red only for errors.
+   TYPE: Schibsted Grotesk throughout; headings in its heaviest weights.
+   LAYOUT: blue header, then the mat (pages) beside a settings column; stacks under 900px,
    where a Save bar stays pinned to the bottom of the screen. */
-:root{color-scheme:light dark;--bg:#f2f2ee;--ink:#22252a;--mute:#585d64;--line:#d6d8d1;--panel:#fbfbf8;--field:#fff;--desk:#252f3e;--acc:#c2185b;--acc-h:#a3124b;--sel:#0a84b8;--yel:#e8b400}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e8eaee;--mute:#a8adb6;--line:#2c3038;--panel:#181b20;--field:#0f1115;--desk:#141a24;--acc:#d02a6a;--acc-h:#e0457f;--sel:#3ba6d9}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#121417;--ink:#e8eaee;--mute:#a8adb6;--line:#2c3038;--panel:#181b20;--field:#0f1115;--desk:#141a24;--acc:#d02a6a;--acc-h:#e0457f;--sel:#3ba6d9}
-:root[data-theme=light]{color-scheme:light}
+:root{color-scheme:light;--bg:#fff;--ink:#161b45;--mute:#51587d;--line:#cfd6e6;--panel:#fff;--field:#fff;--acc:#1f2a9c;--acc-h:#161f7a;--sel:#3d4fd8;--bad:#b3261e;--head:#1f2a9c;--head-mute:#dfe3ff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1128;--ink:#e9ecfb;--mute:#aab2d6;--line:#2d3569;--panel:#131839;--field:#0d1128;--acc:#4d5fe8;--acc-h:#3f50d2;--sel:#93a2ff;--bad:#ffa299;--head:#171e6b;--head-mute:#cdd3f7}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 header.band{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-bottom:clamp(20px,2.4vw,32px)}
 header.band{position:relative;background:var(--panel)}
@@ -169,56 +176,48 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
 @media(max-width:600px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.task{flex-direction:column;gap:6px;padding:10px 12px}.task small{font-size:12.5px}.hnav a{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* Paste-up table. The desk is a plain cutting mat in one flat color. Dark mode uses a deeper, near-navy mat. */
-:root{--mat:#252f3e;
- --d-ink:#f0f3f8;--d-mute:#c0c8d4;--d-soft:#dbe1ea;--d-line:#ffffff2b;--d-line2:#ffffff59;--d-mark:#ffffffa6;
- --d-btn:#ffffff14;--d-btn-b:#ffffff33;--d-hover:#ffffff1f;--d-ph:#ffffff1f;--d-tick:#00000059;--d-tick-b:#ffffffb3;
- --d-sheet:0 1px 2px #0000004d,0 10px 22px #0000004d;--d-act:#e4e9f0;--d-head:#fbfbf8;--d-link:#9fe0ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--mat:#141a24;
- --d-ink:#edf1f6;--d-mute:#adb6c4;--d-soft:#d2d9e3;--d-line:#ffffff24;--d-line2:#ffffff4d;--d-mark:#ffffff8c;
- --d-btn:#ffffff12;--d-btn-b:#ffffff2b;--d-hover:#ffffff1a;--d-ph:#ffffff1a;--d-tick:#00000066;--d-tick-b:#ffffff99;
- --d-sheet:0 1px 2px #00000066,0 10px 22px #00000066;--d-act:#d9e0ea;--d-head:#f4f6f3;--d-link:#8fd6fa}}
-:root[data-theme=dark]{--mat:#141a24;
- --d-ink:#edf1f6;--d-mute:#adb6c4;--d-soft:#d2d9e3;--d-line:#ffffff24;--d-line2:#ffffff4d;--d-mark:#ffffff8c;
- --d-btn:#ffffff12;--d-btn-b:#ffffff2b;--d-hover:#ffffff1a;--d-ph:#ffffff1a;--d-tick:#00000066;--d-tick-b:#ffffff99;
- --d-sheet:0 1px 2px #00000066,0 10px 22px #00000066;--d-act:#d9e0ea;--d-head:#f4f6f3;--d-link:#8fd6fa}
+/* Light table: the desk is one flat colour. Each theme sets the desk's colours here. */
+:root{--mat:#e3eaf3;--d-ink:#161b45;--d-mute:#4a5278;--d-soft:#3a4270;--d-line:#b9c4d8;--d-line2:#8391b4;--mk:#6a78a3;--mk-h:#1f2a9c;
+ --d-btn:#fff;--d-btn-b:#b9c4d8;--d-hover:#f3f6fb;--d-row:#ffffff99;--d-ph:#cfd8e6;--d-tick:#fff;--d-tick-b:#6a78a3;--d-tick-i:#fff;
+ --d-sheet:0 1px 2px #161b4533,0 8px 18px #161b4526;--d-sel:#1f2a9c;--d-on:#1f2a9c14;--d-over:#1f2a9c26;--d-add:#ffffff08;--d-link:#1f2a9c;--reg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke-width='1.6'%3E%3Cg stroke='%2300aeef' transform='translate(-1 .7)'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cg stroke='%23ec008c' transform='translate(1 .7)'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cg stroke='%23161b45'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-theme=dark]{--mat:#1b2250;--d-ink:#eef0fc;--d-mute:#b4bce0;--d-soft:#d3d8f1;--d-line:#3a437c;--d-line2:#6d78b8;--mk:#8690c9;--mk-h:#fff;
+ --d-btn:#2a3269;--d-btn-b:#465091;--d-hover:#353e7c;--d-row:#ffffff12;--d-ph:#2f3872;--d-tick:#131839;--d-tick-b:#8690c9;--d-tick-i:#131839;
+ --d-sheet:0 1px 2px #0006,0 10px 22px #0005;--d-sel:#a9b5ff;--d-on:#a9b5ff24;--d-over:#a9b5ff3d;--d-add:#ffffff0a;--d-link:#b9c3ff;--reg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke-width='1.6'%3E%3Cg stroke='%2300aeef' transform='translate(-1 .7)'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cg stroke='%23ec008c' transform='translate(1 .7)'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cg stroke='%23eef0fc'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3C/svg%3E")}
 .desk{background:var(--mat);color:var(--d-ink)}
-/* the mat's own accents: cyan and magenta lifted so they read on the dark mat */
-:root{--d-sel:#6fd0f5;--d-acc:#ff8fb8;--mk:var(--d-mark)}
 .tools .btn{background:var(--d-btn);border-color:var(--d-btn-b);color:var(--d-ink)}
 .tools .btn:hover{background:var(--d-hover);border-color:var(--d-line2)}
 .tools #bAdd{background:var(--acc);border-color:var(--acc);color:#fff}.tools #bAdd:hover{background:var(--acc-h);border-color:var(--acc-h)}
 .tools .count{color:var(--d-mute);font-variant-numeric:tabular-nums}
-.desk :focus-visible{outline-color:#fff}
+.desk :focus-visible{outline-color:var(--d-sel)}
 /* crop marks: two short hairlines at each corner of a page, a stack of eight background layers */
 .card,.add,.empty{--cm:linear-gradient(var(--mk),var(--mk));background:var(--cm) 0 0/16px 1.5px,var(--cm) 0 0/1.5px 16px,var(--cm) 100% 0/16px 1.5px,var(--cm) 100% 0/1.5px 16px,var(--cm) 0 100%/16px 1.5px,var(--cm) 0 100%/1.5px 16px,var(--cm) 100% 100%/16px 1.5px,var(--cm) 100% 100%/1.5px 16px;background-repeat:no-repeat}
 .card{border:0;border-radius:0;padding:16px 14px 8px;box-shadow:none;transition:none}
-.card:hover{--mk:#fff;box-shadow:none}
-.card.on{--mk:var(--d-sel);box-shadow:none;background-color:#6fd0f514;border:0}
-.card.over{--mk:var(--d-acc);transform:none;background-color:#ff8fb81a}
+.card:hover{--mk:var(--mk-h);box-shadow:none}
+.card.on{--mk:var(--d-sel);box-shadow:none;background-color:var(--d-on);border:0}
+.card.over{--mk:var(--d-sel);transform:none;background-color:var(--d-over)}
 .grid{gap:28px 26px}
 .sheet{border-radius:0}
 .sheet canvas{box-shadow:var(--d-sheet);border-radius:1px}
 .ph{background:var(--d-ph);border-radius:1px}
 .tick{background:var(--d-tick);border-color:var(--d-tick-b)}
-.on .tick{background:var(--sel);border-color:#fff}
+.on .tick{background:var(--d-sel);border-color:var(--d-sel)}.on .tick svg{color:var(--d-tick-i)}
 .cap{color:var(--d-soft)}.cap b{color:var(--d-ink);font-variant-numeric:tabular-nums}
-.acts button{color:var(--d-act);border-radius:4px}
-.acts button:hover{background:var(--d-hover)}.acts .del:hover{background:#ff8fb833}
-.bdg{background:#6fd0f538;color:#e9f8ff}
-/* a blank sheet waiting for files, marked with a slightly out-of-register registration target */
-.add,.empty{border:1.5px dashed var(--d-line2);border-radius:2px;color:var(--d-soft);background-color:#ffffff08;background-origin:border-box}
-.add:hover,.empty:hover{--mk:#fff;border-color:#ffffffb3;color:var(--d-ink)}
+.acts button{color:var(--d-soft);border-radius:4px}
+.acts button:hover{background:var(--d-row)}.acts .del:hover{background:var(--d-row);color:var(--bad)}
+.bdg{background:var(--d-over);color:var(--d-ink)}
+/* a blank sheet waiting for files, marked with a registration target */
+.add,.empty{border:1.5px dashed var(--d-line2);border-radius:2px;color:var(--d-soft);background-color:var(--d-add);background-origin:border-box}
+.add:hover,.empty:hover{--mk:var(--mk-h);border-color:var(--mk-h);color:var(--d-ink)}
 .add svg,.empty svg{display:none}
-.add>span::before,.empty>span::before{content:"";display:block;margin:0 auto 14px;width:44px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke-width='1.6'%3E%3Cg stroke='%2300aeef' transform='translate(-1 .7)'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cg stroke='%23ec008c' transform='translate(.9 .9)'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cg stroke='%23ffe100' transform='translate(.4 -1)'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cg stroke='%23fff'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M24 3v42M3 24h42'/%3E%3C/g%3E%3Cpath fill='%23fff' d='M24 24V17a7 7 0 0 1 7 7zM24 24v7a7 7 0 0 1-7-7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.add>span::before,.empty>span::before{content:"";display:block;margin:0 auto 14px;width:44px;height:44px;background:var(--reg) center/contain no-repeat}
 .empty>span::before{width:84px;height:84px;margin-bottom:6px}
 .empty{border-radius:2px;min-height:440px}
-.empty strong{font-stretch:112%;font-weight:800;letter-spacing:-.01em;color:var(--d-head)}
+.empty strong{font-weight:800;letter-spacing:-.01em;color:var(--d-ink)}
 .empty small{color:var(--d-mute)}
 .note{color:var(--d-mute)}
 /* quick start: plain rows on the mat, not cards */
 .tasks{border-top:0;margin-top:30px;padding-top:0}
-.thead h2,.about h2{color:var(--d-head);font-stretch:118%;font-weight:800;letter-spacing:-.01em}
+.thead h2,.about h2{color:var(--d-ink);font-weight:800;letter-spacing:-.01em}
 .thead h2{font-size:20px}
 .thead span{color:var(--d-mute)}
 .tgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px}
@@ -226,30 +225,39 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
 .task svg{stroke:var(--d-ink);opacity:.75}
 .task small{color:var(--d-mute)}
 .task b{font-weight:600}
-.task:hover{background:var(--d-hover);border-color:var(--d-line);transform:none}
-.task:hover svg{opacity:1;stroke:var(--d-acc)}
+.task:hover{background:var(--d-row);border-color:var(--d-line);transform:none}
+.task:hover svg{opacity:1;stroke:var(--d-sel)}
 /* about: text only */
 .about{display:block;max-width:68ch;margin-top:34px;padding:18px 0 0;border:0;border-top:1px solid var(--d-line);border-radius:0;background:none}
 .about h2{margin:0 0 8px;font-size:clamp(18px,1.8vw,22px);line-height:1.25}
 .about p{margin:0 0 8px;font-size:15px;line-height:1.6;color:var(--d-mute)}.about p:last-child{margin:0}
 .about a{color:var(--d-link);text-underline-offset:3px}
-#status{border-radius:4px}#status.note{border-left-color:var(--yel)}
-#dropHint{border-radius:2px;border-color:var(--d-acc);background:#151b26d9}
-/* header: paper, slim, the name set wide */
-header.band{border-bottom:1px solid var(--line)}
-h1{font-stretch:125%;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.015em}
-.hmark{width:.8em;height:.88em;stroke:var(--ink);stroke-width:2.2}
+#status{border-radius:4px}#status.err{border-left-color:#b3261e}#status.ok{border-left-color:#1f2a9c}#status.note{border-left-color:var(--yel)}
+#dropHint{border-radius:2px;border-color:#a9b5ff;background:#0d1128d9}
+/* header: a solid band of ink blue, with the navigation, Share and theme switch on it */
+header.band{background:var(--head);color:#fff;border:0}header p{color:var(--head-mute)}.hmark{stroke:#fff}
+.hnav{background:none;border-color:#ffffff66}.hnav a{color:#fff}.hnav a:hover{background:#ffffff24}.hnav a[aria-current=page]{background:#fff;color:#1f2a9c}
+.hbtn{min-height:46px;padding:0 14px;border:1px solid #ffffff66;border-radius:6px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.hbtn:hover{background:#ffffff24}.hbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hbtn .sun,[data-theme=dark] .hbtn .moon{display:none}[data-theme=dark] .hbtn .sun{display:block}
+header.band :focus-visible{outline-color:#fff}
+h1{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em}
+.hmark{width:.8em;height:.88em;stroke:#fff;stroke-width:2.2}
 header p{margin-top:10px;max-width:64ch}
-.hnav{border-radius:6px;background:var(--panel);backdrop-filter:none}
+.hnav{border-radius:6px;backdrop-filter:none}
 .hnav a{border-radius:4px}
 main{border-top:0}
 /* settings column */
 .btn{border-radius:6px}
 .btn.pri:hover{background:var(--acc-h);border-color:var(--acc-h)}
-summary{font-stretch:112%;font-weight:700}
+summary{font-weight:700}
 .fld input:not([type=range]),.fld select,.seg{border-radius:4px}
 .mbox{border-radius:8px}
 .save #savePdf{min-height:52px;font-size:17px}
+/* share window */
+.shbox{width:min(660px,100%);gap:0;padding:20px}.shbox h3{margin:18px 0 2px;font-size:17px}.shbox p{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:8px}.shgrid .btn{justify-content:flex-start;padding:0 14px;color:var(--ink);text-decoration:none}.shgrid .btn.pri{color:#fff}
+.shgrid .btn:hover{border-color:var(--sel)}.shsite{border-top:1px solid var(--line);margin-top:20px}#shMsg{margin:14px 0 0;color:var(--ink);font-weight:600;min-height:1.5em}
 /* phones and narrow tablets: keep Save as PDF in reach */
 @media(max-width:900px){
  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -265,7 +273,7 @@ summary{font-stretch:112%;font-weight:700}
   <h1><svg class="hmark" viewBox="2 1 20 22" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>Pressroom PDF</h1>
   <p>Turn images, documents and other PDFs into one clean PDF, then merge, crop, sign, stamp, split or lock it. No sign-up, no watermarks, and nothing is uploaded: it all runs on your own device, even offline once installed.</p>
  </div>
- <div class="hacts" id="hacts"><nav class="hnav" aria-label="Site"><a href="./" aria-current="page">App</a><a href="viewer/" id="navViewer" title="Pressroom PDF Viewer, a free PDF reader extension for Chrome, Edge and Brave">Viewer</a><a href="contact.html" id="navContact">Contact</a></nav></div>
+ <div class="hacts" id="hacts"><nav class="hnav" aria-label="Site"><a href="./" aria-current="page">App</a><a href="viewer/" id="navViewer" title="Pressroom PDF Viewer, a free PDF reader extension for Chrome, Edge and Brave">Viewer</a><a href="contact.html" id="navContact">Contact</a></nav><button type="button" class="hbtn" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v8h14v-8"/></svg>Share</button><button type="button" class="hbtn" data-theme-toggle aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Dark</span></button></div>
 </header>
 <main>
  <section class="desk" id="desk" aria-label="Pages">
@@ -342,6 +350,7 @@ summary{font-stretch:112%;font-weight:700}
    <label class="fld">File name<input data-k="fname"></label>
    <div class="fld">Pages to save<div class="seg"><label><input type="radio" name="scope" value="all" data-k="scope">All pages</label><label><input type="radio" name="scope" value="sel" data-k="scope">Selected only</label></div></div>
    <button class="btn pri" id="savePdf"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Save as PDF</button>
+   <button class="btn" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v8h14v-8"/></svg>Share PDF</button>
    <button class="btn" id="saveSplit">Split: one PDF per page (.zip)</button>
    <div class="row"><label class="fld">Image type<select data-k="imgFmt"><option value="png">PNG</option><option value="jpeg">JPG</option></select></label>
    <label class="fld">Resolution<select data-k="dpi" data-n><option value="72">72 dpi</option><option value="150">150 dpi</option><option value="300">300 dpi</option></select></label></div>
@@ -399,6 +408,27 @@ summary{font-stretch:112%;font-weight:700}
   <div class="mbar edbar" id="sgBar" hidden><span id="sgDateRow" hidden><label class="fld" style="margin:0">Date text<input type="text" id="sgDateText" maxlength="60"></label></span><span class="sp"></span><button class="btn" id="sgAll" aria-pressed="false">Also put on every page</button><button class="btn" id="sgDel">Remove</button></div>
   <div class="edscroll" id="sgScroll"><div class="edstage sgstage" id="sgStage"><canvas id="sgCv" aria-label="Page being signed"></canvas></div></div>
   </div></div>
+ </div>
+</div>
+<div class="modal" id="shM" role="dialog" aria-modal="true" aria-labelledby="shH">
+ <div class="mbox shbox">
+  <div class="mbar"><h2 id="shH">Share</h2><span class="sp"></span><button class="btn" id="shClose">Close</button></div>
+  <h3>Your PDF</h3>
+  <p id="shInfo" role="status"></p>
+  <div class="shgrid" id="shFile">
+   <button class="btn pri" data-sh="app" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v8h14v-8"/></svg>Send to an app</button>
+   <button class="btn" data-sh="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Download PDF</button>
+   <button class="btn" data-sh="imgs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 19 6-6 4 4 3-3 4 4"/></svg>Download images</button>
+   <button class="btn" data-sh="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3"/><path d="M7 14h10v7H7z"/></svg>Print</button>
+   <button class="btn" data-sh="mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>Email app</button>
+   <button class="btn" data-sh="gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>Gmail</button>
+   <button class="btn" data-sh="outlook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>Outlook.com</button>
+  </div>
+  <p style="margin:12px 0 0">The email buttons download the PDF and open a new message. Attach the file before you send it, because a website can't attach it for you.</p>
+  <div class="shsite"><h3>This website</h3>
+  <p>These share a link to Pressroom PDF, never your pages.</p>
+  <div class="shgrid"><button class="btn" id="shCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3"/><path d="M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.6-1.6"/></svg>Copy link</button><a class="btn" href="mailto:?subject=Pressroom%20PDF&amp;body=Pressroom%20PDF%3A%20a%20free%20PDF%20converter%20and%20editor%20that%20keeps%20your%20files%20on%20your%20device%0Ahttps%3A%2F%2Fpressroom.pixelpeaktools.com%2F">Email</a><a class="btn" href="https://wa.me/?text=Pressroom%20PDF%3A%20a%20free%20PDF%20converter%20and%20editor%20that%20keeps%20your%20files%20on%20your%20device%20https%3A%2F%2Fpressroom.pixelpeaktools.com%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpressroom.pixelpeaktools.com%2F" target="_blank" rel="noopener noreferrer">Facebook</a><a class="btn" href="https://x.com/intent/post?text=Pressroom%20PDF%3A%20a%20free%20PDF%20converter%20and%20editor%20that%20keeps%20your%20files%20on%20your%20device&amp;url=https%3A%2F%2Fpressroom.pixelpeaktools.com%2F" target="_blank" rel="noopener noreferrer">X</a><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpressroom.pixelpeaktools.com%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Fpressroom.pixelpeaktools.com%2F&amp;title=Pressroom%20PDF%3A%20a%20free%20PDF%20converter%20and%20editor%20that%20keeps%20your%20files%20on%20your%20device" target="_blank" rel="noopener noreferrer">Reddit</a></div></div>
+  <p id="shMsg" role="status"></p>
  </div>
 </div>
 <input type="file" id="fileIn" multiple hidden accept="image/*,.pdf,.docx,.doc,.xlsx,.xlsm,.xlsb,.xls,.ods,.pptx,.ppt,.jam,.html,.htm,.md,.markdown,.txt,.csv,.tsv,.json,.xml,.log,.yml,.yaml">
@@ -1481,9 +1511,9 @@ async function openPv(i){if(i<0||i>=pages.length)return;pvI=i;if(!pM.classList.c
 $('#pvPrev').onclick=()=>openPv(pvI-1);$('#pvNext').onclick=()=>openPv(pvI+1);
 const closePv=()=>{pM.classList.remove('show');lastFocus&&lastFocus.focus()};$('#pvClose').onclick=closePv;
 for(const m of[cM,pM])m.addEventListener('click',e=>{if(e.target===m)m===cM?closeCrop():closePv()});
-const trap=(m,e)=>{const f=[...m.querySelectorAll('button,select,input,[tabindex="0"]')].filter(b=>!b.disabled&&b.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
+const trap=(m,e)=>{const f=[...m.querySelectorAll('button,select,input,a[href],[tabindex="0"]')].filter(b=>!b.disabled&&b.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
 
-document.addEventListener('keydown',e=>{if(sM.classList.contains('show')){if(e.key==='Escape'){e.preventDefault();closeSign();return}if(e.key==='Tab'){trap(sM,e);return}
+document.addEventListener('keydown',e=>{if(shM.classList.contains('show')){if(e.key==='Escape'){e.preventDefault();closeShare()}else if(e.key==='Tab')trap(shM,e);return}if(sM.classList.contains('show')){if(e.key==='Escape'){e.preventDefault();closeSign();return}if(e.key==='Tab'){trap(sM,e);return}
   const o=sCur!=null&&sItems[sCur];if(!o||e.target.closest('input,select,textarea'))return;
   if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('#sgDel').click();return}
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();const k=e.shiftKey?0.05:0.005;o.u=Math.max(0,Math.min(1-o.w,o.u+d[0]*k));o.v=Math.max(0,Math.min(1-o.h,o.v+d[1]*k));sgCss(o,sStage.querySelector(`.sg[data-i="${sCur}"]`))}return}
@@ -1556,6 +1586,37 @@ $('#saveSplit').onclick=()=>run(async l=>{await loadScript(LIB.zip);const all=aw
 $('#saveImgs').onclick=()=>run(async l=>{const js=await pdfjs.getDocument({isEvalSupported:false,data:await buildPdf(l,{protect:false})}).promise,n=js.numPages,ext=S.imgFmt==='png'?'png':'jpg',out=[];
  for(let i=0;i<n;i++){status(`Rendering image ${i+1} of ${n}…`);const pg=await js.getPage(i+1),v=pg.getViewport({scale:S.dpi/72}),c=mk(v.width,v.height),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;out.push(await new Promise(r=>c.toBlob(r,S.imgFmt==='png'?'image/png':'image/jpeg',0.92)))}
  if(n===1)return save(`${base()}.${ext}`,out[0]);await loadScript(LIB.zip);const z=new window.JSZip();out.forEach((b,i)=>z.file(`${base()}-page-${String(i+1).padStart(String(n).length,'0')}.${ext}`,b));await save(`${base()}-images.zip`,await z.generateAsync({type:'blob'}))});
+
+/* ---------- share ---------- */
+/* The PDF is built when the window opens, because browsers only allow sharing straight after a click. */
+const shM=$('#shM'),shMsg=t=>{$('#shMsg').textContent=t};let shFile=null,shTurn=0;
+const shBtns=on=>{for(const b of document.querySelectorAll('#shFile .btn'))b.disabled=!on};
+const fmtSize=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1)+' MB';
+const closeShare=()=>{shTurn++;shFile=null;shM.classList.remove('show');lastFocus&&lastFocus.focus()};
+async function openShare(){if(busy)return status('Please wait for the current task to finish.','err');const turn=++shTurn,list=scopeList(),info=$('#shInfo');lastFocus=document.activeElement;shFile=null;shMsg('');shBtns(false);
+ const app=document.querySelector('[data-sh=app]'),dl=document.querySelector('[data-sh=save]');let can=false;try{can=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.pdf',{type:'application/pdf'})]}))}catch{}
+ app.hidden=!can;dl.classList.toggle('pri',!can);document.querySelector('[data-sh=print]').hidden=!navigator.pdfViewerEnabled;
+ shM.classList.add('show');$('#shClose').focus();
+ if(!list.length){info.textContent=S.scope==='sel'&&pages.length?'No pages are selected. Select some pages, or switch Pages to save to All pages.':'Add some files first, then you can share them as a PDF.';return}
+ info.textContent='Getting your PDF ready…';busy=true;
+ try{const lock=wantsProtect(),b=await buildPdf(list);if(turn!==shTurn)return;shFile=new File([b],base()+'.pdf',{type:'application/pdf'});
+  info.textContent=`${shFile.name}, ${list.length} ${list.length===1?'page':'pages'}, ${fmtSize(shFile.size)}.${lock?' Password protected: send the password separately.':''}`;shBtns(true)}
+ catch(e){console.error(e);if(turn===shTurn)info.textContent='The PDF could not be built: '+(e&&e.message||e)}
+ finally{busy=false;st.className=''}}
+for(const b of document.querySelectorAll('[data-share]'))b.onclick=openShare;
+$('#shClose').onclick=closeShare;shM.addEventListener('click',e=>{if(e.target===shM)closeShare()});
+function printPdf(f){document.querySelector('#shPrint')?.remove();const url=URL.createObjectURL(f),fr=document.createElement('iframe');fr.id='shPrint';fr.title='Print';fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+ fr.onload=()=>setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch{window.open(url,'_blank')}},300);fr.src=url;document.body.append(fr);setTimeout(()=>URL.revokeObjectURL(url),600000)}
+$('#shFile').addEventListener('click',async e=>{const b=e.target.closest('[data-sh]'),f=shFile;if(!b||!f)return;const how=b.dataset.sh;
+ if(how==='app'){try{await navigator.share({files:[f],title:f.name});shMsg('Shared.')}catch(x){if(x&&x.name!=='AbortError')shMsg('This device could not share the file. Try Download PDF instead.')}return}
+ if(how==='print'){shMsg('Opening the print window…');printPdf(f);return}
+ if(how==='imgs'){closeShare();$('#saveImgs').click();return}
+ if(how==='save'){await save(f.name,f,wantsProtect());shMsg(`Check your downloads for ${f.name}.`);return}
+ const q=encodeURIComponent,sj=q(f.name.replace(/\.pdf$/i,'')),bd=q(`Hi,\n\nI've attached ${f.name}.\n`);
+ if(how==='mail'){await save(f.name,f,wantsProtect());location.href=`mailto:?subject=${sj}&body=${bd}`}
+ else{window.open(how==='gmail'?`https://mail.google.com/mail/?view=cm&fs=1&su=${sj}&body=${bd}`:`https://outlook.live.com/mail/0/deeplink/compose?subject=${sj}&body=${bd}`,'_blank','noopener');await save(f.name,f,wantsProtect())}
+ shMsg(`Now attach ${f.name} from your downloads to the message.`)});
+$('#shCopy').onclick=async()=>{const u='https://pressroom.pixelpeaktools.com/';try{await navigator.clipboard.writeText(u);shMsg('Link copied.')}catch{shMsg('Copy this link: '+u)}};
 
 /* ---------- settings ---------- */
 function showOut(){$('#qOut').textContent=Math.round(S.quality*100)+'%';$('#wOut').textContent=Math.round(S.wmOp*100)+'%'}

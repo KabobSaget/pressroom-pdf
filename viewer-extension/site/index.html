@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f2a9c">
+<script>
+/* Light or dark: follows the device until the visitor picks one, then remembers it here. */
+(()=>{const K='pressroom-theme',R=document.documentElement,M=matchMedia('(prefers-color-scheme: dark)');let pick=null;
+ const read=()=>{try{const v=localStorage.getItem(K);return v==='dark'||v==='light'?v:null}catch{return pick}};
+ const apply=()=>{const t=read()||(M.matches?'dark':'light');R.dataset.theme=t;document.querySelector('meta[name=theme-color]')?.setAttribute('content',t==='dark'?'#171e6b':'#1f2a9c');
+  const to=t==='dark'?'light':'dark';for(const b of document.querySelectorAll('[data-theme-toggle]')){b.setAttribute('aria-label',`Switch to ${to} theme`);b.title=`Switch to ${to} theme`;b.querySelector('span').textContent=to==='dark'?'Dark':'Light'}
+  dispatchEvent(new CustomEvent('pressroom-theme',{detail:t}))};
+ apply();document.addEventListener('DOMContentLoaded',apply);M.addEventListener('change',apply);addEventListener('storage',e=>{if(e.key===K||e.key===null)apply()});
+ document.addEventListener('click',e=>{if(!e.target.closest('[data-theme-toggle]'))return;pick=R.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(K,pick)}catch{}apply()})})();
+</script>
 <title>Pressroom PDF Viewer – a free, private PDF reader for Chrome and Edge</title>
 <meta name="description" content="Read PDFs in Chrome and Edge with thumbnails, bookmarks, search, two-page view, night reading and read aloud. Free, open source and private.">
 <link rel="icon" href="assets/icon-32.png">
@@ -13,7 +24,7 @@
 <meta property="og:image" content="https://pressroom.pixelpeaktools.com/viewer/assets/social-card.png">
 <meta property="og:url" content="https://pressroom.pixelpeaktools.com/viewer/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/archivo.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -26,6 +37,7 @@
     <a href="#install">Install</a>
     <a href="#help">Help</a>
     <a href="https://github.com/KabobSaget/pressroom-pdf/tree/main/viewer-extension">GitHub</a>
+    <button type="button" class="hbtn" data-theme-toggle aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Dark</span></button>
   </nav>
 </header>
 
