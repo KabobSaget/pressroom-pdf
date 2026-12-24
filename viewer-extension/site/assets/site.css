@@ -4,12 +4,12 @@
 @font-face { font-family: "Archivo"; src: url(archivo.woff) format("woff"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root {
   --bg: #f2f2ee; --panel: #fbfbf8; --ink: #22252a; --mute: #585d64; --line: #d6d8d1; --acc: #c2185b; --acc-h: #a3124b; --link: #0a6c99;
-  --mat: #252f3e; --mat-minor: #ffffff0a; --mat-major: #ffffff1a; --mark: #ffffffa6;
+  --mat: #252f3e; --mark: #ffffffa6;
   color-scheme: light;
   font: 17px/1.6 "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #121417; --panel: #181b20; --ink: #e8eaee; --mute: #a8adb6; --line: #2c3038; --acc: #d02a6a; --acc-h: #e0457f; --link: #7fcff5; --mat: #141a24; --mat-minor: #ffffff08; --mat-major: #ffffff14; --mark: #ffffff8c; color-scheme: dark; }
+  :root { --bg: #121417; --panel: #181b20; --ink: #e8eaee; --mute: #a8adb6; --line: #2c3038; --acc: #d02a6a; --acc-h: #e0457f; --link: #7fcff5; --mat: #141a24; --mark: #ffffff8c; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip; }
@@ -46,7 +46,7 @@ h2 { font-size: clamp(26px, 3.5vw, 34px); margin: 0 0 20px; }
 .button.primary { background: var(--acc); border-color: var(--acc); color: #fff; }
 .button.primary:hover { background: var(--acc-h); border-color: var(--acc-h); }
 /* the screenshot laid on the cutting mat, full width, with crop marks at its corners */
-.mat { margin: 40px calc(50% - 50vw) 0; padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 40px); background: linear-gradient(var(--mat-major) 1px, transparent 1px) -1px -1px/120px 120px, linear-gradient(90deg, var(--mat-major) 1px, transparent 1px) -1px -1px/120px 120px, linear-gradient(var(--mat-minor) 1px, transparent 1px) -1px -1px/24px 24px, linear-gradient(90deg, var(--mat-minor) 1px, transparent 1px) -1px -1px/24px 24px, var(--mat); }
+.mat { margin: 40px calc(50% - 50vw) 0; padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 40px); background: var(--mat); }
 .crop { --cm: linear-gradient(var(--mark), var(--mark)); position: relative; max-width: 1080px; margin: 0 auto; padding: 18px; background: var(--cm) 0 0/20px 1.5px, var(--cm) 0 0/1.5px 20px, var(--cm) 100% 0/20px 1.5px, var(--cm) 100% 0/1.5px 20px, var(--cm) 0 100%/20px 1.5px, var(--cm) 0 100%/1.5px 20px, var(--cm) 100% 100%/20px 1.5px, var(--cm) 100% 100%/1.5px 20px; background-repeat: no-repeat; }
 .shot { display: block; margin: 0 auto; border-radius: 2px; box-shadow: 0 2px 4px #0000004d, 0 18px 40px #00000059; }
 

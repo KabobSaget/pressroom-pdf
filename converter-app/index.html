@@ -169,21 +169,20 @@ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-a
 @media(max-width:600px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.task{flex-direction:column;gap:6px;padding:10px 12px}.task small{font-size:12.5px}.hnav a{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* Paste-up table. The desk is a self-healing cutting mat: a fine grid every 24px and a
-   stronger line every 120px. Dark mode uses a deeper, near-navy mat. */
-:root{--mat:#252f3e;--mat-minor:#ffffff0a;--mat-major:#ffffff1a;
+/* Paste-up table. The desk is a plain cutting mat in one flat color. Dark mode uses a deeper, near-navy mat. */
+:root{--mat:#252f3e;
  --d-ink:#f0f3f8;--d-mute:#c0c8d4;--d-soft:#dbe1ea;--d-line:#ffffff2b;--d-line2:#ffffff59;--d-mark:#ffffffa6;
  --d-btn:#ffffff14;--d-btn-b:#ffffff33;--d-hover:#ffffff1f;--d-ph:#ffffff1f;--d-tick:#00000059;--d-tick-b:#ffffffb3;
  --d-sheet:0 1px 2px #0000004d,0 10px 22px #0000004d;--d-act:#e4e9f0;--d-head:#fbfbf8;--d-link:#9fe0ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--mat:#141a24;--mat-minor:#ffffff08;--mat-major:#ffffff14;
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--mat:#141a24;
  --d-ink:#edf1f6;--d-mute:#adb6c4;--d-soft:#d2d9e3;--d-line:#ffffff24;--d-line2:#ffffff4d;--d-mark:#ffffff8c;
  --d-btn:#ffffff12;--d-btn-b:#ffffff2b;--d-hover:#ffffff1a;--d-ph:#ffffff1a;--d-tick:#00000066;--d-tick-b:#ffffff99;
  --d-sheet:0 1px 2px #00000066,0 10px 22px #00000066;--d-act:#d9e0ea;--d-head:#f4f6f3;--d-link:#8fd6fa}}
-:root[data-theme=dark]{--mat:#141a24;--mat-minor:#ffffff08;--mat-major:#ffffff14;
+:root[data-theme=dark]{--mat:#141a24;
  --d-ink:#edf1f6;--d-mute:#adb6c4;--d-soft:#d2d9e3;--d-line:#ffffff24;--d-line2:#ffffff4d;--d-mark:#ffffff8c;
  --d-btn:#ffffff12;--d-btn-b:#ffffff2b;--d-hover:#ffffff1a;--d-ph:#ffffff1a;--d-tick:#00000066;--d-tick-b:#ffffff99;
  --d-sheet:0 1px 2px #00000066,0 10px 22px #00000066;--d-act:#d9e0ea;--d-head:#f4f6f3;--d-link:#8fd6fa}
-.desk{background:linear-gradient(var(--mat-major) 1px,transparent 1px) -1px -1px/120px 120px,linear-gradient(90deg,var(--mat-major) 1px,transparent 1px) -1px -1px/120px 120px,linear-gradient(var(--mat-minor) 1px,transparent 1px) -1px -1px/24px 24px,linear-gradient(90deg,var(--mat-minor) 1px,transparent 1px) -1px -1px/24px 24px,var(--mat);color:var(--d-ink)}
+.desk{background:var(--mat);color:var(--d-ink)}
 /* the mat's own accents: cyan and magenta lifted so they read on the dark mat */
 :root{--d-sel:#6fd0f5;--d-acc:#ff8fb8;--mk:var(--d-mark)}
 .tools .btn{background:var(--d-btn);border-color:var(--d-btn-b);color:var(--d-ink)}

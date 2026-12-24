@@ -2,6 +2,16 @@
 
 Changes to Pressroom PDF (the converter) and Pressroom PDF Viewer (the browser extension). Newest first.
 
+## December 23, 2026: grid removed from the desk (both apps)
+
+### Pressroom PDF (converter)
+- **Plain desk.** The grid lines behind your pages are gone. The desk is now one flat blue-grey (near-navy in dark mode). The crop marks around each page stay.
+- The offline cache was renewed (version 9), so installed copies pick up the change.
+- No features, buttons or settings changed.
+
+### Pressroom PDF Viewer (website)
+- The same grid is gone from behind the screenshot at /viewer/. The extension itself is unchanged.
+
 ## December 22, 2026: blue-grey desk, matching pages and self-hosted font (both apps)
 
 ### Pressroom PDF (converter)
